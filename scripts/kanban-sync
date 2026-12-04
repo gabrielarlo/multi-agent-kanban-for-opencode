@@ -1,0 +1,4 @@
+#!/bin/sh
+# kanban-sync: regenerate kanban monitor data files (sessions + board).
+# Runs sync-sessions.py (real OpenCode sessions) and sync-board.py (task cards).
+exec /usr/bin/python3 /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test/scripts/run-kanban-sync.py

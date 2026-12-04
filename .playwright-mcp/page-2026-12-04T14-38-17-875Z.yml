@@ -1,0 +1,13 @@
+- generic [ref=f16e3]:
+  - banner [ref=f16e4]:
+    - generic [ref=f16e5]:
+      - generic [ref=f16e6]:
+        - generic [ref=f16e7]: K
+        - heading "Projects" [level=1] [ref=f16e8]
+      - button "Add project" [ref=f16e10]
+  - main [ref=f16e11]:
+    - list [ref=f16e12]:
+      - listitem [ref=f16e13]:
+        - link "multi-agent-kanban-style-test" [ref=f16e14] [cursor=pointer]:
+          - /url: /multi-agent-kanban-style-test
+        - button "Remove multi-agent-kanban-style-test" [ref=f16e15]

@@ -1,0 +1,22 @@
+services:
+  kanban-monitor:
+    build: .
+    image: kanban-monitor:latest
+    container_name: kanban-monitor
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    environment:
+      PROJECTS_ROOT: /projects
+    volumes:
+      - ./index.html:/app/index.html:ro
+      - ./assets:/app/assets:ro
+      - ./projects.json:/app/projects.json
+      - ./sessions.json:/app/sessions.json:ro
+      - ./models.json:/app/models.json
+      - ./kanban:/app/kanban
+      - ./icons:/app/icons:ro
+      - ./manifest.webmanifest:/app/manifest.webmanifest:ro
+      - ./sw.js:/app/sw.js:ro
+      - ./terms.html:/app/terms.html:ro
+      - /Volumes/PANDORA/PROJECTS:/projects:rw

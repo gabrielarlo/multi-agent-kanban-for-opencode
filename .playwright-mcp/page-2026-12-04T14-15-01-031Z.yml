@@ -1,0 +1,21 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]: K
+        - heading "Projects" [level=1] [ref=e8]
+      - button "Add project" [ref=e10]
+  - main [ref=e11]:
+    - list [ref=e12]:
+      - listitem [ref=e13]:
+        - link "multi-agent-kanban-style-test /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test" [ref=e14] [cursor=pointer]:
+          - /url: /multi-agent-kanban-style-test
+          - text: multi-agent-kanban-style-test
+          - generic [ref=e15]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+        - button "Remove multi-agent-kanban-style-test" [ref=e16]
+      - listitem [ref=e19]:
+        - link "Synapse-RAG /Volumes/PANDORA/PROJECTS/Synapse-RAG" [ref=e20] [cursor=pointer]:
+          - /url: /Synapse-RAG
+          - text: Synapse-RAG
+          - generic [ref=e21]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+        - button "Remove Synapse-RAG" [ref=e22]

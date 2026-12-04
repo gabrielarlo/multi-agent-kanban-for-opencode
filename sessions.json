@@ -1,0 +1,204 @@
+{
+  "updated": "2026-12-04T16:53:13.732096+00:00",
+  "projects": [
+    {
+      "id": "multi-agent-kanban-style-test",
+      "name": "multi-agent-kanban-style-test",
+      "color": "#5a9a7a",
+      "sessions": [
+        {
+          "id": "ses_dbe100ec2ffe4kjhRl3yxDPKI5",
+          "icon": "M",
+          "title": "Sync function behavior",
+          "updated": "2026-12-04T16:45:11.604000+00:00"
+        },
+        {
+          "id": "ses_dbe165782ffe9Avl0sAtuWIbNW",
+          "icon": "M",
+          "title": "Loading animation state",
+          "updated": "2026-12-04T16:43:10.957000+00:00"
+        },
+        {
+          "id": "ses_dbe35ccc0ffenMEtxVPrLZnl27",
+          "icon": "M",
+          "title": "Finding the steer input",
+          "updated": "2026-12-04T16:40:20.818000+00:00"
+        },
+        {
+          "id": "ses_dbe27099affeOcgMMP2kG6ESPg",
+          "icon": "M",
+          "title": "Compact collapsed steer input UI",
+          "updated": "2026-12-04T16:40:19.981000+00:00"
+        },
+        {
+          "id": "ses_dbe1e12f3ffemt5JEMDYW6SdZ7",
+          "icon": "M",
+          "title": "SQLite FTS5 ticket content search",
+          "updated": "2026-12-04T16:40:18.761000+00:00"
+        }
+      ],
+      "board": "kanban/board.json"
+    },
+    {
+      "id": "Synapse-RAG",
+      "name": "Synapse-RAG",
+      "color": "#b0578a",
+      "sessions": [
+        {
+          "id": "ses_dbe113ef1ffe9cjwQKUY9HoaoW",
+          "icon": "S",
+          "title": "kanban auto: kanban-reviewer on T-000000",
+          "updated": "2026-12-04T16:43:02.763000+00:00"
+        },
+        {
+          "id": "ses_dbe219402ffedMqzGAMnxxqxef",
+          "icon": "S",
+          "title": "kanban auto: kanban-editor on T-000000",
+          "updated": "2026-12-04T16:34:53.429000+00:00"
+        },
+        {
+          "id": "ses_dbe1957f6ffehBlcuHx8b2Jtjt",
+          "icon": "S",
+          "title": "Review T-000000 completion",
+          "updated": "2026-12-04T16:34:46.146000+00:00"
+        },
+        {
+          "id": "ses_dbe429c77ffeHeu6RNr7CcRa6J",
+          "icon": "S",
+          "title": "kanban auto: kanban-planner on T-000000",
+          "updated": "2026-12-04T15:49:56.562000+00:00"
+        },
+        {
+          "id": "ses_dbe453951ffeVp33mk3sjEHf9B",
+          "icon": "S",
+          "title": "kanban auto: kanban-reviewer on T-000000",
+          "updated": "2026-12-04T15:47:09.881000+00:00"
+        }
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "opencode",
+      "color": "#5a8ab0",
+      "sessions": [
+        {
+          "id": "ses_dbee6111dffeyiP4O0aekS8H9Y",
+          "icon": "O",
+          "title": "Ollaya workflow test status",
+          "updated": "2026-12-04T16:30:27.883000+00:00"
+        },
+        {
+          "id": "ses_dbee28d11ffewrlgTQTkVraniO",
+          "icon": "O",
+          "title": "Review prompt-reviewer enforcement work",
+          "updated": "2026-12-04T12:53:25.685000+00:00"
+        },
+        {
+          "id": "ses_dbf4b6006ffeZaMhJGoKFezbwu",
+          "icon": "O",
+          "title": "Prompt reviewer agent issue",
+          "updated": "2026-12-04T12:04:21.930000+00:00"
+        },
+        {
+          "id": "ses_dbf4af489ffek7FAcbZs9UVHh5",
+          "icon": "O",
+          "title": "Test prompt reviewer",
+          "updated": "2026-12-04T10:59:15.986000+00:00"
+        },
+        {
+          "id": "ses_dbf6c939cffdZ7Qf8IizOLfQqI",
+          "icon": "O",
+          "title": "Laya/Jev prompt-scoped review agent",
+          "updated": "2026-12-04T10:41:04.486000+00:00"
+        }
+      ]
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "color": "#b0763a",
+      "sessions": [
+        {
+          "id": "ses_dbef08257ffe6K7d5Zj2SDYIDp",
+          "icon": "N",
+          "title": "n8n Ollama model updates via SSH",
+          "updated": "2026-12-04T16:09:01.763000+00:00"
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "name": "home",
+      "color": "#b0763a",
+      "sessions": [
+        {
+          "id": "ses_dbf5c482effeEo2npuv9J4eKkE",
+          "icon": "H",
+          "title": "Plan challenger plugin status",
+          "updated": "2026-12-04T10:46:17.586000+00:00"
+        },
+        {
+          "id": "ses_dbf5aa3c3ffef2jD6v23urt20m",
+          "icon": "H",
+          "title": "Smoke test prompt-reviewer",
+          "updated": "2026-12-04T10:42:18.148000+00:00"
+        },
+        {
+          "id": "ses_dbf5bb8c5ffeyVk6mGzd4E6Gii",
+          "icon": "H",
+          "title": "Smoke test plan-challenger",
+          "updated": "2026-12-04T10:40:41.935000+00:00"
+        },
+        {
+          "id": "ses_dc0f74432ffepaa6gP9aZ4Tomj",
+          "icon": "H",
+          "title": "OpenCode usage limits",
+          "updated": "2026-12-04T03:12:55.096000+00:00"
+        },
+        {
+          "id": "ses_dd09e1ed7ffesa0VTCxbiOmOuJ",
+          "icon": "H",
+          "title": "Memory maintenance",
+          "updated": "2026-12-04T02:32:43.206000+00:00"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "name": "",
+      "color": "#4a9a8b",
+      "sessions": [
+        {
+          "id": "ses_dc357224dffewweY42lfMGJMLE",
+          "icon": "?",
+          "title": "kanban auto: kanban-editor on T-009",
+          "updated": "2026-12-03T18:37:16.493000+00:00"
+        },
+        {
+          "id": "ses_dc36135c3ffeqL9OPHE4kV2IQu",
+          "icon": "?",
+          "title": "kanban auto: kanban-editor on T-009",
+          "updated": "2026-12-03T18:26:15.233000+00:00"
+        },
+        {
+          "id": "ses_dc36b48daffe8r6bjmOLp0lCfv",
+          "icon": "?",
+          "title": "kanban auto: kanban-editor on T-009",
+          "updated": "2026-12-03T18:15:15.574000+00:00"
+        },
+        {
+          "id": "ses_dc3755c95ffe3X8zhyn30dC01N",
+          "icon": "?",
+          "title": "kanban auto: kanban-editor on T-009",
+          "updated": "2026-12-03T18:04:14.960000+00:00"
+        },
+        {
+          "id": "ses_dc37f7044ffePFhUSADKyPGVZG",
+          "icon": "?",
+          "title": "kanban auto: kanban-editor on T-009",
+          "updated": "2026-12-03T17:53:14.204000+00:00"
+        }
+      ]
+    }
+  ]
+}

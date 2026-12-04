@@ -1,0 +1,392 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]: K
+        - generic [ref=e8]:
+          - heading "Multi-Agent Kanban Monitor" [level=1] [ref=e9]
+          - paragraph [ref=e10]: ← Projects · multi-agent-kanban-style-test
+      - generic [ref=e11]:
+        - generic [ref=e12]: 9:45:22 PM
+        - generic [ref=e13]: live
+        - 'button "Model: opencode-go/iceman-contribut…" [ref=e15]'
+        - 'button "Theme: system (click to change)" [ref=e16]'
+        - button "Add task" [ref=e19]
+        - button "Refresh board" [ref=e22]
+  - generic [ref=e25]:
+    - generic [ref=e26]:
+      - heading "Agents — current work" [level=2] [ref=e27]
+      - generic [ref=e28]: opencode-go/iceman-contributor-free
+      - generic [ref=e29]: updates every 5s
+    - paragraph [ref=e30]: Run and requested agent runs are picked up automatically about every 30s.
+    - generic [ref=e31]:
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e34]: P
+          - generic [ref=e35]: Planner
+          - generic [ref=e36]: ● idle
+        - generic [ref=e37]: T-011 run finished
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e40]: P
+          - generic [ref=e41]: Plan Challenger
+          - generic [ref=e42]: ● idle
+        - generic [ref=e43]: T-011 run finished
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - generic [ref=e46]: E
+          - generic [ref=e47]: Editor (Coder)
+          - generic [ref=e48]: T-011
+        - generic [ref=e53]: Picked up T-011
+      - generic [ref=e54]:
+        - generic [ref=e55]:
+          - generic [ref=e56]: R
+          - generic [ref=e57]: Reviewer
+          - generic [ref=e58]: ● idle
+        - generic [ref=e59]: T-012 run finished
+  - main [ref=e60]:
+    - generic [ref=e61]:
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - text: Backlog
+          - generic [ref=e64]: "3"
+        - generic [ref=e65]:
+          - article [ref=e66]:
+            - generic [ref=e67]: T-000109
+            - heading "Project Scoped Search" [level=3] [ref=e68]
+            - list [ref=e69]:
+              - listitem [ref=e70]: · try to use the sqlite fts5
+              - listitem [ref=e71]: · should not be slow
+              - listitem [ref=e72]:
+                - button "+ 3 more" [ref=e73]
+            - generic [ref=e74]:
+              - button "Preview T-000109" [ref=e75]
+              - button "Queue to planner" [ref=e79]
+          - article [ref=e80]:
+            - generic [ref=e81]: T-000111
+            - heading "Modal only Steer Prompt" [level=3] [ref=e82]
+            - paragraph [ref=e83]: Show the steer prompt on modal view only
+            - list [ref=e84]:
+              - listitem [ref=e85]: · persist the prompt for additional context for agent
+              - listitem [ref=e86]: · don't show the prompt on tasks list
+            - generic [ref=e87]:
+              - button "Preview T-000111" [ref=e88]
+              - button "Queue to planner" [ref=e92]
+          - article [ref=e93]:
+            - generic [ref=e94]: T-000112
+            - heading "_tmp_delete_test" [level=3] [ref=e95]
+            - paragraph [ref=e96]: temp
+            - list [ref=e97]:
+              - listitem [ref=e98]: · temp
+            - generic [ref=e99]:
+              - button "Preview T-000112" [ref=e100]
+              - button "Queue to planner" [ref=e104]
+      - generic [ref=e105]:
+        - generic [ref=e106]:
+          - text: Planned
+          - generic [ref=e107]: "2"
+        - generic [ref=e108]:
+          - article [ref=e109]:
+            - generic [ref=e110]: T-012
+            - heading "Specs Feature" [level=3] [ref=e111]
+            - paragraph [ref=e112]: Add Button for Done tickets to sync
+            - generic "opencode-go/iceman-contributor-free" [ref=e113]
+            - generic [ref=e114]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=e115]:
+              - listitem [ref=e116]: · icon button
+              - listitem [ref=e117]: · it should sync to project's specs.md file (create if not existing)
+              - listitem [ref=e118]:
+                - button "+ 2 more" [ref=e119]
+            - group [ref=e120]:
+              - 'generic "Challenge: approve (auto-sweep): Verdict: approve" [ref=e121] [cursor=pointer]'
+            - group [ref=e122]:
+              - 'generic "Review: send-back (auto-sweep): d: yes`; repeat …" [ref=e123] [cursor=pointer]'
+            - generic [ref=e124]: "Last: reviewer · 7/12 · Picked up 29h ago"
+            - generic [ref=e125]:
+              - button "Preview T-012" [ref=e126]
+              - button "Queued..." [ref=e130]
+              - button "Cancel T-012" [ref=e131]
+          - article [ref=e134]:
+            - generic [ref=e135]: T-000110
+            - heading "Toaster" [level=3] [ref=e136]
+            - paragraph [ref=e137]: Add global toaster for any tickets that sets to "Done"
+            - generic "opencode-go/iceman-contributor-free" [ref=e138]
+            - list [ref=e139]:
+              - listitem [ref=e140]: · A global (fixed-position, app-level) toast region appears on the board UI and can show toasts for any ticket transitioning to Done (AC1 "globally can toast").
+              - listitem [ref=e141]: · Each Done toast includes the project name (AC2).
+              - listitem [ref=e142]:
+                - button "+ 4 more" [ref=e143]
+            - group [ref=e144]:
+              - 'generic "Challenge: block (auto-sweep): ``` Questions to ask…" [ref=e145] [cursor=pointer]'
+            - generic [ref=e146]: "Last: needs-human · 12/12 · Picked up 24h ago"
+            - generic [ref=e147]:
+              - button "Preview T-000110" [ref=e148]
+              - button "Queued..." [ref=e152]
+              - button "Cancel T-000110" [ref=e153]
+      - generic [ref=e156]:
+        - generic [ref=e157]:
+          - text: Challenged
+          - generic [ref=e158]: "1"
+        - article [ref=e160]:
+          - generic [ref=e161]: T-000101
+          - heading "Steer input in ticket" [level=3] [ref=e162]
+          - generic "mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit" [ref=e163]
+          - list [ref=e164]:
+            - listitem [ref=e165]: · only on preview modal
+            - listitem [ref=e166]: · only on under "Planned" group
+            - listitem [ref=e167]:
+              - button "+ 4 more" [ref=e168]
+          - generic [ref=e169]: "Last: needs-human · 12/12 · Picked up 26h ago"
+          - generic [ref=e170]:
+            - button "Preview T-000101" [ref=e171]
+            - button "Queued..." [ref=e175]
+            - button "Cancel T-000101" [ref=e176]
+      - generic [ref=e179]:
+        - generic [ref=e180]:
+          - text: In Progress
+          - generic [ref=e181]: "1"
+        - article [ref=e183]:
+          - generic [ref=e186]: T-011
+          - heading "Dark Mode" [level=3] [ref=e187]
+          - paragraph [ref=e188]: Add Dark mode toglle
+          - generic "opencode-go/iceman-contributor-free" [ref=e189]
+          - list [ref=e190]:
+            - listitem [ref=e191]: · icon button
+            - listitem [ref=e192]: · persist on cookies
+            - listitem [ref=e193]:
+              - button "+ 1 more" [ref=e194]
+          - group [ref=e195]:
+            - 'generic "Challenge: approve (auto-sweep): rifies. **Must fix…" [ref=e196] [cursor=pointer]'
+          - generic [ref=e197]: "Last: challenger · 5/12 · Picked up 15m ago"
+          - generic [ref=e198]:
+            - button "Preview T-011" [ref=e199]
+            - button "● Processing..." [ref=e203]
+            - button "Cancel T-011" [ref=e204]
+      - generic [ref=e207]:
+        - generic [ref=e208]:
+          - text: Review
+          - generic [ref=e209]: "2"
+        - generic [ref=e210]:
+          - article [ref=e211]:
+            - generic [ref=e212]: T-010
+            - heading "Archive for Done tickets" [level=3] [ref=e213]
+            - paragraph [ref=e214]: add archive for done tickets only
+            - generic "mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit" [ref=e215]
+            - list [ref=e216]:
+              - listitem [ref=e217]: · - icon button
+              - listitem [ref=e218]: · - only for "Done" tickets
+              - listitem [ref=e219]:
+                - button "+ 2 more" [ref=e220]
+            - group [ref=e221]:
+              - 'generic "Challenge: approve (auto-sweep): e sync-overwrite r…" [ref=e222] [cursor=pointer]'
+            - group [ref=e223]:
+              - 'generic "Review: send-back (auto-sweep): n renders normal…" [ref=e224] [cursor=pointer]'
+            - generic [ref=e225]: "Last: editor · 12/12 · Picked up 29h ago"
+            - generic [ref=e226]:
+              - button "Preview T-010" [ref=e227]
+              - button "Queued..." [ref=e231]
+              - button "Cancel T-010" [ref=e232]
+          - article [ref=e235]:
+            - generic [ref=e236]: T-000100
+            - heading "Rename the Run to Queue" [level=3] [ref=e237]
+            - generic "opencode-go/muse-spark-1.3-contributor" [ref=e238]
+            - list [ref=e239]:
+              - listitem [ref=e240]: · Button label reads "Queue to <agent>" instead of "Run <agent>"
+              - listitem [ref=e241]: · Clicking it posts the trigger (adds to queue) and refreshes the board
+              - listitem [ref=e242]:
+                - button "+ 1 more" [ref=e243]
+            - group [ref=e244]:
+              - 'generic "Challenge: approve (auto-sweep): board.html line 14…" [ref=e245] [cursor=pointer]'
+            - generic [ref=e246]: "Last: editor · 12/12 · Picked up 29h ago"
+            - generic [ref=e247]:
+              - button "Preview T-000100" [ref=e248]
+              - button "Queued..." [ref=e252]
+              - button "Cancel T-000100" [ref=e253]
+      - generic [ref=e256]:
+        - generic [ref=e257]:
+          - text: Done
+          - generic [ref=e258]: "12"
+        - generic [ref=e259]:
+          - article [ref=e260]:
+            - generic [ref=e261]: T-001
+            - heading "Add archive button on accounts" [level=3] [ref=e262]
+            - paragraph [ref=e263]: Let admins archive an account from the accounts list
+            - generic [ref=e264]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=e265]:
+              - listitem [ref=e266]: · archive is only callable by an admin (non-admin raises PermissionError)
+              - listitem [ref=e267]: · account row is genuinely archived (archived=True, archived_at + archived_by set)
+              - listitem [ref=e268]:
+                - button "+ 3 more" [ref=e269]
+            - group [ref=e270]:
+              - 'generic "Challenge: approve (auto-sweep): r revise. - **Verd…" [ref=e271] [cursor=pointer]'
+            - group [ref=e272]:
+              - 'generic "Review: approve (auto-sweep): (`sqlite3`, `unitt…" [ref=e273] [cursor=pointer]'
+            - generic [ref=e274]: "Last: reviewer · 10/12"
+            - button "Preview T-001" [ref=e276]
+          - article [ref=e280]:
+            - generic [ref=e281]: T-002
+            - heading "Seed the kanban monitor" [level=3] [ref=e282]
+            - paragraph [ref=e283]: Exercise the planner agent end to end
+            - generic [ref=e284]: Planner
+            - list [ref=e285]:
+              - listitem [ref=e286]: · plan written
+              - listitem [ref=e287]: · to-do added
+            - group [ref=e288]:
+              - 'generic "Challenge: approve (auto-sweep): The revised plan d…" [ref=e289] [cursor=pointer]'
+            - generic [ref=e290]: "Last: reviewer · 3/12"
+            - button "Preview T-002" [ref=e292]
+          - article [ref=e296]:
+            - generic [ref=e297]: T-003
+            - heading "Live agent status indicator" [level=3] [ref=e298]
+            - paragraph [ref=e299]: Show which agent is currently working on which task
+            - generic [ref=e300]: Planner -> Challenger -> Editor
+            - list [ref=e301]:
+              - listitem [ref=e302]: · agent panel renders
+              - listitem [ref=e303]: · working badge pulses
+              - listitem [ref=e304]:
+                - button "+ 1 more" [ref=e305]
+            - group [ref=e306]:
+              - 'generic "Challenge: approve" [ref=e307] [cursor=pointer]'
+            - generic [ref=e308]: "Last: reviewer · 1/12"
+            - button "Preview T-003" [ref=e310]
+          - article [ref=e314]:
+            - generic [ref=e315]: T-005
+            - heading "Ticket Numbering" [level=3] [ref=e316]
+            - paragraph [ref=e317]: Ticket number should be incremental and no duplication
+            - generic [ref=e318]: Planner
+            - list [ref=e319]:
+              - listitem [ref=e320]: "· New task id matches ^T-\\d{6}$ (6 zero-padded digits)."
+              - listitem [ref=e321]: · New id == max(existing ids in tasks/*.md and tasks/DONE.md) + 1, with an empty store treated as max = -1 so the first candidate is 0 (T-000000).
+              - listitem [ref=e322]:
+                - button "+ 2 more" [ref=e323]
+            - group [ref=e324]:
+              - 'generic "Challenge: approve (auto-sweep): scan, padding move…" [ref=e325] [cursor=pointer]'
+            - group [ref=e326]:
+              - 'generic "Review: approve (auto-sweep): Verdict: approve" [ref=e327] [cursor=pointer]'
+            - generic [ref=e328]: "Last: reviewer · 8/12"
+            - button "Preview T-005" [ref=e330]
+          - article [ref=e334]:
+            - generic [ref=e335]: T-006
+            - heading "Queueing Feature" [level=3] [ref=e336]
+            - paragraph [ref=e337]: Queue all requests so "Run <agent>" enqueues work and agents drain their queue one task at a time per project
+            - generic [ref=e338]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=e339]:
+              - listitem [ref=e340]: · Run <agent> on a card enqueues a queue entry (project, agent, task); if the target agent is idle it dispatches immediately, otherwise the card shows a queued state; no duplicate entry exists for the same (project, agent, task) while one is pending
+              - listitem [ref=e341]: · A queue consumer (sweep) dispatches at most one task per (project, agent) at a time; an agent marked "working" is not given a second task until it returns to idle
+              - listitem [ref=e342]:
+                - button "+ 4 more" [ref=e343]
+            - group [ref=e344]:
+              - 'generic "Challenge: approve (auto-sweep): Verdict: approve" [ref=e345] [cursor=pointer]'
+            - group [ref=e346]:
+              - 'generic "Review: approve (auto-sweep): Verdict: approve" [ref=e347] [cursor=pointer]'
+            - generic [ref=e348]: "Last: reviewer · 10/12 · Picked up 30h ago"
+            - button "Preview T-006" [ref=e350]
+          - article [ref=e354]:
+            - generic [ref=e355]: T-007
+            - heading "Ticket Preview" [level=3] [ref=e356]
+            - paragraph [ref=e357]: Add icon button to preview the ticket on modal
+            - generic [ref=e358]: Planner
+            - list [ref=e359]:
+              - listitem [ref=e360]: · icon button for preview
+              - listitem [ref=e361]: · show modal
+              - listitem [ref=e362]:
+                - button "+ 2 more" [ref=e363]
+            - group [ref=e364]:
+              - 'generic "Challenge: approve (auto-sweep): Verdict: approve" [ref=e365] [cursor=pointer]'
+            - group [ref=e366]:
+              - 'generic "Review: approve (auto-sweep): oard.html`: eye-ic…" [ref=e367] [cursor=pointer]'
+            - generic [ref=e368]: "Last: reviewer · 6/12 · Picked up 30h ago"
+            - button "Preview T-007" [ref=e370]
+          - article [ref=e374]:
+            - generic [ref=e375]: T-008
+            - heading "Add Cancel for running tickets" [level=3] [ref=e376]
+            - paragraph [ref=e377]: When an agent pick-up a ticket, it should be cancellable
+            - list [ref=e378]:
+              - listitem [ref=e379]: · icon button for cancel
+              - listitem [ref=e380]: · only on what is actively pickup
+            - group [ref=e381]:
+              - 'generic "Challenge: approve (auto-sweep): Verdict: approve" [ref=e382] [cursor=pointer]'
+            - group [ref=e383]:
+              - 'generic "Review: approve (auto-sweep): igger and sets hol…" [ref=e384] [cursor=pointer]'
+            - generic [ref=e385]: "Last: reviewer · 4/12 · Picked up 29h ago"
+            - button "Preview T-008" [ref=e387]
+          - article [ref=e391]:
+            - generic [ref=e392]: T-009
+            - heading "Delete Ticket" [level=3] [ref=e393]
+            - paragraph [ref=e394]: Can Delete ticket only for not "Done"
+            - generic "opencode-go/iceman-contributor-free" [ref=e395]
+            - list [ref=e396]:
+              - listitem [ref=e397]: · - delete icon button
+              - listitem [ref=e398]: · - only when the ticket is not "Done"
+              - listitem [ref=e399]:
+                - button "+ 1 more" [ref=e400]
+            - group [ref=e401]:
+              - 'generic "Challenge: approve (auto-sweep): Verdict: approve" [ref=e402] [cursor=pointer]'
+            - group [ref=e403]:
+              - 'generic "Review: approve (auto-sweep): ccess, Done reject…" [ref=e404] [cursor=pointer]'
+            - generic [ref=e405]: "Last: reviewer · 3/12 · Picked up 29h ago"
+            - button "Preview T-009" [ref=e407]
+          - article [ref=e411]:
+            - generic [ref=e412]: T-000103
+            - heading "Triage Type" [level=3] [ref=e413]
+            - paragraph [ref=e414]: triage each untriaged task card into FEAT / BUG / SPIKE via planner-only Laya/Jev classification
+            - generic "opencode-go/iceman-contributor-free" [ref=e415]
+            - list [ref=e416]:
+              - listitem [ref=e417]: · only for no type yet
+              - listitem [ref=e418]: · planner only can trigger
+              - listitem [ref=e419]:
+                - button "+ 1 more" [ref=e420]
+            - group [ref=e421]:
+              - 'generic "Challenge: approve (auto-sweep): Verdict: approve" [ref=e422] [cursor=pointer]'
+            - group [ref=e423]:
+              - 'generic "Review: approve (auto-sweep): js` cache is `kanb…" [ref=e424] [cursor=pointer]'
+            - generic [ref=e425]: "Last: reviewer · 3/12 · Picked up 29h ago"
+            - button "Preview T-000103" [ref=e427]
+          - article [ref=e431]:
+            - generic [ref=e432]: T-000106
+            - heading "SQLite FTS5" [level=3] [ref=e433]
+            - paragraph [ref=e434]: Add SQLite FTS5 search to the kanban monitor so task search uses FTS5 MATCH efficiently, with the smallest verifiable change.
+            - generic "opencode-go/iceman-contributor-free" [ref=e435]
+            - list [ref=e436]:
+              - listitem [ref=e437]: "· Task search in the kanban monitor uses an SQLite FTS5 virtual table and `MATCH` query (not a full LIKE scan) on the intended task fields; implementation touches the existing data/search path (`tickets.py` and/or `server.py` as needed)."
+              - listitem [ref=e438]: "· A deterministic check is recorded in Implementation notes showing: FTS5 is available (`PRAGMA compile_options` includes `ENABLE_FTS5` or FTS5 query works), the FTS5 index/table is created, and a `MATCH` search returns the expected task result (command + observed output)."
+              - listitem [ref=e439]:
+                - button "+ 1 more" [ref=e440]
+            - group [ref=e441]:
+              - 'generic "Challenge: approve (auto-sweep): - **Verdict:** app…" [ref=e442] [cursor=pointer]'
+            - group [ref=e443]:
+              - 'generic "Review: approve (auto-sweep): no new dependencie…" [ref=e444] [cursor=pointer]'
+            - generic [ref=e445]: "Last: reviewer · 5/12 · Picked up 27h ago"
+            - button "Preview T-000106" [ref=e447]
+          - article [ref=e451]:
+            - generic [ref=e452]: T-000107
+            - heading "Detailed agent Error" [level=3] [ref=e453]
+            - paragraph [ref=e454]: show detailed error when the task is halted on specific agent
+            - generic "opencode-go/iceman-contributor-free" [ref=e455]
+            - generic [ref=e456]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=e457]:
+              - listitem [ref=e458]: · show exact error
+              - listitem [ref=e459]: · show when rate limited and when to retry
+              - listitem [ref=e460]:
+                - button "+ 4 more" [ref=e461]
+            - group [ref=e462]:
+              - 'generic "Challenge: approve (auto-sweep): d out). Minor impl…" [ref=e463] [cursor=pointer]'
+            - group [ref=e464]:
+              - 'generic "Review: approve (auto-sweep): ross tasks; `AGENT…" [ref=e465] [cursor=pointer]'
+            - generic [ref=e466]: "Last: reviewer · 11/12 · Picked up 27h ago"
+            - button "Preview T-000107" [ref=e468]
+          - article [ref=e472]:
+            - generic [ref=e473]: T-000108
+            - heading "Built for Opencode" [level=3] [ref=e474]
+            - generic "opencode-go/iceman-contributor-free" [ref=e475]
+            - list [ref=e476]:
+              - listitem [ref=e477]: · AGENTS.md carries a short, accurate note that this kanban monitor is tailored to OpenCode (project-scoped subagents, OpenCode session sync, trigger dispatch)
+              - listitem [ref=e478]: · README.md exists at the project root and states the monitor is tailored to OpenCode, with brief run instructions and a pointer to AGENTS.md
+              - listitem [ref=e479]:
+                - button "+ 3 more" [ref=e480]
+            - group [ref=e481]:
+              - 'generic "Challenge: approve (auto-sweep): a served asset). -…" [ref=e482] [cursor=pointer]'
+            - group [ref=e483]:
+              - 'generic "Review: approve (auto-sweep): card matches indep…" [ref=e484] [cursor=pointer]'
+            - generic [ref=e485]: "Last: reviewer · 4/12 · Picked up 26h ago"
+            - button "Preview T-000108" [ref=e487]

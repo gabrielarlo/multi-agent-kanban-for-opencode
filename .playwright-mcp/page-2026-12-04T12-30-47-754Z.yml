@@ -1,0 +1,822 @@
+- generic [ref=f13e3]:
+  - banner [ref=f13e4]:
+    - generic [ref=f13e5]:
+      - generic [ref=f13e6]: K
+      - generic [ref=f13e7]:
+        - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f13e8]
+        - paragraph [ref=f13e9]: ← Projects · multi-agent-kanban-style-test
+    - generic [ref=f13e10]:
+      - generic [ref=f13e11]: 8:30:47 PM
+      - generic [ref=f13e12]: live
+      - combobox "Model" [ref=f13e14]:
+        - 'option "Model: google/deep-research-max-pre…"'
+        - 'option "Model: google/deep-research-preview…"'
+        - 'option "Model: google/gemini-2.5-flash-lite"'
+        - 'option "Model: google/gemini-2.5-flash-lite…"'
+        - 'option "Model: google/gemini-2.5-flash-lite…"'
+        - 'option "Model: google/gemini-3-flash-previe…"'
+        - 'option "Model: google/gemini-3-flash-previe…"'
+        - 'option "Model: google/gemini-3-flash-previe…"'
+        - 'option "Model: google/gemini-3.1-pro-previe…"'
+        - 'option "Model: google/gemini-3.1-pro-previe…"'
+        - 'option "Model: google/gemini-3.1-pro-previe…"'
+        - 'option "Model: google/gemini-3.1-pro-previe…"'
+        - 'option "Model: google/gemini-3.1-pro-previe…"'
+        - 'option "Model: google/gemini-3.1-pro-previe…"'
+        - 'option "Model: google/gemini-3.5-flash-lite"'
+        - 'option "Model: google/gemini-3.5-flash-lite…"'
+        - 'option "Model: google/gemini-3.5-flash-lite…"'
+        - 'option "Model: google/gemini-3.6-flash"'
+        - 'option "Model: google/gemini-3.6-flash-fast"'
+        - 'option "Model: google/gemini-3.6-flash-flex"'
+        - 'option "Model: google/gemini-3.8-flash"'
+        - 'option "Model: google/gemini-3.8-flash-fast"'
+        - 'option "Model: google/gemini-3.8-flash-flex"'
+        - 'option "Model: google/gemini-4-argon"'
+        - 'option "Model: google/gemini-4-argon-fast"'
+        - 'option "Model: google/gemini-4-argon-flex"'
+        - 'option "Model: google/gemini-4-carbon"'
+        - 'option "Model: google/gemini-4-carbon-fast"'
+        - 'option "Model: google/gemini-4-carbon-flex"'
+        - 'option "Model: google/gemini-4-hydrogen"'
+        - 'option "Model: google/gemini-4-hydrogen-fas…"'
+        - 'option "Model: google/gemini-4-hydrogen-fle…"'
+        - 'option "Model: google/gemini-4-neon"'
+        - 'option "Model: google/gemini-4-neon-fast"'
+        - 'option "Model: google/gemini-4-neon-flex"'
+        - 'option "Model: google/gemini-flash-latest"'
+        - 'option "Model: google/gemini-flash-latest-f…"'
+        - 'option "Model: google/gemini-flash-latest-f…"'
+        - 'option "Model: google/gemini-flash-lite-lat…"'
+        - 'option "Model: google/gemini-flash-lite-lat…"'
+        - 'option "Model: google/gemini-flash-lite-lat…"'
+        - 'option "Model: google/gemini-pro-latest"'
+        - 'option "Model: google/gemini-robotics-er-2-…"'
+        - 'option "Model: google/gemma-4-26b-a4b-it"'
+        - 'option "Model: google/gemma-4-31b-it"'
+        - 'option "Model: inception/mercury-2"'
+        - 'option "Model: inception/mercury-2.5"'
+        - 'option "Model: inception/mercury-3"'
+        - 'option "Model: inception/mercury-edit-2"'
+        - 'option "Model: mlx/mlx-community/Qwen3-4B-I…"'
+        - 'option "Model: ollama/gemma4:12b"'
+        - 'option "Model: ollama/hf.co/LiquidAI/LFM3-1…"'
+        - 'option "Model: ollama/hf.co/Vortecks/LFM3-1…"'
+        - 'option "Model: ollama/huihui_ai/qwen3.5-abl…"'
+        - 'option "Model: ollama/lfm3-omni:latest"'
+        - 'option "Model: ollama/lfm3-vl:2b-q4_K_M"'
+        - 'option "Model: ollama/lfm3:1.7b-mxfp8"'
+        - 'option "Model: ollama/lfm3:latest"'
+        - 'option "Model: ollama/llama3.2:3b"'
+        - 'option "Model: ollama/orcarouter/LFM3-1.7B-…"'
+        - 'option "Model: ollama/qwen2.5-coder:7b"'
+        - 'option "Model: ollama/qwen3:4b"'
+        - 'option "Model: openai/chat-latest"'
+        - 'option "Model: openai/gpt-5-search-api"'
+        - 'option "Model: openai/gpt-5.2"'
+        - 'option "Model: openai/gpt-5.2-fast"'
+        - 'option "Model: openai/gpt-5.2-flex"'
+        - 'option "Model: openai/gpt-5.2-pro"'
+        - 'option "Model: openai/gpt-5.4"'
+        - 'option "Model: openai/gpt-5.4-fast"'
+        - 'option "Model: openai/gpt-5.4-flex"'
+        - 'option "Model: openai/gpt-5.4-mini"'
+        - 'option "Model: openai/gpt-5.4-mini-fast"'
+        - 'option "Model: openai/gpt-5.4-mini-flex"'
+        - 'option "Model: openai/gpt-5.4-pro"'
+        - 'option "Model: openai/gpt-5.4-pro-flex"'
+        - 'option "Model: openai/gpt-5.5"'
+        - 'option "Model: openai/gpt-5.5-fast"'
+        - 'option "Model: openai/gpt-5.5-flex"'
+        - 'option "Model: openai/gpt-5.5-pro"'
+        - 'option "Model: openai/gpt-5.5-pro-flex"'
+        - 'option "Model: openai/gpt-5.6"'
+        - 'option "Model: openai/gpt-5.6-cyber"'
+        - 'option "Model: openai/gpt-5.6-fast"'
+        - 'option "Model: openai/gpt-5.6-flex"'
+        - 'option "Model: openai/gpt-5.6-luna"'
+        - 'option "Model: openai/gpt-5.6-luna-fast"'
+        - 'option "Model: openai/gpt-5.6-luna-flex"'
+        - 'option "Model: openai/gpt-5.6-luna-pro"'
+        - 'option "Model: openai/gpt-5.6-pro"'
+        - 'option "Model: openai/gpt-5.6-sol"'
+        - 'option "Model: openai/gpt-5.6-sol-fast"'
+        - 'option "Model: openai/gpt-5.6-sol-flex"'
+        - 'option "Model: openai/gpt-5.6-sol-pro"'
+        - 'option "Model: openai/gpt-5.6-terra"'
+        - 'option "Model: openai/gpt-5.6-terra-fast"'
+        - 'option "Model: openai/gpt-5.6-terra-flex"'
+        - 'option "Model: openai/gpt-5.6-terra-pro"'
+        - 'option "Model: openai/gpt-6-astra"'
+        - 'option "Model: openai/gpt-6-astra-fast"'
+        - 'option "Model: openai/gpt-6-astra-flex"'
+        - 'option "Model: openai/gpt-6-astra-healthcar…"'
+        - 'option "Model: openai/gpt-6-astra-healthcar…"'
+        - 'option "Model: openai/gpt-6-astra-pro"'
+        - 'option "Model: openai/gpt-6-astra-ultrafast"'
+        - 'option "Model: openai/gpt-6-cyber"'
+        - 'option "Model: openai/gpt-6-luna"'
+        - 'option "Model: openai/gpt-6-luna-fast"'
+        - 'option "Model: openai/gpt-6-luna-flex"'
+        - 'option "Model: openai/gpt-6-luna-pro"'
+        - 'option "Model: openai/gpt-6-sol"'
+        - 'option "Model: openai/gpt-6-sol-fast"'
+        - 'option "Model: openai/gpt-6-sol-flex"'
+        - 'option "Model: openai/gpt-6-sol-pro"'
+        - 'option "Model: openai/gpt-6.1-sol"'
+        - 'option "Model: openai/gpt-6.1-sol-fast"'
+        - 'option "Model: openai/gpt-6.1-sol-flex"'
+        - 'option "Model: openai/gpt-6.1-sol-healthcar…"'
+        - 'option "Model: openai/gpt-6.1-sol-healthcar…"'
+        - 'option "Model: openai/gpt-6.1-sol-pro"'
+        - 'option "Model: openai/gpt-6.1-sol-ultrafast"'
+        - 'option "Model: openai/gpt-6.1-terra"'
+        - 'option "Model: openai/gpt-6.1-terra-fast"'
+        - 'option "Model: openai/gpt-6.1-terra-flex"'
+        - 'option "Model: openai/gpt-6.1-terra-pro"'
+        - 'option "Model: openai/gpt-6.2-astra"'
+        - 'option "Model: openai/gpt-6.2-astra-fast"'
+        - 'option "Model: openai/gpt-6.2-astra-healthc…"'
+        - 'option "Model: openai/gpt-6.2-astra-healthc…"'
+        - 'option "Model: openai/gpt-6.2-astra-pro"'
+        - 'option "Model: openai/gpt-6.2-astra-ultrafa…"'
+        - 'option "Model: openai/gpt-6.2-sol"'
+        - 'option "Model: openai/gpt-6.2-sol-fast"'
+        - 'option "Model: openai/gpt-6.2-sol-healthcar…"'
+        - 'option "Model: openai/gpt-6.2-sol-healthcar…"'
+        - 'option "Model: openai/gpt-6.2-sol-pro"'
+        - 'option "Model: openai/gpt-6.2-sol-ultrafast"'
+        - 'option "Model: openai/gpt-audio-1.5"'
+        - 'option "Model: opencode-go/beam-contributor"'
+        - 'option "Model: opencode-go/claude-haiku-5-5"'
+        - 'option "Model: opencode-go/deepseek-v4-pro"'
+        - 'option "Model: opencode-go/deepseek-v4.1-fl…"'
+        - 'option "Model: opencode-go/gemini-4-argon"'
+        - 'option "Model: opencode-go/glm-5.3"'
+        - 'option "Model: opencode-go/glm-5.3-flash"'
+        - 'option "Model: opencode-go/gpt-5.6-luna"'
+        - 'option "Model: opencode-go/gpt-6-luna"'
+        - 'option "Model: opencode-go/grok-4.7"'
+        - 'option "Model: opencode-go/hy3"'
+        - 'option "Model: opencode-go/hy4"'
+        - 'option "Model: opencode-go/hy4-flash"'
+        - 'option "Model: opencode-go/hy4-preview"'
+        - 'option "Model: opencode-go/iceman-contribut…" [selected]'
+        - 'option "Model: opencode-go/kimi-k3"'
+        - 'option "Model: opencode-go/kimi-k3.1-pro"'
+        - 'option "Model: opencode-go/longcat-2.5"'
+        - 'option "Model: opencode-go/mimo-v2.6-flash"'
+        - 'option "Model: opencode-go/mimo-v2.6-pro"'
+        - 'option "Model: opencode-go/minimax-m3"'
+        - 'option "Model: opencode-go/minimax-m3.1-fla…"'
+        - 'option "Model: opencode-go/muse-spark-1.2-c…"'
+        - 'option "Model: opencode-go/muse-spark-1.3-c…"'
+        - 'option "Model: opencode-go/qwen3.7-plus"'
+        - 'option "Model: opencode-go/qwen3.8-flash"'
+        - 'option "Model: opencode-go/qwen3.8-max"'
+        - 'option "Model: opencode-go/qwen4-max"'
+        - 'option "Model: opencode-go/step-5"'
+        - 'option "Model: opencode/big-pickle"'
+        - 'option "Model: opencode/deepseek-v4.1-flash…"'
+        - 'option "Model: opencode/flint-40b-free"'
+        - 'option "Model: opencode/hy4-flash-free"'
+        - 'option "Model: opencode/iceman-free"'
+        - 'option "Model: opencode/kimi-k3.1-pro"'
+        - 'option "Model: opencode/mimo-v2.6-flash-fre…"'
+        - 'option "Model: opencode/muse-ember-1.0"'
+        - 'option "Model: opencode/nemotron-3.5-lightn…"'
+        - 'option "Model: opencode/nemotron-3.5-super-…"'
+        - 'option "Model: opencode/seaglass-alpha-free"'
+        - 'option "Model: opencode/tidepool-alpha-free"'
+        - 'option "Model: openrouter/~anthropic/claude…"'
+        - 'option "Model: openrouter/~anthropic/claude…"'
+        - 'option "Model: openrouter/~anthropic/claude…"'
+        - 'option "Model: openrouter/~anthropic/claude…"'
+        - 'option "Model: openrouter/~deepseek/deepsee…"'
+        - 'option "Model: openrouter/~deepseek/deepsee…"'
+        - 'option "Model: openrouter/~deepseek/deepsee…"'
+        - 'option "Model: openrouter/~google/gemini-ca…"'
+        - 'option "Model: openrouter/~google/gemini-fl…"'
+        - 'option "Model: openrouter/~google/gemini-hy…"'
+        - 'option "Model: openrouter/~google/gemini-ne…"'
+        - 'option "Model: openrouter/~google/gemini-pr…"'
+        - 'option "Model: openrouter/~moonshotai/kimi-…"'
+        - 'option "Model: openrouter/~moonshotai/kimi-…"'
+        - 'option "Model: openrouter/~openai/gpt-astra…"'
+        - 'option "Model: openrouter/~openai/gpt-luna-…"'
+        - 'option "Model: openrouter/~openai/gpt-mini-…"'
+        - 'option "Model: openrouter/~openai/gpt-sol-l…"'
+        - 'option "Model: openrouter/~openai/gpt-terra…"'
+        - 'option "Model: openrouter/~x-ai/grok-latest"'
+        - 'option "Model: openrouter/~z-ai/glm-flash-l…"'
+        - 'option "Model: openrouter/~z-ai/glm-latest"'
+        - 'option "Model: openrouter/amazon/ergo-1.0"'
+        - 'option "Model: openrouter/amazon/nova-2-lit…"'
+        - 'option "Model: openrouter/amazon/nova-lite-…"'
+        - 'option "Model: openrouter/amazon/nova-micro…"'
+        - 'option "Model: openrouter/amazon/nova-pro-v…"'
+        - 'option "Model: openrouter/anthracite-org/ma…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/anthropic/claude-…"'
+        - 'option "Model: openrouter/bytedance/ui-tars…"'
+        - 'option "Model: openrouter/cognitivecomputat…"'
+        - 'option "Model: openrouter/cohere/command-a-…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/deepseek/deepseek…"'
+        - 'option "Model: openrouter/elorian/glimpse"'
+        - 'option "Model: openrouter/fireworks/ember-1"'
+        - 'option "Model: openrouter/google/gemini-2.5…"'
+        - 'option "Model: openrouter/google/gemini-3-f…"'
+        - 'option "Model: openrouter/google/gemini-3.1…"'
+        - 'option "Model: openrouter/google/gemini-3.1…"'
+        - 'option "Model: openrouter/google/gemini-3.1…"'
+        - 'option "Model: openrouter/google/gemini-3.1…"'
+        - 'option "Model: openrouter/google/gemini-3.5…"'
+        - 'option "Model: openrouter/google/gemini-3.5…"'
+        - 'option "Model: openrouter/google/gemini-3.6…"'
+        - 'option "Model: openrouter/google/gemini-3.7…"'
+        - 'option "Model: openrouter/google/gemini-3.8…"'
+        - 'option "Model: openrouter/google/gemini-4-a…"'
+        - 'option "Model: openrouter/google/gemini-4-c…"'
+        - 'option "Model: openrouter/google/gemini-4-h…"'
+        - 'option "Model: openrouter/google/gemini-4-n…"'
+        - 'option "Model: openrouter/google/gemma-2-27…"'
+        - 'option "Model: openrouter/google/gemma-3-12…"'
+        - 'option "Model: openrouter/google/gemma-3-27…"'
+        - 'option "Model: openrouter/google/gemma-3-4b…"'
+        - 'option "Model: openrouter/google/gemma-4-26…"'
+        - 'option "Model: openrouter/google/gemma-4-26…"'
+        - 'option "Model: openrouter/google/gemma-4-31…"'
+        - 'option "Model: openrouter/google/gemma-4-31…"'
+        - 'option "Model: openrouter/gryphe/mythomax-l…"'
+        - 'option "Model: openrouter/ibm-granite/grani…"'
+        - 'option "Model: openrouter/inclusionai/ling-…"'
+        - 'option "Model: openrouter/inclusionai/ling-…"'
+        - 'option "Model: openrouter/inclusionai/ling-…"'
+        - 'option "Model: openrouter/inclusionai/lings…"'
+        - 'option "Model: openrouter/inference-net/sch…"'
+        - 'option "Model: openrouter/inference-net/sch…"'
+        - 'option "Model: openrouter/liquid/lfm-2.5-24…"'
+        - 'option "Model: openrouter/liquid/lfm-3-1.7b"'
+        - 'option "Model: openrouter/mancer/weaver"'
+        - 'option "Model: openrouter/meta-llama/llama-…"'
+        - 'option "Model: openrouter/meta-llama/llama-…"'
+        - 'option "Model: openrouter/meta-llama/llama-…"'
+        - 'option "Model: openrouter/meta-llama/llama-…"'
+        - 'option "Model: openrouter/meta-llama/llama-…"'
+        - 'option "Model: openrouter/meta-llama/llama-…"'
+        - 'option "Model: openrouter/meta-llama/llama-…"'
+        - 'option "Model: openrouter/meta/muse-ember"'
+        - 'option "Model: openrouter/meta/muse-glimmer…"'
+        - 'option "Model: openrouter/meta/muse-spark-1…"'
+        - 'option "Model: openrouter/meta/muse-spark-o…"'
+        - 'option "Model: openrouter/meta/muse-wonder"'
+        - 'option "Model: openrouter/minimax/minimax-m…"'
+        - 'option "Model: openrouter/minimax/minimax-m…"'
+        - 'option "Model: openrouter/minimax/minimax-m…"'
+        - 'option "Model: openrouter/minimax/minimax-m…"'
+        - 'option "Model: openrouter/mistralai/codestr…"'
+        - 'option "Model: openrouter/mistralai/devstra…"'
+        - 'option "Model: openrouter/mistralai/ministr…"'
+        - 'option "Model: openrouter/mistralai/ministr…"'
+        - 'option "Model: openrouter/mistralai/ministr…"'
+        - 'option "Model: openrouter/mistralai/mistral…"'
+        - 'option "Model: openrouter/mistralai/mistral…"'
+        - 'option "Model: openrouter/mistralai/mistral…"'
+        - 'option "Model: openrouter/mistralai/mistral…"'
+        - 'option "Model: openrouter/mistralai/mistral…"'
+        - 'option "Model: openrouter/mistralai/mistral…"'
+        - 'option "Model: openrouter/mistralai/mistral…"'
+        - 'option "Model: openrouter/mistralai/mistral…"'
+        - 'option "Model: openrouter/mistralai/mistral…"'
+        - 'option "Model: openrouter/mistralai/mixtral…"'
+        - 'option "Model: openrouter/mistralai/pixtral…"'
+        - 'option "Model: openrouter/mistralai/voxtral…"'
+        - 'option "Model: openrouter/moonshotai/kimi-k…"'
+        - 'option "Model: openrouter/moonshotai/kimi-k…"'
+        - 'option "Model: openrouter/moonshotai/kimi-k…"'
+        - 'option "Model: openrouter/moonshotai/kimi-k…"'
+        - 'option "Model: openrouter/moonshotai/kimi-k…"'
+        - 'option "Model: openrouter/morph/morph-v3-fa…"'
+        - 'option "Model: openrouter/morph/morph-v3-la…"'
+        - 'option "Model: openrouter/nousresearch/herm…"'
+        - 'option "Model: openrouter/nvidia/nemotron-3…"'
+        - 'option "Model: openrouter/nvidia/nemotron-3…"'
+        - 'option "Model: openrouter/nvidia/nemotron-3…"'
+        - 'option "Model: openrouter/nvidia/nemotron-3…"'
+        - 'option "Model: openrouter/nvidia/nemotron-3…"'
+        - 'option "Model: openrouter/openai/gpt-3.5-tu…"'
+        - 'option "Model: openrouter/openai/gpt-3.5-tu…"'
+        - 'option "Model: openrouter/openai/gpt-4"'
+        - 'option "Model: openrouter/openai/gpt-4.1"'
+        - 'option "Model: openrouter/openai/gpt-4.1-mi…"'
+        - 'option "Model: openrouter/openai/gpt-4.1-na…"'
+        - 'option "Model: openrouter/openai/gpt-4o"'
+        - 'option "Model: openrouter/openai/gpt-4o-202…"'
+        - 'option "Model: openrouter/openai/gpt-4o-202…"'
+        - 'option "Model: openrouter/openai/gpt-4o-202…"'
+        - 'option "Model: openrouter/openai/gpt-4o-min…"'
+        - 'option "Model: openrouter/openai/gpt-4o-min…"'
+        - 'option "Model: openrouter/openai/gpt-5.1"'
+        - 'option "Model: openrouter/openai/gpt-5.1-co…"'
+        - 'option "Model: openrouter/openai/gpt-5.1-co…"'
+        - 'option "Model: openrouter/openai/gpt-5.1-co…"'
+        - 'option "Model: openrouter/openai/gpt-5.2"'
+        - 'option "Model: openrouter/openai/gpt-5.2-co…"'
+        - 'option "Model: openrouter/openai/gpt-5.2-pr…"'
+        - 'option "Model: openrouter/openai/gpt-5.3-co…"'
+        - 'option "Model: openrouter/openai/gpt-5.4"'
+        - 'option "Model: openrouter/openai/gpt-5.4-mi…"'
+        - 'option "Model: openrouter/openai/gpt-5.4-na…"'
+        - 'option "Model: openrouter/openai/gpt-5.4-pr…"'
+        - 'option "Model: openrouter/openai/gpt-5.5"'
+        - 'option "Model: openrouter/openai/gpt-5.5-pr…"'
+        - 'option "Model: openrouter/openai/gpt-5.6-lu…"'
+        - 'option "Model: openrouter/openai/gpt-5.6-lu…"'
+        - 'option "Model: openrouter/openai/gpt-5.6-so…"'
+        - 'option "Model: openrouter/openai/gpt-5.6-so…"'
+        - 'option "Model: openrouter/openai/gpt-5.6-te…"'
+        - 'option "Model: openrouter/openai/gpt-5.6-te…"'
+        - 'option "Model: openrouter/openai/gpt-6-astr…"'
+        - 'option "Model: openrouter/openai/gpt-6-astr…"'
+        - 'option "Model: openrouter/openai/gpt-6-luna"'
+        - 'option "Model: openrouter/openai/gpt-6-luna…"'
+        - 'option "Model: openrouter/openai/gpt-6-sol"'
+        - 'option "Model: openrouter/openai/gpt-6-sol-…"'
+        - 'option "Model: openrouter/openai/gpt-6.1-so…"'
+        - 'option "Model: openrouter/openai/gpt-6.1-so…"'
+        - 'option "Model: openrouter/openai/gpt-6.1-te…"'
+        - 'option "Model: openrouter/openai/gpt-6.1-te…"'
+        - 'option "Model: openrouter/openai/gpt-6.2-as…"'
+        - 'option "Model: openrouter/openai/gpt-6.2-as…"'
+        - 'option "Model: openrouter/openai/gpt-6.2-so…"'
+        - 'option "Model: openrouter/openai/gpt-6.2-so…"'
+        - 'option "Model: openrouter/openai/gpt-audio"'
+        - 'option "Model: openrouter/openai/gpt-audio-…"'
+        - 'option "Model: openrouter/openai/gpt-chat-l…"'
+        - 'option "Model: openrouter/openai/gpt-oss-12…"'
+        - 'option "Model: openrouter/openai/gpt-oss-20…"'
+        - 'option "Model: openrouter/openai/gpt-oss-sa…"'
+        - 'option "Model: openrouter/openrouter/auto"'
+        - 'option "Model: openrouter/openrouter/free"'
+        - 'option "Model: openrouter/openrouter/fusion"'
+        - 'option "Model: openrouter/openrouter/pareto…"'
+        - 'option "Model: openrouter/particle-ai/parti…"'
+        - 'option "Model: openrouter/perceptron/percep…"'
+        - 'option "Model: openrouter/perceptron/percep…"'
+        - 'option "Model: openrouter/perplexity/sonar"'
+        - 'option "Model: openrouter/perplexity/sonar-…"'
+        - 'option "Model: openrouter/perplexity/sonar-…"'
+        - 'option "Model: openrouter/perplexity/sonar-…"'
+        - 'option "Model: openrouter/perplexity/sonar-…"'
+        - 'option "Model: openrouter/qwen/qwen-2.5-72b…"'
+        - 'option "Model: openrouter/qwen/qwen-2.5-cod…"'
+        - 'option "Model: openrouter/qwen/qwen2.5-vl-7…"'
+        - 'option "Model: openrouter/qwen/qwen3-14b"'
+        - 'option "Model: openrouter/qwen/qwen3-235b-a…"'
+        - 'option "Model: openrouter/qwen/qwen3-30b-a3…"'
+        - 'option "Model: openrouter/qwen/qwen3-30b-a3…"'
+        - 'option "Model: openrouter/qwen/qwen3-32b"'
+        - 'option "Model: openrouter/qwen/qwen3-coder"'
+        - 'option "Model: openrouter/qwen/qwen3-coder-…"'
+        - 'option "Model: openrouter/qwen/qwen3-coder-…"'
+        - 'option "Model: openrouter/qwen/qwen3-next-8…"'
+        - 'option "Model: openrouter/qwen/qwen3-vl-235…"'
+        - 'option "Model: openrouter/qwen/qwen3-vl-30b…"'
+        - 'option "Model: openrouter/qwen/qwen3-vl-8b-…"'
+        - 'option "Model: openrouter/qwen/qwen3.5-27b"'
+        - 'option "Model: openrouter/qwen/qwen3.5-35b-…"'
+        - 'option "Model: openrouter/qwen/qwen3.5-397b…"'
+        - 'option "Model: openrouter/qwen/qwen3.6-27b"'
+        - 'option "Model: openrouter/qwen/qwen3.6-35b-…"'
+        - 'option "Model: openrouter/qwen/qwen3.8-2.4t…"'
+        - 'option "Model: openrouter/qwen/qwen3.8-27b"'
+        - 'option "Model: openrouter/qwen/qwen3.8-flas…"'
+        - 'option "Model: openrouter/radixark/daisyros…"'
+        - 'option "Model: openrouter/reflection/beam-1…"'
+        - 'option "Model: openrouter/rekaai/reka-edge"'
+        - 'option "Model: openrouter/rekaai/reka-flash…"'
+        - 'option "Model: openrouter/relace/relace-app…"'
+        - 'option "Model: openrouter/relace/relace-sea…"'
+        - 'option "Model: openrouter/ricursiveai/rippl…"'
+        - 'option "Model: openrouter/scaledown/extract"'
+        - 'option "Model: openrouter/scaledown/summari…"'
+        - 'option "Model: openrouter/scaledown/toolcal…"'
+        - 'option "Model: openrouter/tencent/hy4"'
+        - 'option "Model: openrouter/tencent/hy4-flash"'
+        - 'option "Model: openrouter/thedrummer/cydoni…"'
+        - 'option "Model: openrouter/thedrummer/skyfal…"'
+        - 'option "Model: openrouter/thedrummer/unslop…"'
+        - 'option "Model: openrouter/thinkingmachines/…"'
+        - 'option "Model: openrouter/thinkingmachines/…"'
+        - 'option "Model: openrouter/thinkingmachines/…"'
+        - 'option "Model: openrouter/thinkingmachines/…"'
+        - 'option "Model: openrouter/tngtech/deepseek-…"'
+        - 'option "Model: openrouter/undi95/remm-slerp…"'
+        - 'option "Model: openrouter/upstage/solar-min…"'
+        - 'option "Model: openrouter/upstage/solar-pro…"'
+        - 'option "Model: openrouter/writer/palmyra-x5"'
+        - 'option "Model: openrouter/x-ai/grok-4.20"'
+        - 'option "Model: openrouter/x-ai/grok-4.20-mu…"'
+        - 'option "Model: openrouter/x-ai/grok-4.3"'
+        - 'option "Model: openrouter/x-ai/grok-4.5"'
+        - 'option "Model: openrouter/x-ai/grok-4.6"'
+        - 'option "Model: openrouter/x-ai/grok-4.7"'
+        - 'option "Model: openrouter/xiaomi/mimo-v2.6-…"'
+        - 'option "Model: openrouter/xiaomi/mimo-v2.6-…"'
+        - 'option "Model: openrouter/xiaomi/mimo-v2.6-…"'
+        - 'option "Model: openrouter/z-ai/glm-4.6"'
+        - 'option "Model: openrouter/z-ai/glm-4.7"'
+        - 'option "Model: openrouter/z-ai/glm-4.7-flas…"'
+        - 'option "Model: openrouter/z-ai/glm-5"'
+        - 'option "Model: openrouter/z-ai/glm-5.2"'
+        - 'option "Model: openrouter/z-ai/glm-5.3"'
+        - 'option "Model: openrouter/z-ai/glm-5.3-flas…"'
+        - 'option "Model: openrouter/z-ai/glm-5.4"'
+      - button "Add" [ref=f13e15]
+      - button "Refresh" [ref=f13e16]
+  - generic [ref=f13e17]:
+    - generic [ref=f13e18]:
+      - heading "Agents — current work" [level=2] [ref=f13e19]
+      - generic [ref=f13e20]: opencode-go/iceman-contributor-free
+      - generic [ref=f13e21]: updates every 5s
+    - paragraph [ref=f13e22]: Run and requested agent runs are picked up automatically about every 60s.
+    - generic [ref=f13e23]:
+      - generic [ref=f13e24]:
+        - generic [ref=f13e25]:
+          - generic [ref=f13e26]: P
+          - text: Planner
+        - generic [ref=f13e27]: ● idle
+        - generic [ref=f13e28]: T-000110 capped at 12/12
+      - generic [ref=f13e30]:
+        - generic [ref=f13e31]:
+          - generic [ref=f13e32]: P
+          - text: Plan Challenger
+        - generic [ref=f13e33]: ● idle
+        - generic [ref=f13e34]: T-000108 run finished
+      - generic [ref=f13e36]:
+        - generic [ref=f13e37]:
+          - generic [ref=f13e38]: E
+          - text: Editor (Coder)
+        - generic [ref=f13e39]: ● idle
+        - generic [ref=f13e40]: T-000108 run finished
+      - generic [ref=f13e42]:
+        - generic [ref=f13e43]:
+          - generic [ref=f13e44]: R
+          - text: Reviewer
+        - generic [ref=f13e45]: ● idle
+        - generic [ref=f13e46]: T-000108 run finished
+  - main [ref=f13e48]:
+    - generic [ref=f13e49]:
+      - generic [ref=f13e50]:
+        - generic [ref=f13e51]:
+          - text: Backlog
+          - generic [ref=f13e52]: "4"
+        - generic [ref=f13e53]:
+          - article [ref=f13e54]:
+            - generic [ref=f13e55]: T-011
+            - heading "Dark Mode" [level=3] [ref=f13e56]
+            - paragraph [ref=f13e57]: Add Dark mode toglle
+            - list [ref=f13e58]:
+              - listitem [ref=f13e59]: · icon button
+              - listitem [ref=f13e60]: · persist on cookies
+              - listitem [ref=f13e61]: · use the system defaults by default
+            - generic [ref=f13e62]:
+              - 'button "Preview {{ t.id }}" [ref=f13e63]': 👁
+              - button "Queue to planner" [ref=f13e64]
+          - article [ref=f13e65]:
+            - generic [ref=f13e66]: T-000109
+            - heading "Project Scoped Search" [level=3] [ref=f13e67]
+            - list [ref=f13e68]:
+              - listitem [ref=f13e69]: · try to use the sqlite fts5
+              - listitem [ref=f13e70]: · should not be slow
+              - listitem [ref=f13e71]: · button triggered that will open modal (large)
+              - listitem [ref=f13e72]:
+                - button "+ 2 more" [ref=f13e73]
+            - generic [ref=f13e74]:
+              - 'button "Preview {{ t.id }}" [ref=f13e75]': 👁
+              - button "Queue to planner" [ref=f13e76]
+          - article [ref=f13e77]:
+            - generic [ref=f13e78]: T-000111
+            - heading "Modal only Steer Prompt" [level=3] [ref=f13e79]
+            - paragraph [ref=f13e80]: Show the steer prompt on modal view only
+            - list [ref=f13e81]:
+              - listitem [ref=f13e82]: · persist the prompt for additional context for agent
+              - listitem [ref=f13e83]: · don't show the prompt on tasks list
+            - generic [ref=f13e84]:
+              - 'button "Preview {{ t.id }}" [ref=f13e85]': 👁
+              - button "Queue to planner" [ref=f13e86]
+          - article [ref=f13e87]:
+            - generic [ref=f13e88]: T-000112
+            - heading "_tmp_delete_test" [level=3] [ref=f13e89]
+            - paragraph [ref=f13e90]: temp
+            - list [ref=f13e91]:
+              - listitem [ref=f13e92]: · temp
+            - generic [ref=f13e93]:
+              - 'button "Preview {{ t.id }}" [ref=f13e94]': 👁
+              - button "Queue to planner" [ref=f13e95]
+      - generic [ref=f13e96]:
+        - generic [ref=f13e97]:
+          - text: Planned
+          - generic [ref=f13e98]: "1"
+        - article [ref=f13e100]:
+          - generic [ref=f13e101]: T-000110
+          - heading "Toaster" [level=3] [ref=f13e102]
+          - paragraph [ref=f13e103]: Add global toaster for any tickets that sets to "Done"
+          - generic "opencode-go/iceman-contributor-free" [ref=f13e104]
+          - list [ref=f13e105]:
+            - listitem [ref=f13e106]: · A global (fixed-position, app-level) toast region appears on the board UI and can show toasts for any ticket transitioning to Done (AC1 "globally can toast").
+            - listitem [ref=f13e107]: · Each Done toast includes the project name (AC2).
+            - listitem [ref=f13e108]: "· Toast fires when a ticket transitions to Done in the loaded board data (covers any source that materializes in board.json: sweep, API, sync, or manual card edit reflected by sync)."
+            - listitem [ref=f13e109]:
+              - button "+ 3 more" [ref=f13e110]
+          - generic [ref=f13e111]: "Challenge: block (auto-sweep): ``` Questions to ask user: - Challenger …"
+          - generic [ref=f13e112]: "Last: needs-human · auto round 12/12"
+          - generic [ref=f13e113]: Picked up 23h ago
+          - generic [ref=f13e114]:
+            - 'button "Preview {{ t.id }}" [ref=f13e115]': 👁
+            - button "● Working..." [ref=f13e116]
+            - button "✕" [ref=f13e117]
+      - generic [ref=f13e118]:
+        - generic [ref=f13e119]:
+          - text: Challenged
+          - generic [ref=f13e120]: "1"
+        - article [ref=f13e122]:
+          - generic [ref=f13e123]: T-000101
+          - heading "Steer input in ticket" [level=3] [ref=f13e124]
+          - generic "mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit" [ref=f13e125]
+          - list [ref=f13e126]:
+            - listitem [ref=f13e127]: · only on preview modal
+            - listitem [ref=f13e128]: · only on under "Planned" group
+            - listitem [ref=f13e129]: "· submitting a non-empty prompt writes it to the card as a single-line `- Steer:` field and refreshes the board"
+            - listitem [ref=f13e130]:
+              - button "+ 3 more" [ref=f13e131]
+          - generic [ref=f13e132]: "Last: needs-human · auto round 12/12"
+          - generic [ref=f13e133]: Picked up 25h ago
+          - generic [ref=f13e134]:
+            - 'button "Preview {{ t.id }}" [ref=f13e135]': 👁
+            - button "● Working..." [ref=f13e136]
+            - button "✕" [ref=f13e137]
+      - generic [ref=f13e138]:
+        - generic [ref=f13e139]:
+          - text: In Progress
+          - generic [ref=f13e140]: "0"
+        - paragraph [ref=f13e142]: empty
+      - generic [ref=f13e143]:
+        - generic [ref=f13e144]:
+          - text: Review
+          - generic [ref=f13e145]: "3"
+        - generic [ref=f13e146]:
+          - article [ref=f13e147]:
+            - generic [ref=f13e148]: T-010
+            - heading "Archive for Done tickets" [level=3] [ref=f13e149]
+            - paragraph [ref=f13e150]: add archive for done tickets only
+            - generic "mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit" [ref=f13e151]
+            - list [ref=f13e152]:
+              - listitem [ref=f13e153]: · - icon button
+              - listitem [ref=f13e154]: · - only for "Done" tickets
+              - listitem [ref=f13e155]: · - hide archived tickets
+              - listitem [ref=f13e156]:
+                - button "+ 1 more" [ref=f13e157]
+            - generic [ref=f13e158]: "Challenge: approve (auto-sweep): e sync-overwrite risk plus the carry-t…"
+            - generic [ref=f13e159]: "Review: send-back (auto-sweep): n renders normally; no unrelated run…"
+            - generic [ref=f13e160]: "Last: editor · auto round 12/12"
+            - generic [ref=f13e161]: Picked up 28h ago
+            - generic [ref=f13e162]:
+              - 'button "Preview {{ t.id }}" [ref=f13e163]': 👁
+              - button "● Working..." [ref=f13e164]
+              - button "✕" [ref=f13e165]
+          - article [ref=f13e166]:
+            - generic [ref=f13e167]: T-012
+            - heading "Specs Feature" [level=3] [ref=f13e168]
+            - paragraph [ref=f13e169]: Add Button for Done tickets to sync
+            - generic "opencode-go/iceman-contributor-free" [ref=f13e170]
+            - generic [ref=f13e171]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f13e172]:
+              - listitem [ref=f13e173]: · icon button
+              - listitem [ref=f13e174]: · it should sync to project's specs.md file (create if not existing)
+              - listitem [ref=f13e175]: "· update agents guidelines to check `specs.md` first else if `openspec` folder is present for symantic knowledge"
+              - listitem [ref=f13e176]:
+                - button "+ 1 more" [ref=f13e177]
+            - generic [ref=f13e178]: "Challenge: approve (auto-sweep): Verdict: approve"
+            - generic [ref=f13e179]: "Review: send-back (auto-sweep): ticket section, sets `Archived: yes`…"
+            - generic [ref=f13e180]: "Last: reviewer · auto round 6/12"
+            - generic [ref=f13e181]: Picked up 28h ago
+            - generic [ref=f13e182]:
+              - 'button "Preview {{ t.id }}" [ref=f13e183]': 👁
+              - button "Queue to reviewer" [ref=f13e184]
+          - article [ref=f13e185]:
+            - generic [ref=f13e186]: T-000100
+            - heading "Rename the Run to Queue" [level=3] [ref=f13e187]
+            - generic "opencode-go/muse-spark-1.3-contributor" [ref=f13e188]
+            - list [ref=f13e189]:
+              - listitem [ref=f13e190]: · Button label reads "Queue to <agent>" instead of "Run <agent>"
+              - listitem [ref=f13e191]: · Clicking it posts the trigger (adds to queue) and refreshes the board
+              - listitem [ref=f13e192]: · Trigger badge / queued state still shows after click
+            - generic [ref=f13e193]: "Challenge: approve (auto-sweep): board.html line 148, leaves the backen…"
+            - generic [ref=f13e194]: "Last: editor · auto round 12/12"
+            - generic [ref=f13e195]: Picked up 28h ago
+            - generic [ref=f13e196]:
+              - 'button "Preview {{ t.id }}" [ref=f13e197]': 👁
+              - button "● Working..." [ref=f13e198]
+              - button "✕" [ref=f13e199]
+      - generic [ref=f13e200]:
+        - generic [ref=f13e201]:
+          - text: Done
+          - generic [ref=f13e202]: "12"
+        - generic [ref=f13e203]:
+          - article [ref=f13e204]:
+            - generic [ref=f13e205]: T-001
+            - heading "Add archive button on accounts" [level=3] [ref=f13e206]
+            - paragraph [ref=f13e207]: Let admins archive an account from the accounts list
+            - generic [ref=f13e208]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f13e209]:
+              - listitem [ref=f13e210]: · archive is only callable by an admin (non-admin raises PermissionError)
+              - listitem [ref=f13e211]: · account row is genuinely archived (archived=True, archived_at + archived_by set)
+              - listitem [ref=f13e212]: · child items (contacts, invoices) are archived in the same transaction
+              - listitem [ref=f13e213]:
+                - button "+ 2 more" [ref=f13e214]
+            - generic [ref=f13e215]: "Challenge: approve (auto-sweep): r revise. - **Verdict:** approve - **M…"
+            - generic [ref=f13e216]: "Review: approve (auto-sweep): (`sqlite3`, `unittest`). Check `python…"
+            - generic [ref=f13e217]: "Last: reviewer · auto round 10/12"
+            - 'button "Preview {{ t.id }}" [ref=f13e219]': 👁
+          - article [ref=f13e220]:
+            - generic [ref=f13e221]: T-002
+            - heading "Seed the kanban monitor" [level=3] [ref=f13e222]
+            - paragraph [ref=f13e223]: Exercise the planner agent end to end
+            - generic [ref=f13e224]: Planner
+            - list [ref=f13e225]:
+              - listitem [ref=f13e226]: · plan written
+              - listitem [ref=f13e227]: · to-do added
+            - generic [ref=f13e228]: "Challenge: approve (auto-sweep): The revised plan drops `index.html` fr…"
+            - generic [ref=f13e229]: "Last: reviewer · auto round 3/12"
+            - 'button "Preview {{ t.id }}" [ref=f13e231]': 👁
+          - article [ref=f13e232]:
+            - generic [ref=f13e233]: T-003
+            - heading "Live agent status indicator" [level=3] [ref=f13e234]
+            - paragraph [ref=f13e235]: Show which agent is currently working on which task
+            - generic [ref=f13e236]: Planner -> Challenger -> Editor
+            - list [ref=f13e237]:
+              - listitem [ref=f13e238]: · agent panel renders
+              - listitem [ref=f13e239]: · working badge pulses
+              - listitem [ref=f13e240]: · task card highlighted
+            - generic [ref=f13e241]: "Challenge: approve"
+            - generic [ref=f13e242]: "Last: reviewer · auto round 1/12"
+            - 'button "Preview {{ t.id }}" [ref=f13e244]': 👁
+          - article [ref=f13e245]:
+            - generic [ref=f13e246]: T-005
+            - heading "Ticket Numbering" [level=3] [ref=f13e247]
+            - paragraph [ref=f13e248]: Ticket number should be incremental and no duplication
+            - generic [ref=f13e249]: Planner
+            - list [ref=f13e250]:
+              - listitem [ref=f13e251]: "· New task id matches ^T-\\d{6}$ (6 zero-padded digits)."
+              - listitem [ref=f13e252]: · New id == max(existing ids in tasks/*.md and tasks/DONE.md) + 1, with an empty store treated as max = -1 so the first candidate is 0 (T-000000).
+              - listitem [ref=f13e253]: · Creating a task whose computed path already exists returns 409 and writes no duplicate file (atomic O_CREAT|O_EXCL open loop, bounded retries).
+              - listitem [ref=f13e254]:
+                - button "+ 1 more" [ref=f13e255]
+            - generic [ref=f13e256]: "Challenge: approve (auto-sweep): scan, padding moves to `%06d`, baselin…"
+            - generic [ref=f13e257]: "Review: approve (auto-sweep): Verdict: approve"
+            - generic [ref=f13e258]: "Last: reviewer · auto round 8/12"
+            - 'button "Preview {{ t.id }}" [ref=f13e260]': 👁
+          - article [ref=f13e261]:
+            - generic [ref=f13e262]: T-006
+            - heading "Queueing Feature" [level=3] [ref=f13e263]
+            - paragraph [ref=f13e264]: Queue all requests so "Run <agent>" enqueues work and agents drain their queue one task at a time per project
+            - generic [ref=f13e265]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f13e266]:
+              - listitem [ref=f13e267]: · Run <agent> on a card enqueues a queue entry (project, agent, task); if the target agent is idle it dispatches immediately, otherwise the card shows a queued state; no duplicate entry exists for the same (project, agent, task) while one is pending
+              - listitem [ref=f13e268]: · A queue consumer (sweep) dispatches at most one task per (project, agent) at a time; an agent marked "working" is not given a second task until it returns to idle
+              - listitem [ref=f13e269]: · Queued items persist in tasks/queue.json and survive server restart; previously queued items remain consumable after restart
+              - listitem [ref=f13e270]:
+                - button "+ 3 more" [ref=f13e271]
+            - generic [ref=f13e272]: "Challenge: approve (auto-sweep): Verdict: approve"
+            - generic [ref=f13e273]: "Review: approve (auto-sweep): Verdict: approve"
+            - generic [ref=f13e274]: "Last: reviewer · auto round 10/12"
+            - generic [ref=f13e275]: Picked up 28h ago
+            - 'button "Preview {{ t.id }}" [ref=f13e277]': 👁
+          - article [ref=f13e278]:
+            - generic [ref=f13e279]: T-007
+            - heading "Ticket Preview" [level=3] [ref=f13e280]
+            - paragraph [ref=f13e281]: Add icon button to preview the ticket on modal
+            - generic [ref=f13e282]: Planner
+            - list [ref=f13e283]:
+              - listitem [ref=f13e284]: · icon button for preview
+              - listitem [ref=f13e285]: · show modal
+              - listitem [ref=f13e286]: · show complete details
+              - listitem [ref=f13e287]:
+                - button "+ 1 more" [ref=f13e288]
+            - generic [ref=f13e289]: "Challenge: approve (auto-sweep): Verdict: approve"
+            - generic [ref=f13e290]: "Review: approve (auto-sweep): oard.html`: eye-icon preview button on…"
+            - generic [ref=f13e291]: "Last: reviewer · auto round 6/12"
+            - generic [ref=f13e292]: Picked up 28h ago
+            - 'button "Preview {{ t.id }}" [ref=f13e294]': 👁
+          - article [ref=f13e295]:
+            - generic [ref=f13e296]: T-008
+            - heading "Add Cancel for running tickets" [level=3] [ref=f13e297]
+            - paragraph [ref=f13e298]: When an agent pick-up a ticket, it should be cancellable
+            - list [ref=f13e299]:
+              - listitem [ref=f13e300]: · icon button for cancel
+              - listitem [ref=f13e301]: · only on what is actively pickup
+            - generic [ref=f13e302]: "Challenge: approve (auto-sweep): Verdict: approve"
+            - generic [ref=f13e303]: "Review: approve (auto-sweep): igger and sets hold; button only rende…"
+            - generic [ref=f13e304]: "Last: reviewer · auto round 4/12"
+            - generic [ref=f13e305]: Picked up 28h ago
+            - 'button "Preview {{ t.id }}" [ref=f13e307]': 👁
+          - article [ref=f13e308]:
+            - generic [ref=f13e309]: T-009
+            - heading "Delete Ticket" [level=3] [ref=f13e310]
+            - paragraph [ref=f13e311]: Can Delete ticket only for not "Done"
+            - generic "opencode-go/iceman-contributor-free" [ref=f13e312]
+            - list [ref=f13e313]:
+              - listitem [ref=f13e314]: · - delete icon button
+              - listitem [ref=f13e315]: · - only when the ticket is not "Done"
+              - listitem [ref=f13e316]: · - with confirmation
+            - generic [ref=f13e317]: "Challenge: approve (auto-sweep): Verdict: approve"
+            - generic [ref=f13e318]: "Review: approve (auto-sweep): ccess, Done rejection, no-confirm reje…"
+            - generic [ref=f13e319]: "Last: reviewer · auto round 3/12"
+            - generic [ref=f13e320]: Picked up 28h ago
+            - 'button "Preview {{ t.id }}" [ref=f13e322]': 👁
+          - article [ref=f13e323]:
+            - generic [ref=f13e324]: T-000103
+            - heading "Triage Type" [level=3] [ref=f13e325]
+            - paragraph [ref=f13e326]: triage each untriaged task card into FEAT / BUG / SPIKE via planner-only Laya/Jev classification
+            - generic "opencode-go/iceman-contributor-free" [ref=f13e327]
+            - list [ref=f13e328]:
+              - listitem [ref=f13e329]: · only for no type yet
+              - listitem [ref=f13e330]: · planner only can trigger
+              - listitem [ref=f13e331]: · use laya/jev
+            - generic [ref=f13e332]: "Challenge: approve (auto-sweep): Verdict: approve"
+            - generic [ref=f13e333]: "Review: approve (auto-sweep): js` cache is `kanban-v51` now (later b…"
+            - generic [ref=f13e334]: "Last: reviewer · auto round 3/12"
+            - generic [ref=f13e335]: Picked up 27h ago
+            - 'button "Preview {{ t.id }}" [ref=f13e337]': 👁
+          - article [ref=f13e338]:
+            - generic [ref=f13e339]: T-000106
+            - heading "SQLite FTS5" [level=3] [ref=f13e340]
+            - paragraph [ref=f13e341]: Add SQLite FTS5 search to the kanban monitor so task search uses FTS5 MATCH efficiently, with the smallest verifiable change.
+            - generic "opencode-go/iceman-contributor-free" [ref=f13e342]
+            - list [ref=f13e343]:
+              - listitem [ref=f13e344]: "· Task search in the kanban monitor uses an SQLite FTS5 virtual table and `MATCH` query (not a full LIKE scan) on the intended task fields; implementation touches the existing data/search path (`tickets.py` and/or `server.py` as needed)."
+              - listitem [ref=f13e345]: "· A deterministic check is recorded in Implementation notes showing: FTS5 is available (`PRAGMA compile_options` includes `ENABLE_FTS5` or FTS5 query works), the FTS5 index/table is created, and a `MATCH` search returns the expected task result (command + observed output)."
+              - listitem [ref=f13e346]: · The FTS5 setup uses sane efficient defaults for this small project (e.g. index only searched fields, batch/rebuild strategy appropriate for task volume); no new dependencies added.
+            - generic [ref=f13e347]: "Challenge: approve (auto-sweep): - **Verdict:** approve - **Must fix:**…"
+            - generic [ref=f13e348]: "Review: approve (auto-sweep): no new dependencies. ## Missing tests …"
+            - generic [ref=f13e349]: "Last: reviewer · auto round 5/12"
+            - generic [ref=f13e350]: Picked up 25h ago
+            - 'button "Preview {{ t.id }}" [ref=f13e352]': 👁
+          - article [ref=f13e353]:
+            - generic [ref=f13e354]: T-000107
+            - heading "Detailed agent Error" [level=3] [ref=f13e355]
+            - paragraph [ref=f13e356]: show detailed error when the task is halted on specific agent
+            - generic "opencode-go/iceman-contributor-free" [ref=f13e357]
+            - generic [ref=f13e358]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f13e359]:
+              - listitem [ref=f13e360]: · show exact error
+              - listitem [ref=f13e361]: · show when rate limited and when to retry
+              - listitem [ref=f13e362]: · a failing agent run (nonzero exit or timeout) records the failing agent, exit/timeout kind, exact error text (stderr first, stdout fallback, capped ~4 KB), and timestamp on the card
+              - listitem [ref=f13e363]:
+                - button "+ 3 more" [ref=f13e364]
+            - generic [ref=f13e365]: "Challenge: approve (auto-sweep): d out). Minor implementation ambiguiti…"
+            - generic [ref=f13e366]: "Review: approve (auto-sweep): ross tasks; `AGENTS.md` documents the …"
+            - generic [ref=f13e367]: "Last: reviewer · auto round 11/12"
+            - generic [ref=f13e368]: Picked up 26h ago
+            - 'button "Preview {{ t.id }}" [ref=f13e370]': 👁
+          - article [ref=f13e371]:
+            - generic [ref=f13e372]: T-000108
+            - heading "Built for Opencode" [level=3] [ref=f13e373]
+            - generic "opencode-go/iceman-contributor-free" [ref=f13e374]
+            - list [ref=f13e375]:
+              - listitem [ref=f13e376]: · AGENTS.md carries a short, accurate note that this kanban monitor is tailored to OpenCode (project-scoped subagents, OpenCode session sync, trigger dispatch)
+              - listitem [ref=f13e377]: · README.md exists at the project root and states the monitor is tailored to OpenCode, with brief run instructions and a pointer to AGENTS.md
+              - listitem [ref=f13e378]: · Both docs spell it "OpenCode" and keep the note consistent with the existing board/agent description
+              - listitem [ref=f13e379]:
+                - button "+ 2 more" [ref=f13e380]
+            - generic [ref=f13e381]: "Challenge: approve (auto-sweep): a served asset). - **AC5** (Check evid…"
+            - generic [ref=f13e382]: "Review: approve (auto-sweep): card matches independent verification:…"
+            - generic [ref=f13e383]: "Last: reviewer · auto round 4/12"
+            - generic [ref=f13e384]: Picked up 25h ago
+            - 'button "Preview {{ t.id }}" [ref=f13e386]': 👁

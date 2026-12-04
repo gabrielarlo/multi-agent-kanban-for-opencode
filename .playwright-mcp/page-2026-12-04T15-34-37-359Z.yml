@@ -1,0 +1,21 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]: K
+        - heading "Projects" [level=1] [ref=e8]
+      - button "Add project" [ref=e10]
+  - main [ref=e11]:
+    - region "Overview" [ref=e12]:
+      - generic [ref=e13]:
+        - paragraph [ref=e14]: Projects
+        - paragraph [ref=e15]: "2"
+      - generic [ref=e16]:
+        - paragraph [ref=e17]: Active tasks
+        - paragraph [ref=e18]: "1"
+      - generic [ref=e19]:
+        - paragraph [ref=e20]: Done
+        - paragraph [ref=e21]: "0"
+      - generic [ref=e22]:
+        - paragraph [ref=e23]: Agents busy
+        - paragraph [ref=e24]: "0"

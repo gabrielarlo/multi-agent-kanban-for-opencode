@@ -1,0 +1,10 @@
+- generic [ref=f3e3]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - generic [ref=f3e6]:
+        - generic [ref=f3e7]: K
+        - heading "Projects" [level=1] [ref=f3e8]
+      - button "Add project" [ref=f3e10]
+  - main [ref=f3e11]:
+    - paragraph [ref=f3e12]: Loading...
+    - paragraph [ref=f3e13]: No projects registered yet. Add one to get started.

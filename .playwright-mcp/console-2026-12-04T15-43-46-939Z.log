@@ -1,0 +1,4 @@
+[  405078ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/api/projects/multi-agent-kanban-style-test/board:0
+[  410086ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/api/projects/multi-agent-kanban-style-test/board:0
+[  415077ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/api/projects/multi-agent-kanban-style-test/board:0
+[  420076ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8080/api/projects/multi-agent-kanban-style-test/board:0

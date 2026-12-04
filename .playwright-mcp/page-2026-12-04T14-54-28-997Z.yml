@@ -1,0 +1,15 @@
+- generic [ref=f30e3]:
+  - banner [ref=f30e4]:
+    - generic [ref=f30e5]:
+      - generic [ref=f30e6]:
+        - generic [ref=f30e7]: K
+        - heading "Projects" [level=1] [ref=f30e8]
+      - button "Add project" [ref=f30e10]
+  - main [ref=f30e11]:
+    - list [ref=f30e12]:
+      - listitem [ref=f30e13]:
+        - link "multi-agent-kanban-style-test /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test" [ref=f30e14] [cursor=pointer]:
+          - /url: /multi-agent-kanban-style-test
+          - text: multi-agent-kanban-style-test
+          - generic [ref=f30e15]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+        - button "Remove multi-agent-kanban-style-test" [ref=f30e16]

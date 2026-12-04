@@ -1,0 +1,84 @@
+- generic [ref=f8e3]:
+  - heading "Kanban Board (TailAdmin scaffold)" [level=1] [ref=f8e4]
+  - generic [ref=f8e5]:
+    - generic [ref=f8e6]:
+      - heading "Backlog" [level=2] [ref=f8e7]
+      - generic [ref=f8e8] [cursor=pointer]:
+        - generic [ref=f8e9]: T-011 - Dark Mode
+        - generic [ref=f8e10]: Backlog
+      - generic [ref=f8e11] [cursor=pointer]:
+        - generic [ref=f8e12]: T-000109 - Project Scoped Search
+        - generic [ref=f8e13]: Backlog
+      - generic [ref=f8e14] [cursor=pointer]:
+        - generic [ref=f8e15]: T-000111 - Modal only Steer Prompt
+        - generic [ref=f8e16]: Backlog
+      - generic [ref=f8e17] [cursor=pointer]:
+        - generic [ref=f8e18]: T-000112 - _tmp_delete_test
+        - generic [ref=f8e19]: Backlog
+    - generic [ref=f8e20]:
+      - heading "Planned" [level=2] [ref=f8e21]
+      - generic [ref=f8e22] [cursor=pointer]:
+        - generic [ref=f8e23]: T-000110 - Toaster
+        - generic [ref=f8e24]: Planned
+        - generic [ref=f8e25]: "Queued: kanban-planner"
+    - generic [ref=f8e26]:
+      - heading "Challenged" [level=2] [ref=f8e27]
+      - generic [ref=f8e28] [cursor=pointer]:
+        - generic [ref=f8e29]: T-000101 - Steer input in ticket
+        - generic [ref=f8e30]: Challenged
+        - generic [ref=f8e31]: "Queued: kanban-editor"
+    - heading "In Progress" [level=2] [ref=f8e33]
+    - generic [ref=f8e34]:
+      - heading "Review" [level=2] [ref=f8e35]
+      - generic [ref=f8e36] [cursor=pointer]:
+        - generic [ref=f8e37]: T-010 - Archive for Done tickets
+        - generic [ref=f8e38]: Review
+        - generic [ref=f8e39]: "Queued: kanban-reviewer"
+      - generic [ref=f8e40] [cursor=pointer]:
+        - generic [ref=f8e41]: T-012 - Specs Feature
+        - generic [ref=f8e42]: Review
+      - generic [ref=f8e43] [cursor=pointer]:
+        - generic [ref=f8e44]: T-000100 - Rename the Run to Queue
+        - generic [ref=f8e45]: Review
+        - generic [ref=f8e46]: "Queued: kanban-reviewer"
+    - generic [ref=f8e47]:
+      - heading "Done" [level=2] [ref=f8e48]
+      - generic [ref=f8e49] [cursor=pointer]:
+        - generic [ref=f8e50]: T-001 - Add archive button on accounts
+        - generic [ref=f8e51]: Done
+      - generic [ref=f8e52] [cursor=pointer]:
+        - generic [ref=f8e53]: T-002 - Seed the kanban monitor
+        - generic [ref=f8e54]: Done
+      - generic [ref=f8e55] [cursor=pointer]:
+        - generic [ref=f8e56]: T-003 - Live agent status indicator
+        - generic [ref=f8e57]: Done
+      - generic [ref=f8e58] [cursor=pointer]:
+        - generic [ref=f8e59]: T-005 - Ticket Numbering
+        - generic [ref=f8e60]: Done
+      - generic [ref=f8e61] [cursor=pointer]:
+        - generic [ref=f8e62]: T-006 - Queueing Feature
+        - generic [ref=f8e63]: Done
+      - generic [ref=f8e64] [cursor=pointer]:
+        - generic [ref=f8e65]: T-007 - Ticket Preview
+        - generic [ref=f8e66]: Done
+      - generic [ref=f8e67] [cursor=pointer]:
+        - generic [ref=f8e68]: T-008 - Add Cancel for running tickets
+        - generic [ref=f8e69]: Done
+      - generic [ref=f8e70] [cursor=pointer]:
+        - generic [ref=f8e71]: T-009 - Delete Ticket
+        - generic [ref=f8e72]: Done
+      - generic [ref=f8e73] [cursor=pointer]:
+        - generic [ref=f8e74]: T-000102 - Edit Ticket
+        - generic [ref=f8e75]: Done
+      - generic [ref=f8e76] [cursor=pointer]:
+        - generic [ref=f8e77]: T-000103 - Triage Type
+        - generic [ref=f8e78]: Done
+      - generic [ref=f8e79] [cursor=pointer]:
+        - generic [ref=f8e80]: T-000106 - SQLite FTS5
+        - generic [ref=f8e81]: Done
+      - generic [ref=f8e82] [cursor=pointer]:
+        - generic [ref=f8e83]: T-000107 - Detailed agent Error
+        - generic [ref=f8e84]: Done
+      - generic [ref=f8e85] [cursor=pointer]:
+        - generic [ref=f8e86]: T-000108 - Built for Opencode
+        - generic [ref=f8e87]: Done

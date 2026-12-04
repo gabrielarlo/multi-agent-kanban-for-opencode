@@ -1,0 +1,3 @@
+#!/bin/sh
+# kanban-sweep: autonomous pickup, one task per agent per tick, run in parallel.
+exec /opt/homebrew/bin/python3 /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test/scripts/run-kanban-sweep.py

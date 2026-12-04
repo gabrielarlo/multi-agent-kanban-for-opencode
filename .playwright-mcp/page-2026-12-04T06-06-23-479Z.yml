@@ -1,0 +1,59 @@
+- generic [ref=f6e2]:
+  - banner [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - generic [ref=f6e5]:
+        - generic [ref=f6e6]: K
+        - generic:
+          - heading "Multi-Agent Kanban Monitor v0.1.0" [level=1]
+          - paragraph:
+            - link "← Projects" [ref=f6e7] [cursor=pointer]:
+              - /url: index.html
+            - text: · multi-agent-kanban-style-test
+      - generic [ref=f6e8]:
+        - generic [ref=f6e10]: live
+        - 'button "Model: opencode-go/iceman-contributor-free" [ref=f6e11] [cursor=pointer]'
+        - button "Add" [ref=f6e12] [cursor=pointer]
+        - button "Refresh" [ref=f6e13] [cursor=pointer]
+  - generic [ref=f6e14]:
+    - generic [ref=f6e15]:
+      - generic [ref=f6e16]:
+        - heading "Agents — current work" [level=2] [ref=f6e17]
+        - button "opencode-go/iceman-contributor-free" [ref=f6e18] [cursor=pointer]
+      - generic [ref=f6e19]: updates every 5s
+    - paragraph [ref=f6e20]: Run and requested agent runs are picked up automatically about every 60s.
+  - main [ref=f6e21]:
+    - generic [ref=f6e23]:
+      - generic [ref=f6e24]:
+        - generic [ref=f6e25]:
+          - generic [ref=f6e26]: Backlog
+          - generic [ref=f6e27]: "0"
+        - generic [ref=f6e29]: empty
+      - generic [ref=f6e31]:
+        - generic [ref=f6e32]:
+          - generic [ref=f6e33]: Planned
+          - generic [ref=f6e34]: "0"
+        - generic [ref=f6e36]: empty
+      - generic [ref=f6e38]:
+        - generic [ref=f6e39]:
+          - generic [ref=f6e40]: Challenged
+          - generic [ref=f6e41]: "0"
+        - generic [ref=f6e43]: empty
+      - generic [ref=f6e45]:
+        - generic [ref=f6e46]:
+          - generic [ref=f6e47]: In Progress
+          - generic [ref=f6e48]: "0"
+        - generic [ref=f6e50]: empty
+      - generic [ref=f6e52]:
+        - generic [ref=f6e53]:
+          - generic [ref=f6e54]: Review
+          - generic [ref=f6e55]: "0"
+        - generic [ref=f6e57]: empty
+      - generic [ref=f6e59]:
+        - generic [ref=f6e60]:
+          - generic [ref=f6e61]: Done
+          - generic [ref=f6e62]:
+            - button "Show archived tickets" [ref=f6e63] [cursor=pointer]:
+              - generic [ref=f6e67]: "0"
+            - generic [ref=f6e68]: "0"
+        - generic [ref=f6e69]: empty
+    - paragraph [ref=f6e71]: "Data refreshes automatically: agent activity every 60s, board view every 5s."

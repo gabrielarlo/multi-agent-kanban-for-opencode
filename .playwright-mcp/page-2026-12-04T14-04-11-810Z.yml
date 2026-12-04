@@ -1,0 +1,23 @@
+- generic [ref=f5e3]:
+  - banner [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - generic [ref=f5e6]:
+        - generic [ref=f5e7]: K
+        - generic [ref=f5e8]:
+          - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f5e9]
+          - link "← Projects · multi-agent-kanban-style-test" [ref=f5e10] [cursor=pointer]:
+            - /url: /
+      - generic [ref=f5e11]:
+        - generic [ref=f5e12]: 10:04:11 PM
+        - generic [ref=f5e13]: live
+        - 'button "Model: …" [ref=f5e15]'
+        - 'button "Theme: system (click to change)" [ref=f5e16]'
+        - button "Add task" [ref=f5e19]
+        - button "Refresh board" [ref=f5e22]
+  - generic [ref=f5e25]:
+    - generic [ref=f5e26]:
+      - heading "Agents — current work" [level=2] [ref=f5e27]
+      - generic [ref=f5e28]: updates every 5s
+    - paragraph [ref=f5e29]: Run and requested agent runs are picked up automatically about every 30s.
+  - main [ref=f5e30]:
+    - generic [ref=f5e31]: Loading...

@@ -1,0 +1,75 @@
+- generic [ref=f17e3]:
+  - banner [ref=f17e4]:
+    - generic [ref=f17e5]:
+      - generic [ref=f17e6]:
+        - generic [ref=f17e7]: K
+        - generic [ref=f17e8]:
+          - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f17e9]
+          - link "← Projects · multi-agent-kanban-style-test" [ref=f17e10] [cursor=pointer]:
+            - /url: /
+      - generic [ref=f17e11]:
+        - generic [ref=f17e12]: 10:38:44 PM
+        - generic [ref=f17e13]: live
+        - 'button "Model: test/model" [ref=f17e15]'
+        - 'button "Theme: system (click to change)" [ref=f17e16]'
+        - button "Add task" [ref=f17e19]
+        - button "Refresh board" [ref=f17e22]
+  - generic [ref=f17e25]:
+    - generic [ref=f17e26]:
+      - heading "Agents — current work" [level=2] [ref=f17e27]
+      - generic [ref=f17e28]: test/model
+      - generic [ref=f17e29]: updates every 5s
+    - paragraph [ref=f17e30]: Run and requested agent runs are picked up automatically about every 30s.
+  - main [ref=f17e31]:
+    - generic [ref=f17e32]:
+      - generic [ref=f17e33]:
+        - generic [ref=f17e34]:
+          - text: Backlog
+          - generic [ref=f17e35]: "0"
+        - paragraph [ref=f17e37]: empty
+      - generic [ref=f17e38]:
+        - generic [ref=f17e39]:
+          - text: Planned
+          - generic [ref=f17e40]: "0"
+        - paragraph [ref=f17e42]: empty
+      - generic [ref=f17e43]:
+        - generic [ref=f17e44]:
+          - text: Challenged
+          - generic [ref=f17e45]: "0"
+        - paragraph [ref=f17e47]: empty
+      - generic [ref=f17e48]:
+        - generic [ref=f17e49]:
+          - text: In Progress
+          - generic [ref=f17e50]: "0"
+        - paragraph [ref=f17e52]: empty
+      - generic [ref=f17e53]:
+        - generic [ref=f17e54]:
+          - text: Review
+          - generic [ref=f17e55]: "0"
+        - paragraph [ref=f17e57]: empty
+      - generic [ref=f17e58]:
+        - generic [ref=f17e59]:
+          - text: Done
+          - button "Show archived tickets" [ref=f17e60]
+          - generic [ref=f17e63]: "2"
+        - generic [ref=f17e64]:
+          - article [ref=f17e65]:
+            - generic [ref=f17e66]: T-901
+            - heading "First" [level=3] [ref=f17e67]
+            - paragraph [ref=f17e68]: g
+            - list [ref=f17e69]:
+              - listitem [ref=f17e70]: · a
+            - generic [ref=f17e71]:
+              - button "Preview T-901" [ref=f17e72]
+              - button "Sync specs and archive T-901" [ref=f17e76]
+              - button "Archive T-901" [ref=f17e80]
+          - article [ref=f17e83]:
+            - generic [ref=f17e84]: T-902
+            - heading "Second" [level=3] [ref=f17e85]
+            - paragraph [ref=f17e86]: g
+            - list [ref=f17e87]:
+              - listitem [ref=f17e88]: · a
+            - generic [ref=f17e89]:
+              - button "Preview T-902" [ref=f17e90]
+              - button "Sync specs and archive T-902" [ref=f17e94]
+              - button "Archive T-902" [ref=f17e98]

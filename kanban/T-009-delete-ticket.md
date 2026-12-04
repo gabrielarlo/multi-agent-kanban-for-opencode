@@ -1,0 +1,49 @@
+- Archived: yes
+- Done at: 2026-12-04T10:25:27.826892+00:00
+- Steer: it is okay to change the state to "Done"
+- Timeline: [{"at": "2026-12-03T15:14:04.944543+00:00", "event": "Reached 12/12 auto rounds (needs human)"}]
+- Model: opencode-go/iceman-contributor-free
+- First challenged by: kanban-challenger
+- First challenged at: 2026-12-03T08:12:00.930696+00:00
+- Picked up by: kanban-challenger
+- Picked up at: 2026-12-03T08:12:00.930696+00:00
+# T-009 - Delete Ticket
+
+- State: Done
+- Type:
+- Trigger:
+- Hold: 
+- Owner chain:
+- Planner runs: 2
+- Challenger runs: 2
+- Auto rounds: 3
+- Last: reviewer
+- Goal: Can Delete ticket only for not "Done"
+- Acceptance criteria:
+  - [x] - delete icon button
+  - [x] - only when the ticket is not "Done"
+  - [x] - with confirmation
+- Questions:
+  - [Q1] Should the "delete icon button" AC be implemented now (minimal UI) or removed from scope? | Type: radio | Options: implement minimal UI / remove from AC
+- Plan: (filled by Planner)
+
+  - Goal: allow deleting a ticket, but only when its state is not "Done"; requires confirmation; includes minimal delete icon button UI per answered Q1.
+  - Approach: add a TicketStore (sqlite, in-memory) mirroring accounts.py pattern, with a delete_ticket(ticket_id, confirm) method that raises ValueError if ticket not found or state == "Done"; only deletes when confirm=True. Plus minimal UI delete icon button shown only when ticket state != "Done", opening a confirmation dialog before calling delete. Modules: tickets.py (new), test_tickets.py (new); board.html (minimal delete icon + confirm modal).
+  - Files to touch: tickets.py (new), test_tickets.py (new), board.html (delete icon + confirm dialog, minimal).
+  - Risks: accidental deletion of Done tickets; mitigated by state gate + confirm flag + UI only rendering icon when not Done.
+  - Out of scope: auth/roles, cascade deletes, soft-delete/restore, bulk delete.
+  - To-do:
+    - [x] TicketStore with tickets table (id, title, state)
+    - [x] delete_ticket gates on state != "Done" and confirm == True
+    - [x] tests: delete non-Done succeeds; delete Done raises; delete without confirm raises/no-op
+    - [x] minimal UI: delete icon button rendered only when state != "Done"; confirmation dialog before delete
+    - [x] DELETE /api/tasks/<id> server route wiring the UI to the file store
+- Challenger verdict: approve (auto-sweep): Verdict: approve
+- Implementation notes: Added tickets.check_deletable shared gate; DELETE /api/tasks/<id> in server.py (non-Done deletes the card file and resyncs board, Done returns 409 and keeps the file); board.html trash icon shown only when state != "Done", confirmation dialog names the ticket and warns deletion is permanent, Cancel keeps it; sw.js cache bumped to kanban-v35; Dockerfile now ships tickets.py. Check: python3 -m unittest test_tickets.py -v -> Ran 5 tests, OK. API: non-Done DELETE -> HTTP 200 {"deleted":"T-000110"}, file gone, board entry gone; Done DELETE -> HTTP 409 {"error":"cannot delete a Done ticket"}, file kept. UI Playwright 390x844: scrollWidth 390 = clientWidth 390; delete icon on all 16 non-Done cards and none on Done; dialog named T-000110, Cancel kept file, confirm removed card and file. UI 1200x900: 1200 = 1200; delete icon 44x44, no icon on Done card. 2026-12-04 recheck (kanban-editor): python3 -m unittest test_tickets.py -v -> exit 0, Ran 10 tests, OK. API live (localhost:8080): POST /api/tasks created T-000113 (_tmp_delete_test) HTTP 201; DELETE /api/tasks/T-000113 -> HTTP 200 {"deleted":"T-000113"}, task file removed, board entry removed. DELETE /api/tasks/T-001 (Done) -> HTTP 409 {"error":"cannot delete a Done ticket"}, file preserved.
+- Review findings: approve (auto-sweep): ccess, Done rejection, no-confirm rejection, not-found, and Done-state preservation (10 tests total per implementation notes). I could not execute pytest in this runtime (no subprocess API), but live API checks above provide scope-matched runtime evidence. **Delegated to:** - none Verdict: approve
+- Done: 2026-12-04 auto-approved by kanban-reviewer
+- Answers:
+
+  - [Q1] implement minimal UI
+- Updated at: 2026-12-04T15:10:58.943547+00:00
+- Steer: proceed

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/icon-180.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        var m = document.cookie.match(/(?:^|; )color-scheme=(light|dark)(?:;|$)/);
+        var t = m ? m[1] : null;
+        document.querySelector('meta[name="color-scheme"]').content = t ?? "light dark";
+        if ((t ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark") document.documentElement.classList.add("dark");
+      } catch (e) { /* system default applies */ }
+    </script>
+    <title>Kanban Monitor</title>
+    <style>#app-boot{display:flex;min-height:60vh;align-items:center;justify-content:center;padding:24px}#app-boot .box{display:flex;flex-direction:column;align-items:center;gap:12px;color:#64748b;font:14px/1.4 system-ui,sans-serif}#app-boot .spin{width:32px;height:32px;border-radius:50%;border:3px solid #c7d2fe;border-top-color:#4f46e5;animation:kb-spin .8s linear infinite}@media(prefers-reduced-motion:reduce){#app-boot .spin{animation:none}}@keyframes kb-spin{to{transform:rotate(360deg)}}.dark #app-boot .box{color:#94a3b8}.dark #app-boot .spin{border-color:#312e81;border-top-color:#818cf8}</style>
+    <script type="module" crossorigin src="/assets/index-Dc5IFDbK.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CVx-QEJF.css">
+  </head>
+  <body>
+    <div id="app"><div id="app-boot" role="status" aria-label="Loading"><div class="box"><div class="spin" aria-hidden="true"></div><div>Loading board...</div></div></div></div>
+    <footer style="text-align:center;padding:8px 0;font-size:12px"><a href="/terms.html">Terms of use</a></footer>
+  </body>
+</html>

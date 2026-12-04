@@ -1,0 +1,24 @@
+- generic [ref=f3e3]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - generic [ref=f3e6]:
+        - generic [ref=f3e7]: K
+        - generic [ref=f3e8]:
+          - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f3e9]
+          - link "← Projects · multi-agent-kanban-style-test" [ref=f3e10] [cursor=pointer]:
+            - /url: /
+      - generic [ref=f3e11]:
+        - generic [ref=f3e12]: 10:23:33 PM
+        - generic [ref=f3e13]: live
+        - 'button "Model: opencode-go/iceman-contribut…" [ref=f3e15]'
+        - 'button "Theme: system (click to change)" [ref=f3e16]'
+        - button "Add task" [ref=f3e19]
+        - button "Refresh board" [ref=f3e22]
+  - generic [ref=f3e25]:
+    - generic [ref=f3e26]:
+      - heading "Agents — current work" [level=2] [ref=f3e27]
+      - generic [ref=f3e28]: opencode-go/iceman-contributor-free
+      - generic [ref=f3e29]: updates every 5s
+    - paragraph [ref=f3e30]: Run and requested agent runs are picked up automatically about every 30s.
+  - main [ref=f3e31]:
+    - generic [ref=f3e32]: Loading...

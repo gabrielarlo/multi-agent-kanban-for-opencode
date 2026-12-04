@@ -1,0 +1,50 @@
+- generic [ref=f1e3]:
+  - banner [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]:
+        - generic [ref=f1e7]: K
+        - heading "Projects" [level=1] [ref=f1e8]
+      - button "Add project" [ref=f1e10]
+  - main [ref=f1e11]:
+    - region "Overview" [ref=f1e12]:
+      - generic [ref=f1e13]:
+        - paragraph [ref=f1e14]: Projects
+        - paragraph [ref=f1e15]: "2"
+      - generic [ref=f1e16]:
+        - paragraph [ref=f1e17]: Active tasks
+        - paragraph [ref=f1e18]: "0"
+      - generic [ref=f1e19]:
+        - paragraph [ref=f1e20]: Done
+        - paragraph [ref=f1e21]: "0"
+      - generic [ref=f1e22]:
+        - paragraph [ref=f1e23]: Agents busy
+        - paragraph [ref=f1e24]: "0"
+    - list [ref=f1e25]:
+      - listitem [ref=f1e26]:
+        - link "multi-agent-kanban-style-test loading board… /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active — Done — idle" [ref=f1e27] [cursor=pointer]:
+          - /url: /multi-agent-kanban-style-test
+          - text: multi-agent-kanban-style-test
+          - generic [ref=f1e28]: loading board…
+          - generic [ref=f1e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+          - generic [ref=f1e30]:
+            - generic [ref=f1e31]: Active —
+            - generic [ref=f1e32]: Done —
+            - generic [ref=f1e33]: idle
+        - generic [ref=f1e34]:
+          - link "Open" [ref=f1e35] [cursor=pointer]:
+            - /url: /multi-agent-kanban-style-test
+          - button "Remove multi-agent-kanban-style-test" [ref=f1e36]
+      - listitem [ref=f1e39]:
+        - link "Synapse-RAG loading board… /Volumes/PANDORA/PROJECTS/Synapse-RAG Active — Done — idle" [ref=f1e40] [cursor=pointer]:
+          - /url: /Synapse-RAG
+          - text: Synapse-RAG
+          - generic [ref=f1e41]: loading board…
+          - generic [ref=f1e42]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+          - generic [ref=f1e43]:
+            - generic [ref=f1e44]: Active —
+            - generic [ref=f1e45]: Done —
+            - generic [ref=f1e46]: idle
+        - generic [ref=f1e47]:
+          - link "Open" [ref=f1e48] [cursor=pointer]:
+            - /url: /Synapse-RAG
+          - button "Remove Synapse-RAG" [ref=f1e49]

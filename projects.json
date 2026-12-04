@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-04T14:13:28.364015+00:00",
+  "projects": [
+    {
+      "id": "multi-agent-kanban-style-test",
+      "name": "multi-agent-kanban-style-test",
+      "description": "",
+      "directory": "/Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test",
+      "board": "kanban/board.json"
+    },
+    {
+      "id": "Synapse-RAG",
+      "name": "Synapse-RAG",
+      "description": "",
+      "directory": "/Volumes/PANDORA/PROJECTS/Synapse-RAG",
+      "board": "kanban/board.json"
+    }
+  ]
+}

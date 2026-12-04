@@ -1,0 +1,160 @@
+- generic [ref=f4e3]:
+  - banner [ref=f4e4]:
+    - generic [ref=f4e5]:
+      - generic [ref=f4e6]:
+        - generic [ref=f4e7]: K
+        - generic [ref=f4e8]:
+          - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f4e9]
+          - link "← Projects · multi-agent-kanban-style-test" [ref=f4e10] [cursor=pointer]:
+            - /url: /
+      - generic [ref=f4e11]:
+        - generic [ref=f4e12]: 11:43:46 PM
+        - generic [ref=f4e13]: live
+        - 'button "Model: opencode-go/iceman-contribut…" [ref=f4e15]'
+        - 'button "Theme: system (click to change)" [ref=f4e16]'
+        - button "Search tickets" [ref=f4e19]
+        - button "Add task" [ref=f4e23]
+        - button "Refresh board" [ref=f4e26]
+  - generic [ref=f4e29]:
+    - generic [ref=f4e30]:
+      - heading "Agents — current work" [level=2] [ref=f4e31]
+      - generic [ref=f4e32]: opencode-go/iceman-contributor-free
+      - generic [ref=f4e33]: updates every 5s
+    - paragraph [ref=f4e34]:
+      - text: Next pickup sweep in
+      - timer "Next pickup sweep countdown" [ref=f4e35]: 13s
+      - text: · every 30s.
+    - generic [ref=f4e36]:
+      - generic [ref=f4e37]:
+        - generic [ref=f4e38]:
+          - generic [ref=f4e39]: P
+          - generic [ref=f4e40]: Planner
+          - generic [ref=f4e41]: ● idle
+        - generic [ref=f4e42]: T-000114 run finished
+      - generic [ref=f4e43]:
+        - generic [ref=f4e44]:
+          - generic [ref=f4e45]: P
+          - generic [ref=f4e46]: Plan Challenger
+          - generic [ref=f4e47]: ● idle
+        - generic [ref=f4e48]: T-000114 run finished
+      - generic [ref=f4e49]:
+        - generic [ref=f4e50]:
+          - generic [ref=f4e51]: E
+          - generic [ref=f4e52]: Editor (Coder)
+          - generic [ref=f4e53]: ● idle
+        - generic [ref=f4e54]: reaped stale pickup
+      - generic [ref=f4e55]:
+        - generic [ref=f4e56]:
+          - generic [ref=f4e57]: R
+          - generic [ref=f4e58]: Reviewer
+          - generic [ref=f4e59]: ● idle
+        - generic [ref=f4e60]: T-000113 run finished
+  - main [ref=f4e61]:
+    - generic [ref=f4e62]:
+      - generic [ref=f4e63]:
+        - generic [ref=f4e64]:
+          - text: Backlog
+          - generic [ref=f4e65]: "0"
+        - paragraph [ref=f4e67]: empty
+      - generic [ref=f4e68]:
+        - generic [ref=f4e69]:
+          - text: Planned
+          - generic [ref=f4e70]: "1"
+        - article [ref=f4e72]:
+          - generic [ref=f4e73]: T-000114
+          - heading "Site Identify" [level=3] [ref=f4e74]
+          - paragraph [ref=f4e75]: add site identification
+          - generic "opencode-go/iceman-contributor-free" [ref=f4e76]
+          - list [ref=f4e77]:
+            - listitem [ref=f4e78]: · - terms of use
+            - listitem [ref=f4e79]: · - favicon
+            - listitem [ref=f4e80]:
+              - button "+ 1 more" [ref=f4e81]
+          - group [ref=f4e82]:
+            - 'generic "Challenge: revise (auto-sweep): xposes...\" cannot b…" [ref=f4e83] [cursor=pointer]'
+          - group [ref=f4e84]:
+            - 'generic "Review: send-back (auto-sweep): at project root.…" [ref=f4e85] [cursor=pointer]'
+          - generic [ref=f4e86]: "Last: planner · 7/12 · Picked up 18m ago"
+          - generic [ref=f4e87]:
+            - button "Preview T-000114" [ref=f4e88]
+            - button "Delete T-000114" [ref=f4e92]
+            - button "Queued..." [ref=f4e95]
+            - button "Cancel T-000114" [ref=f4e96]
+      - generic [ref=f4e99]:
+        - generic [ref=f4e100]:
+          - text: Challenged
+          - generic [ref=f4e101]: "0"
+        - paragraph [ref=f4e103]: empty
+      - generic [ref=f4e104]:
+        - generic [ref=f4e105]:
+          - text: In Progress
+          - generic [ref=f4e106]: "1"
+        - article [ref=f4e108]:
+          - generic [ref=f4e109]: T-000109
+          - heading "Project Scoped Search" [level=3] [ref=f4e110]
+          - paragraph [ref=f4e111]: Project scoped search using anything from the ticket
+          - generic "opencode-go/iceman-contributor-free" [ref=f4e112]
+          - list [ref=f4e113]:
+            - listitem [ref=f4e114]: · try to use the sqlite fts5
+            - listitem [ref=f4e115]: · should not be slow
+            - listitem [ref=f4e116]:
+              - button "+ 3 more" [ref=f4e117]
+          - group [ref=f4e118]:
+            - 'generic "Challenge: approve (auto-sweep): back payload, mobi…" [ref=f4e119] [cursor=pointer]'
+          - group [ref=f4e120]:
+            - 'generic "Review: send-back (auto-sweep): acceptance crite…" [ref=f4e121] [cursor=pointer]'
+          - generic [ref=f4e122]: "Last: challenger · 7/12 · Picked up 23m ago"
+          - generic [ref=f4e123]:
+            - button "Preview T-000109" [ref=f4e124]
+            - button "Delete T-000109" [ref=f4e128]
+            - button "Queued..." [ref=f4e131]
+            - button "Cancel T-000109" [ref=f4e132]
+      - generic [ref=f4e135]:
+        - generic [ref=f4e136]:
+          - text: Review
+          - generic [ref=f4e137]: "0"
+        - paragraph [ref=f4e139]: empty
+      - generic [ref=f4e140]:
+        - generic [ref=f4e141]:
+          - text: Done
+          - button "Show archived tickets" [ref=f4e142]:
+            - generic [ref=f4e145]: "19"
+          - generic [ref=f4e146]: "2"
+        - generic [ref=f4e147]:
+          - article [ref=f4e148]:
+            - generic [ref=f4e149]: T-000111
+            - heading "Modal only Steer Prompt" [level=3] [ref=f4e150]
+            - paragraph [ref=f4e151]: Show the steer prompt on modal view only
+            - generic "opencode-go/beam-contributor" [ref=f4e152]
+            - list [ref=f4e153]:
+              - listitem [ref=f4e154]: · persist the prompt for additional context for agent
+              - listitem [ref=f4e155]: · don't show the prompt on tasks list
+            - group [ref=f4e156]:
+              - 'generic "Challenge: approve (auto-sweep): ed (min-h 44px but…" [ref=f4e157] [cursor=pointer]'
+            - group [ref=f4e158]:
+              - 'generic "Review: approve (auto-sweep): Verdict: approve" [ref=f4e159] [cursor=pointer]'
+            - generic [ref=f4e160]: "Last: reviewer · 4/12 · Picked up 27m ago"
+            - generic [ref=f4e161]:
+              - button "Preview T-000111" [ref=f4e162]
+              - button "Sync specs and archive T-000111" [ref=f4e166]
+              - button "Archive T-000111" [ref=f4e170]
+          - article [ref=f4e173]:
+            - generic [ref=f4e174]: T-000113
+            - heading "Sound for Notification" [level=3] [ref=f4e175]
+            - paragraph [ref=f4e176]: Add sound for notifications
+            - generic "opencode-go/iceman-contributor-free" [ref=f4e177]
+            - generic [ref=f4e178]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f4e179]:
+              - listitem [ref=f4e180]: · A short notification sound plays when a Done-transition toast is shown (best-effort; no crash if blocked by browser autoplay policy)
+              - listitem [ref=f4e181]: · Sound asset added (small audio file) and served with no new dependencies
+              - listitem [ref=f4e182]:
+                - button "+ 3 more" [ref=f4e183]
+            - group [ref=f4e184]:
+              - 'generic "Challenge: approve (auto-sweep): The plan''s previou…" [ref=f4e185] [cursor=pointer]'
+            - group [ref=f4e186]:
+              - 'generic "Review: approve (auto-sweep): Verdict: approve" [ref=f4e187] [cursor=pointer]'
+            - generic [ref=f4e188]: "Last: reviewer · 6/12 · Picked up 31m ago"
+            - generic [ref=f4e189]:
+              - button "Preview T-000113" [ref=f4e190]
+              - button "Sync specs and archive T-000113" [ref=f4e194]
+              - button "Archive T-000113" [ref=f4e198]

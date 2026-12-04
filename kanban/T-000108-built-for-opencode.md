@@ -1,0 +1,58 @@
+- Archived: yes
+# T-000108 - Built for Opencode
+
+- State: Done
+- Type:
+- Trigger:
+- Hold: 
+- Model: opencode-go/iceman-contributor-free
+- Owner chain:
+- Planner runs: 1
+- Challenger runs: 1
+- Auto rounds: 4
+- Last: reviewer
+- Picked up at: 2026-12-03T11:08:04.795684+00:00
+- First challenged at: 2026-12-04T10:12:11.034776+00:00
+- Done at: 2026-12-04T10:27:49.279183+00:00
+- Picked up by: kanban-planner
+- First challenged by: kanban-challenger
+- Goal: 
+- Acceptance criteria:
+  - [ ] AGENTS.md carries a short, accurate note that this kanban monitor is tailored to OpenCode (project-scoped subagents, OpenCode session sync, trigger dispatch)
+  - [ ] README.md exists at the project root and states the monitor is tailored to OpenCode, with brief run instructions and a pointer to AGENTS.md
+  - [ ] Both docs spell it "OpenCode" and keep the note consistent with the existing board/agent description
+  - [ ] Doc-only change: no code, UI, board schema, Dockerfile, or service-worker changes
+  - [ ] Check evidence recorded: `grep -in opencode AGENTS.md README.md` shows the new lines and `ls -l README.md` confirms the new file
+- Plan:
+  - Approach: smallest coherent documentation-only change. Add the OpenCode-tailoring note to the existing AGENTS.md and create a short README.md (it does not exist yet). No behavior, role, board, or config changes. No user questions: the goal is clear and there is no material ambiguity (decision gate: no ambiguity, confidence 0.73).
+  - Decided facts (recorded, not re-asked):
+    - README.md is absent from the project root, so this task creates it rather than editing an existing file.
+    - AGENTS.md is copied into the Docker image, but README.md is a repository doc, not a served asset: no Dockerfile COPY line or sw.js CACHE bump is needed for this task.
+    - Keep the wording tight: 2-4 lines in AGENTS.md, roughly 15-30 lines in README.md.
+  - Files to touch:
+    - `AGENTS.md`: add a short "Built for OpenCode" line/note near the Agents or Monitoring UI section. State that the monitor and its four agents are tailored to OpenCode: agents are project-scoped subagents under `~/.config/opencode/agents/`, `sessions.json` is synced from the local OpenCode session DB, and cards are dispatched to agents through OpenCode subagent calls from `- Trigger:` flags. Point to README.md for the quick start.
+    - `README.md` (new): short overview of the kanban monitor, the six columns and agent handoff chain, quick start (`docker compose up --build -d` then `http://localhost:8080`, or `python3 -m http.server 8080`), a compact "Built for OpenCode" section with the same three integration points, and a pointer to AGENTS.md for full conventions.
+  - Steps:
+    1. Add the OpenCode-tailoring note to AGENTS.md without changing any agent/column definition.
+    2. Create README.md with the overview, quick start, OpenCode tailoring section, and AGENTS.md pointer.
+    3. Record verification evidence in the card's implementation notes (Editor) and leave code untouched.
+  - To-do:
+    - [ ] Add the 2-4 line OpenCode-tailoring note to AGENTS.md
+    - [ ] Create README.md with overview, quick start, OpenCode section, AGENTS.md pointer
+    - [ ] Run `grep -in opencode AGENTS.md README.md` and `ls -l README.md`; record exact output as check evidence
+  - Risks:
+    - The two docs could drift if the wording differs; use the same three OpenCode integration points in both.
+    - The goal spells "trailored" and "opencode"; write the correct "tailored" and "OpenCode" while keeping the meaning.
+    - If the intent were to serve README.md from the container, Dockerfile COPY would be needed; that is not in this goal and is out of scope.
+  - Out of scope: index.html/board.html UI, server.py/api changes, sync/sweep scripts, board.json schema, agent roles or prompts, Dockerfile, sw.js CACHE bump, and any other documentation files.
+- Challenger verdict: approve (auto-sweep): a served asset). - **AC5** (Check evidence recorded: `grep -in opencode AGENTS.md README.md` and `ls -l README.md`): mapped to Step 3 / To-do 3. ## Must fix - None. ## Cheaper alternative - None; two small doc edits are the minimum coherent change. ## Questions to ask user none Verdict: approve
+- Implementation notes: (filled by Editor)
+  - Added a 3-line "Built for OpenCode" note in `AGENTS.md` under `## Monitoring UI` (no agent/column definitions changed).
+  - Created `README.md` (new) with overview, 6-column handoff chain, quick start (Docker + python fallback), "Built for OpenCode" section (same 3 integration points), and pointer to AGENTS.md.
+  - Doc-only: no code/UI/board schema/Dockerfile/sw.js changes.
+  - Check evidence:
+    - `grep -in opencode AGENTS.md README.md` (exit 0) showed AGENTS.md lines 55,57,69,123,125 and README.md lines 3,29,31,33,34,35 including the new note/section.
+    - `ls -l README.md` (exit 0): `-rw-r--r--@ 1 ninecloud  staff  1047 Dec  4 18:24 README.md`
+- Review findings: approve (auto-sweep): card matches independent verification: `grep -in opencode AGENTS.md README.md` returns the documented AGENTS/README lines, and `ls -l README.md` confirms `README.md` present (1047 bytes). ## Missing tests - None; doc-only change with no risky runtime paths. ## Delegated to - None Verdict: approve
+- Done: 2026-12-04 auto-approved by kanban-reviewer
+- Updated at: 2026-12-04T15:11:20.246673+00:00

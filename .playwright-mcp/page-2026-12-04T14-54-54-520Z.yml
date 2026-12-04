@@ -1,0 +1,81 @@
+- generic [ref=f31e3]:
+  - banner [ref=f31e4]:
+    - generic [ref=f31e5]:
+      - generic [ref=f31e6]:
+        - generic [ref=f31e7]: K
+        - generic [ref=f31e8]:
+          - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f31e9]
+          - link "← Projects · multi-agent-kanban-style-test" [ref=f31e10] [cursor=pointer]:
+            - /url: /
+      - generic [ref=f31e11]:
+        - generic [ref=f31e12]: 10:54:53 PM
+        - generic [ref=f31e13]: live
+        - 'button "Model: test/model" [ref=f31e15]'
+        - 'button "Theme: system (click to change)" [ref=f31e16]'
+        - button "Add task" [ref=f31e19]
+        - button "Refresh board" [ref=f31e22]
+  - generic [ref=f31e25]:
+    - generic [ref=f31e26]:
+      - heading "Agents — current work" [level=2] [ref=f31e27]
+      - generic [ref=f31e28]: test/model
+      - generic [ref=f31e29]: updates every 5s
+    - paragraph [ref=f31e30]: Run and requested agent runs are picked up automatically about every 30s.
+  - main [ref=f31e31]:
+    - generic [ref=f31e32]:
+      - generic [ref=f31e33]:
+        - generic [ref=f31e34]:
+          - text: Backlog
+          - generic [ref=f31e35]: "0"
+        - paragraph [ref=f31e37]: empty
+      - generic [ref=f31e38]:
+        - generic [ref=f31e39]:
+          - text: Planned
+          - generic [ref=f31e40]: "0"
+        - paragraph [ref=f31e42]: empty
+      - generic [ref=f31e43]:
+        - generic [ref=f31e44]:
+          - text: Challenged
+          - generic [ref=f31e45]: "0"
+        - paragraph [ref=f31e47]: empty
+      - generic [ref=f31e48]:
+        - generic [ref=f31e49]:
+          - text: In Progress
+          - generic [ref=f31e50]: "0"
+        - paragraph [ref=f31e52]: empty
+      - generic [ref=f31e53]:
+        - generic [ref=f31e54]:
+          - text: Review
+          - generic [ref=f31e55]: "1"
+        - article [ref=f31e57]:
+          - generic [ref=f31e58]: T-998
+          - heading "Tmp non-done UI check" [level=3] [ref=f31e59]
+          - paragraph [ref=f31e60]: temp non-done card for archive UI verification
+          - list [ref=f31e61]:
+            - listitem [ref=f31e62]: · temp
+          - generic [ref=f31e63]:
+            - button "Preview T-998" [ref=f31e64]
+            - button "Queue to reviewer" [ref=f31e68]
+      - generic [ref=f31e69]:
+        - generic [ref=f31e70]:
+          - text: Done
+          - button "Show archived tickets" [ref=f31e71]
+          - generic [ref=f31e74]: "1"
+        - article [ref=f31e76]:
+          - generic [ref=f31e77]: T-999
+          - heading "Tmp archive UI check" [level=3] [ref=f31e78]
+          - paragraph [ref=f31e79]: temp card for archive UI verification
+          - list [ref=f31e80]:
+            - listitem [ref=f31e81]: · temp
+          - generic [ref=f31e82]:
+            - button "Preview T-999" [ref=f31e83]
+            - button "Sync specs and archive T-999" [ref=f31e87]
+            - button "Archive T-999" [active] [ref=f31e91]
+  - dialog "Archive ticket" [ref=f31e95]:
+    - generic [ref=f31e96]:
+      - heading "Archive ticket" [level=2] [ref=f31e97]
+      - button "Close archive dialog" [ref=f31e98]
+    - paragraph [ref=f31e101]: Archive T-999 — Tmp archive UI check?
+    - paragraph [ref=f31e102]: Archive this Done ticket? It will be hidden from the board.
+    - generic [ref=f31e103]:
+      - button "Cancel" [ref=f31e104]
+      - button "Archive ticket" [ref=f31e105]

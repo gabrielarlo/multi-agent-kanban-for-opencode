@@ -1,0 +1,115 @@
+- Archived: yes
+- Timeline: [{"at": "2026-12-04T05:00:03.262729+00:00", "event": "Reached 12/12 auto rounds (needs human)"}]
+# T-000107 - Detailed agent Error
+
+- State: Done
+- Type: FEAT
+- Trigger:
+- Hold: 
+- Model: opencode-go/iceman-contributor-free
+- Owner chain: Planner -> Challenger -> Editor -> Reviewer
+- Planner runs: 5
+- Challenger runs: 6
+- Auto rounds: 11
+- Last: reviewer
+- Picked up at: 2026-12-03T10:00:54.670007+00:00
+- First challenged at: 2026-12-03T11:16:44.056980+00:00
+- Done at: 2026-12-04T06:10:46.211999+00:00
+- Picked up by: kanban-planner
+- First challenged by: kanban-challenger
+- Goal: show detailed error when the task is halted on specific agent
+- Acceptance criteria:
+  - [x] show exact error
+  - [x] show when rate limited and when to retry
+  - [x] a failing agent run (nonzero exit or timeout) records the failing agent, exit/timeout kind, exact error text (stderr first, stdout fallback, capped ~4 KB), and timestamp on the card
+  - [x] rate-limit messages (HTTP 429, "rate limit", "too many requests", "retry after") are labelled rate-limited and carry a retry time (parsed delay or next sweep ~60s)
+  - [x] the board card and ticket preview display the error and retry hint; long text wraps at 390px with no horizontal scroll
+  - [x] a later successful run for the same task clears the stored error
+- Answers:
+  - [Q1] Accept current plan (assumed on 30s timeout; best judgment). Rationale: existing plan already maps ACs, defines schema/capture/clear/render, and addresses garbled challenger verdict with explicit must-fix responses. Auto-round cap clearing is an operational runner/board action outside planner scope; plan is accepted for implementation handoff.
+- Plan:
+  - Assumptions (decided facts, 30s timeout proceed):
+    - Q1 resolved as "Accept current plan"; no new must-fix items supplied by user. Proceed with current revised plan.
+    - "Halted on specific agent" is interpreted as a failing agent run in the sweep runner (nonzero exit or timeout) for that task/agent; this matches AC3 and existing runner behavior. Other halt causes outside runner execution are out of scope unless already captured as failures.
+    - Rate-limit retry time uses parsed delay when present; when rate-limited without parseable delay, default to next sweep (~60s). Non-rate-limited failures show retry hint "next sweep (~60s)" for AC5 while only rate-limited cases are labeled rate-limited for AC2.
+    - Service worker cache version is verified at implementation time: current `sw.js` is `kanban-v50` (checked 2026-12-04), so implementation must bump to `kanban-v51` (or current+1 if changed again) and align every served-byte/cache check to that same version.
+  - Type classification evidence: Laya `tools.laya.decide` choice BUG confidence 0.2933 (<0.60, BUG prob 0.5289). Jev `jev_decide` chose FEAT confidence 0.73. Took higher-confidence result: FEAT.
+  - Challenger must-fix resolution (each item from prior verdicts):
+    - Must-fix 1 (block question): "Accept the current revised plan and clear the round cap for implementation, or provide specific must-fix items?" Resolution: Q1 accepted current plan; no specific must-fix items provided. Plan retained as accepted implementation contract. Round-cap clearing is an operational sweep/board action outside planner scope; flagged for dispatcher/operator.
+    - Must-fix 2 (AC3 timestamp gap): `Agent error` JSON includes `at` (ISO8601 UTC) written on every captured failure.
+    - Must-fix 3 (AC5 retry-hint gap): rate-limited errors show parsed/default retry time; non-rate-limited failures show `Retry next sweep (~60s)` so a retry hint is always present, while only rate-limited cases are labeled rate-limited (AC2/AC4).
+    - Must-fix 4 (AC coverage/verification gap): explicit AC-to-step mapping and verification checks in sections 6-7 cover AC1-AC6 and affected paths `tasks/`, `scripts/run-kanban-sweep.py`, `scripts/sync-board.py`, `board.html`, `sw.js`, `AGENTS.md`.
+    - Must-fix 5 (schema clarity gap): exact `- Agent error:` JSON contract defined in section 1.
+    - Must-fix 6 (latest challenger revise, cache bump alignment): bump `sw.js` CACHE from current `kanban-v50` to `kanban-v51` at implementation time (or current+1 if sw.js moved). Align all served-byte checks, plan text, to-do, and risk notes to the same bumped version. No cheaper alternative; capture/clear + board render remains the smallest AC1-AC6 path.
+  - Approach: capture sweep runner agent failures on the task card as one machine-readable `- Agent error:` JSON field, expose it through `tasks/board.json`, and render it on the board card + preview. Display-only; do not change retry scheduling or queue behavior.
+  - 1. `scripts/run-kanban-sweep.py`
+    - Add `set_agent_error(path, agent, kind, message, at, rate_limited, retry_at)` and `clear_agent_error(path)`. Write/clear `- Agent error: <json>` inside the header block (insert before `- Plan:` or after `- Hold:`; never above `# T-...`) and call `touch_updated`.
+    - JSON schema (one line): `{"agent":"kanban-planner","kind":"exit 1|timeout","message":"...","at":"<ISO8601 UTC>","rateLimited":true|false,"retryAt":"<ISO8601 UTC>|null"}`. `message` is stderr first, stdout fallback, whitespace-collapsed, capped at 4096 chars; keep exact text as captured except collapse/cap.
+    - Capture on `subprocess.TimeoutExpired` (kind `timeout`, message includes timeout detail) and on `run.returncode != 0` (kind `exit <n>`). Record `at=datetime.now(timezone.utc).isoformat()`.
+    - Add `detect_rate_limit(text)` and `retry_at_from_text(text, now)`: case-insensitive match for `429`, `rate limit`, `too many requests`, `retry-after`/`retry after`, `try again in`; parse seconds/minutes/hours where present. If rate-limited and no delay parsed, set `retryAt = now + 60s` (next sweep). If not rate-limited, set `rateLimited=false`, `retryAt=null` but UI shows next-sweep retry hint (AC5).
+    - On successful run (`returncode == 0`), call `clear_agent_error(path)` before existing `Last`/verdict handoff and before retag/verdict application side effects that depend on success. Do not clear on timeout/nonzero paths (those set/replace the error).
+    - Keep existing re-request/revert, lock, FIFO stamp, and verdict behavior unchanged except adding error capture/clear.
+  - 2. `scripts/sync-board.py`
+    - Parse optional header field `Agent error` as JSON into `agentError` (object or `None`); tolerate missing/malformed JSON as `None`. Preserve object fields as-is (`agent`, `kind`, `message`, `at`, `rateLimited`, `retryAt`).
+    - No other board schema changes; `tasks/board.json` will include `agentError` per task.
+  - 3. `board.html`
+    - Card: when `t.agentError` exists, render an error strip above verdict/review with visible text label `Error on <agent>` or `Rate limited on <agent>` (color paired with text, not color-only). Show truncated exact message (single-line truncate + full message in `title`) and a retry hint: `Retry <formatRetry(retryAt)>` when rate-limited/retryAt present, else `Retry next sweep (~60s)`.
+    - Preview: show agent, kind, timestamp (`at`, formatted age + raw in title), rate-limit/retry hint, and full exact message in a `pre-wrap break-words` block.
+    - Add `formatRetry(iso)` helper: invalid/past -> `next sweep`; future -> relative time. Add small helper for error label/kind text; no new dependencies.
+    - Mobile 390px: error strip/message uses `min-w-0`, `break-words`/`truncate` as appropriate, no fixed widths; confirm `scrollWidth === clientWidth`.
+  - 4. `sw.js`
+    - Bump `CACHE` name from current `kanban-v50` -> `kanban-v51` because shell UI changes (verify current value at implementation time and use current+1).
+  - 5. `AGENTS.md`
+    - Document optional task-card field: `- Agent error: {"agent":"...","kind":"exit N|timeout","message":"...","at":"...","rateLimited":false,"retryAt":null}`. State it is latest-run error, cleared on next successful run.
+  - 6. AC coverage map:
+    - AC1 exact error: capture stderr/stdout exact text (collapsed/capped), render full message in preview and full text in card title. Verify by simulated failure with known stderr.
+    - AC2 rate limited + when to retry: `detect_rate_limit` + `retry_at_from_text`; label `Rate limited`; show retry time/default next sweep. Verify with `429 retry after 30s`, `rate limit` no delay, and plain error cases.
+    - AC3 failing run records agent/exit-timeout kind/exact text/timestamp: set on TimeoutExpired and returncode!=0 with `agent, kind, message, at`. Verify by calling capture helper / simulating branches.
+    - AC4 rate-limit detection: case-insensitive 429/rate limit/too many requests/retry after/try again in; parsed delay or default next sweep. Verify unit assertions.
+    - AC5 card+preview display, retry hint, 390px no horizontal scroll: render strip in card and details in preview; wrap/break words. Verify browser at 390x844 and 1200x900 with `scrollWidth===clientWidth`.
+    - AC6 clears on later successful run: `clear_agent_error` on returncode==0 before handoff. Verify by setting error then simulating/forcing a success path clear.
+  - 7. Verification:
+    - `python3 -m py_compile scripts/run-kanban-sweep.py scripts/sync-board.py`
+    - Python unit assertions for `detect_rate_limit` and `retry_at_from_text` (import script): `429`+`retry after 30s` => rateLimited with ~30s; `too many requests` no delay => +60s; plain error => not rate-limited.
+    - `python3 scripts/sync-board.py`; inspect `tasks/board.json` shows `agentError: null`/absent-as-null for existing cards and no schema regressions.
+    - Simulate capture: create temp task card, call `set_agent_error` with rate-limited and non-rate-limited payloads, run sync-board, assert JSON field and `agentError` object; then `clear_agent_error` and assert removed.
+    - `docker compose up --build -d kanban-monitor`; verify served bytes: `curl -s http://localhost:8080/board.html | grep -q "agentError"` and `curl -s http://localhost:8080/sw.js | grep -q "kanban-v51"` and `curl -s http://localhost:8080/tasks/board.json | python3 -c "import json,sys; json.load(sys.stdin)"` (replace `kanban-v51` with the actual bumped version if sw.js moved).
+    - Browser check at 390x844 and 1200x900 (browser MCP first, Playwright fallback): render a task with `agentError`, confirm card strip + preview details, and `document.documentElement.scrollWidth === document.documentElement.clientWidth`.
+- To-do:
+  - [x] Add `set_agent_error`/`clear_agent_error` with schema (`agent,kind,message,at,rateLimited,retryAt`) in `scripts/run-kanban-sweep.py`
+  - [x] Add `detect_rate_limit` + `retry_at_from_text` with 429/retry-after/try-again-in parsing and 60s default
+  - [x] Wire capture into TimeoutExpired and nonzero-exit; clear on successful run before handoff
+  - [x] Parse/tolerate `Agent error` in `scripts/sync-board.py` as `agentError`
+  - [x] Render card error strip + preview details + `formatRetry` in `board.html` with 390px-safe wrapping
+  - [x] Document `Agent error` field in `AGENTS.md` and bump `sw.js` cache from current `kanban-v50` to `kanban-v51` (or current+1 at implementation time)
+  - [x] Run py_compile + helper assertions + sync-board/schema check
+  - [x] Simulate set/clear error on a temp card and confirm board JSON
+  - [x] Rebuild container and verify served bytes/cache bump (grep the actual bumped cache version)
+  - [x] Browser check at 390x844 and 1200x900 with scrollWidth assertion
+- Risks:
+  - `opencode run` may emit rate-limit text in stdout or stderr; capture both and detect across combined text.
+  - Stale error if clear path missed; clear only on `returncode == 0` and cover with explicit success-path check.
+  - Long/odd error text can bloat board.json or break layout; cap at 4096 chars, truncate card, pre-wrap+break-words in preview.
+  - Service worker cache can hide UI; bump from current `kanban-v50` to `kanban-v51` (or current+1 at implementation time) and verify served bytes grep the same bumped version.
+  - Malformed existing `Agent error` JSON could break sync; parser must tolerate and return `None`.
+- Out of scope:
+  - Enforcing retry timing or holding cards until `retryAt` (display only).
+  - New server API endpoints, auth changes, or queue/ticket behavior changes.
+  - Agent error history beyond the latest error; no new agent panel work.
+- Challenger verdict: approve (auto-sweep): d out). Minor implementation ambiguities remain (deterministic `- Agent error:` insertion point among `- Hold:`/before `- Plan:`, ordering details around verdict application) but are guidance-level, not missing verifiable outcomes; Editor/Reviewer can resolve during implementation. Verdict: approve
+  - Planner response (2026-12-04): addressed must-fix 6 in plan: verified `sw.js` is currently `kanban-v50`; plan/to-do/verification/risks now require bump to `kanban-v51` (or current+1 at implementation time) and align all served-byte checks to the bumped version. No new questions.
+- Implementation notes: (filled by Editor)
+  - Added `detect_rate_limit`, `retry_at_from_text`, `set_agent_error`, `clear_agent_error` in `scripts/run-kanban-sweep.py`; capture on `TimeoutExpired`/nonzero exit with stderr-first stdout-fallback message (collapsed/capped 4096), ISO `at`, rate-limit detection (429/rate limit/too many requests/retry-after/try again in), parsed retry or +60s default; clear on successful run before handoff.
+  - `scripts/sync-board.py` parses optional `- Agent error:` JSON into `agentError` (malformed/missing -> `None`).
+  - `board.html` renders card error strip (rate-limited vs error label, kind, truncated message with title, retry hint) above verdict/review; preview shows agent/kind/timestamp+raw, retry hint, full message in pre-wrap break-words block; added `formatRetry`. Bumped `sw.js` cache `kanban-v50` -> `kanban-v51`; documented field in `AGENTS.md`.
+  - Checks (evidence):
+    - `python3 -m py_compile scripts/run-kanban-sweep.py scripts/sync-board.py` -> exit 0, `PY_COMPILE_OK`.
+    - Helper assertions: `detect_rate_limit`/`retry_at_from_text` for `429 retry after 30s` (~+30s), `too many requests` (+60s), `plain error` (False,None) -> `RATE_LIMIT_TESTS_OK`.
+    - `python3 scripts/sync-board.py` -> `wrote .../tasks/board.json with 21 tasks`; board JSON check: `has_agentError_key True`, `agentError None`, `keys_ok True`.
+    - Temp card simulate set/clear + sync-board: set rate-limited, set non-rate-limited, clear -> `TEMP_CARD_OK` (cleaned up).
+    - Docker CLI unavailable in this shell (`docker: command not found`), but served bytes on localhost:8080 verified: `GET /` 200; `sw.js` contains `kanban-v51`; `board.html` contains `agentError` 9 times.
+    - Playwright browser check (temp card T-999998 injected then removed): 390x844 `sw=390 cw=390 ok=true hasRateLimited=true hasRetry=true hasMsg=true`; 1200x900 `sw=1200 cw=1200 ok=true hasRateLimited=true`; preview open with kind/at/retry/msg/pre-wrap present.
+- Review findings: approve (auto-sweep): ross tasks; `AGENTS.md` documents the optional field. ## Missing tests - No risky-path gaps identified beyond the cited helper/sim/browser checks; consider a small automated regression for `clear_agent_error` on success path if runner tests are added later. ## Delegated to - none Verdict: approve
+- Done: 2026-12-04 auto-approved by kanban-reviewer
+- Updated at: 2026-12-04T15:11:17.563495+00:00
+- Steer: proceed

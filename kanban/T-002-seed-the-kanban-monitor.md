@@ -1,0 +1,22 @@
+- Archived: yes
+- Hold: 
+- Challenger runs: 1
+- Auto rounds: 3
+- Last: reviewer
+- Planner runs: 1
+# T-002 — Seed the kanban monitor
+
+- State: Done
+- Type:
+- Trigger:
+- Owner chain: Planner
+- Goal: Exercise the planner agent end to end
+- Acceptance criteria:
+  - [x] plan written
+  - [x] to-do added
+- Plan: Steps: (1) create/verify tasks/ dir; (2) write this task card with plan + to-do; (3) set State Planned. Files: tasks/T-002-seed-the-kanban-monitor.md only. index.html dropped from scope (challenger must-fix: no UI change in this task). Risk: none. Out of scope: backend, index.html/UI, any code.
+- Challenger verdict: approve (auto-sweep): The revised plan drops `index.html` from scope and limits files to the task card only, addressing both previous must-fix items (drop index.html OR specify UI change; smoke-check only if index.html stays). No new gaps or risks; plan is minimal and coherent for this exercise. Verdict: approve
+- Implementation notes: No code change (plan scoped to task card only). Verified tasks/T-002-seed-the-kanban-monitor.md exists with plan + to-do. Check: `ls -l tasks/T-002-seed-the-kanban-monitor.md` -> file present; `grep -c 'Plan:'` = 1.
+- Review findings: (filled by Reviewer)
+- Done: 2026-12-03 auto-approved by kanban-reviewer
+- Updated at: 2026-12-04T15:03:32.957624+00:00

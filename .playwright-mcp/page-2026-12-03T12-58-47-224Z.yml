@@ -1,0 +1,500 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - generic [ref=f1e5]:
+        - generic [ref=f1e6]: K
+        - generic [ref=f1e7]:
+          - heading "Multi-Agent Kanban Monitor v0.1.0" [level=1] [ref=f1e8]
+          - paragraph [ref=f1e9]:
+            - link "← Projects" [ref=f1e10] [cursor=pointer]:
+              - /url: index.html
+            - text: · multi-agent-kanban-style-test
+      - generic [ref=f1e11]:
+        - generic [ref=f1e12]: 8:58:47 PM
+        - generic [ref=f1e14]: live
+        - 'button "Model: opencode-go/beam-contributor" [ref=f1e15] [cursor=pointer]'
+        - button "Add" [ref=f1e16] [cursor=pointer]
+        - button "Refresh" [ref=f1e17] [cursor=pointer]
+  - generic [ref=f1e18]:
+    - generic [ref=f1e19]:
+      - generic [ref=f1e20]:
+        - heading "Agents — current work" [level=2] [ref=f1e21]
+        - button "opencode-go/beam-contributor" [ref=f1e22] [cursor=pointer]
+      - generic [ref=f1e23]: updates every 5s
+    - paragraph [ref=f1e24]: Run and requested agent runs are picked up automatically about every 60s.
+    - generic [ref=f1e25]:
+      - generic [ref=f1e26]:
+        - generic [ref=f1e27]:
+          - generic [ref=f1e28]: P
+          - generic [ref=f1e29]: Planner
+        - generic [ref=f1e30]: working on T-000110
+        - generic [ref=f1e33]:
+          - generic [ref=f1e34]: T-000110 · Planned
+          - generic "Toaster" [ref=f1e35]
+        - generic "Picked up T-000110" [ref=f1e36]
+      - generic [ref=f1e37]:
+        - generic [ref=f1e38]:
+          - generic [ref=f1e39]: P
+          - generic [ref=f1e40]: Plan Challenger
+        - generic [ref=f1e41]: idle
+        - generic "T-000103 run failed" [ref=f1e44]
+      - generic [ref=f1e45]:
+        - generic [ref=f1e46]:
+          - generic [ref=f1e47]: E
+          - generic [ref=f1e48]: Editor (Coder)
+        - generic [ref=f1e49]: idle
+        - generic "T-009 run failed" [ref=f1e52]
+      - generic [ref=f1e53]:
+        - generic [ref=f1e54]:
+          - generic [ref=f1e55]: R
+          - generic [ref=f1e56]: Reviewer
+        - generic [ref=f1e57]: idle
+        - generic "T-010 run failed" [ref=f1e60]
+  - main [ref=f1e61]:
+    - generic [ref=f1e63]:
+      - generic [ref=f1e64]:
+        - generic [ref=f1e65]:
+          - generic [ref=f1e66]: Backlog
+          - generic [ref=f1e67]: "2"
+        - generic [ref=f1e70]:
+          - generic [ref=f1e71]:
+            - generic [ref=f1e72]: T-011
+            - heading "Dark Mode" [level=3] [ref=f1e74]
+            - paragraph [ref=f1e75]: Add Dark mode toglle
+            - list [ref=f1e76]:
+              - listitem [ref=f1e77]: • icon button
+              - listitem [ref=f1e78]: • persist on cookies
+              - listitem [ref=f1e79]: • use the system defaults by default
+            - generic [ref=f1e80]:
+              - generic [ref=f1e81]: Steer
+              - textbox "Steer" [ref=f1e82]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e83] [cursor=pointer]
+            - generic [ref=f1e84]:
+              - button "Preview ticket" [ref=f1e85] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e89] [cursor=pointer]
+              - button "Queue to planner" [ref=f1e93] [cursor=pointer]
+          - generic [ref=f1e94]:
+            - generic [ref=f1e95]: T-000109
+            - heading "Project Scoped Search" [level=3] [ref=f1e97]
+            - list [ref=f1e98]:
+              - listitem [ref=f1e99]: • try to use the sqlite fts5
+              - listitem [ref=f1e100]: • should not be slow
+              - listitem [ref=f1e101]: • button triggered that will open modal (large)
+              - listitem [ref=f1e102]: + 2 more
+            - generic [ref=f1e103]:
+              - generic [ref=f1e104]: Steer
+              - textbox "Steer" [ref=f1e105]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e106] [cursor=pointer]
+            - generic [ref=f1e107]:
+              - button "Preview ticket" [ref=f1e108] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e112] [cursor=pointer]
+              - button "Queue to planner" [ref=f1e116] [cursor=pointer]
+      - generic [ref=f1e117]:
+        - generic [ref=f1e118]:
+          - generic [ref=f1e119]: Planned
+          - generic [ref=f1e120]: "7"
+        - generic [ref=f1e123]:
+          - generic [ref=f1e124]:
+            - generic [ref=f1e125]: T-000101
+            - heading "Steer input in ticket" [level=3] [ref=f1e127]
+            - paragraph [ref=f1e128]:
+              - generic "Model used on pickup" [ref=f1e129]: mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit
+            - list [ref=f1e130]:
+              - listitem [ref=f1e131]: • only on preview modal
+              - listitem [ref=f1e132]: • only on under "Planned" group
+              - listitem [ref=f1e133]: "• submitting a non-empty prompt writes it to the card as a single-line `- Steer:` field and refreshes the board"
+              - listitem [ref=f1e134]: + 3 more
+            - generic [ref=f1e135]: "Last: planner · auto round 11/12"
+            - generic [ref=f1e136]: Picked up 2h ago · running 1h since first challenge
+            - generic [ref=f1e137]:
+              - generic [ref=f1e138]: Steer
+              - textbox "Steer" [ref=f1e139]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e140] [cursor=pointer]
+            - generic [ref=f1e141]:
+              - button "Preview ticket" [ref=f1e142] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e146] [cursor=pointer]
+              - button "Queue to challenger" [ref=f1e150] [cursor=pointer]
+          - generic [ref=f1e151]:
+            - generic [ref=f1e152]: T-000102
+            - heading "Edit Ticket" [level=3] [ref=f1e154]
+            - paragraph [ref=f1e155]:
+              - generic "Model used on pickup" [ref=f1e156]: mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit
+            - list [ref=f1e157]:
+              - listitem [ref=f1e158]: • only when the ticket is on "Backlog"
+            - generic [ref=f1e159]: "Last: - · auto round 12/12 · needs human (Queue manually to override)"
+            - generic [ref=f1e160]: Picked up 1h ago
+            - generic [ref=f1e161]:
+              - generic [ref=f1e162]: Steer
+              - textbox "Steer" [ref=f1e163]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e164] [cursor=pointer]
+            - generic [ref=f1e165]:
+              - button "Preview ticket" [ref=f1e166] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e170] [cursor=pointer]
+              - button "Queue to challenger" [ref=f1e174] [cursor=pointer]
+          - generic [ref=f1e175]:
+            - generic [ref=f1e176]: T-000103
+            - heading "Triage Type" [level=3] [ref=f1e178]
+            - paragraph [ref=f1e179]: triage each untriaged task card into FEAT / BUG / SPIKE via planner-only Laya/Jev classification
+            - paragraph [ref=f1e180]:
+              - generic "Model used on pickup" [ref=f1e181]: mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit
+            - list [ref=f1e182]:
+              - listitem [ref=f1e183]: • only for no type yet
+              - listitem [ref=f1e184]: • planner only can trigger
+              - listitem [ref=f1e185]: • use laya/jev
+            - generic [ref=f1e186]: "Last: retry-reset · auto round 12/12 · needs human (Queue manually to override)"
+            - generic [ref=f1e187]: Picked up 4h ago · running 4h since first challenge
+            - generic [ref=f1e188]:
+              - generic [ref=f1e189]: Steer
+              - textbox "Steer" [ref=f1e190]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e191] [cursor=pointer]
+            - generic [ref=f1e192]:
+              - button "Preview ticket" [ref=f1e193] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e197] [cursor=pointer]
+              - button "Queue to challenger" [ref=f1e201] [cursor=pointer]
+          - generic [ref=f1e202]:
+            - generic [ref=f1e203]: T-000106
+            - heading "SQLite FTS5" [level=3] [ref=f1e205]
+            - paragraph [ref=f1e206]:
+              - generic "Model used on pickup" [ref=f1e207]: mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit
+            - paragraph [ref=f1e208]:
+              - 'generic "Q1: What does \"add Sqlite fts5 as need\" mean for this project? | Q2: What should \"maximize the capacity of fts5\" be measured by?" [ref=f1e209]': Q 2/2 answered
+            - list [ref=f1e210]:
+              - listitem [ref=f1e211]: • should maximize the capacity if fts5
+              - listitem [ref=f1e212]: "• A project-local `skills/sqlite-fts5/SKILL.md` exists (or the option chosen in Q1 is done) and the FTS5 compile check output is recorded in Implementation notes"
+              - listitem [ref=f1e213]: "• The skill has a `Capacity tuning` section, and each recommendation in it cites a before/after measurement from the check script"
+              - listitem [ref=f1e214]: + 1 more
+            - generic [ref=f1e215]: "Last: planner · auto round 12/12 · needs human (Queue manually to override)"
+            - generic [ref=f1e216]: Picked up 2h ago
+            - generic [ref=f1e217]:
+              - generic "install sqlite fts5 that this kanban monitor can use" [ref=f1e218]: "Answered Q1: install sqlite fts5 that this kanban monitor can use"
+              - generic "use the fts5 feature efficiently" [ref=f1e219]: "Answered Q2: use the fts5 feature efficiently"
+            - generic [ref=f1e220]:
+              - generic [ref=f1e221]: Steer
+              - textbox "Steer" [ref=f1e222]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e223] [cursor=pointer]
+            - generic [ref=f1e224]:
+              - button "Preview ticket" [ref=f1e225] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e229] [cursor=pointer]
+              - button "Queue to challenger" [ref=f1e233] [cursor=pointer]
+          - generic [ref=f1e234]:
+            - generic [ref=f1e235]: T-000107
+            - heading "Detailed agent Error" [level=3] [ref=f1e237]
+            - paragraph [ref=f1e238]: show detailed error when the task is halted on specific agent
+            - paragraph [ref=f1e239]:
+              - generic "Model used on pickup" [ref=f1e240]: mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit
+            - paragraph [ref=f1e241]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f1e242]:
+              - listitem [ref=f1e243]: • show exact error
+              - listitem [ref=f1e244]: • show when rate limited and when to retry
+              - listitem [ref=f1e245]: • a failing agent run (nonzero exit or timeout) records the failing agent, exit/timeout kind, exact error text (stderr first, stdout fallback, capped ~4 KB), and timestamp on the card
+              - listitem [ref=f1e246]: + 3 more
+            - 'generic "revise (auto-sweep): ess clears `agentError`, and 390x844/1200x900 browser checks confirm `scrollWidth === clientWidth` with wrapped long error text. - **Cheaper alternative:** Keep the single `Agent error` JSON card field; do not add error history or a new API endpoint. - **Questions to ask user:** none Verdict: revise" [ref=f1e247]': "Challenge: revise (auto-sweep): ess clears `agentError`, and 390x844/1200x900 browser check"
+            - generic [ref=f1e248]: "Last: challenger · auto round 12/12 · needs human (Queue manually to override)"
+            - generic [ref=f1e249]: Picked up 3h ago · running 2h since first challenge
+            - generic [ref=f1e250]:
+              - generic [ref=f1e251]: Steer
+              - textbox "Steer" [ref=f1e252]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e253] [cursor=pointer]
+            - generic [ref=f1e254]:
+              - button "Preview ticket" [ref=f1e255] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e259] [cursor=pointer]
+              - button "Queue to challenger" [ref=f1e263] [cursor=pointer]
+          - generic [ref=f1e264]:
+            - generic [ref=f1e265]: T-000108
+            - heading "Built for Opencode" [level=3] [ref=f1e267]
+            - paragraph [ref=f1e268]:
+              - generic "Model used on pickup" [ref=f1e269]: opencode/big-pickle
+            - list [ref=f1e270]:
+              - listitem [ref=f1e271]: • AGENTS.md carries a short, accurate note that this kanban monitor is tailored to OpenCode (project-scoped subagents, OpenCode session sync, trigger dispatch)
+              - listitem [ref=f1e272]: • README.md exists at the project root and states the monitor is tailored to OpenCode, with brief run instructions and a pointer to AGENTS.md
+              - listitem [ref=f1e273]: • Both docs spell it "OpenCode" and keep the note consistent with the existing board/agent description
+              - listitem [ref=f1e274]: + 2 more
+            - generic [ref=f1e275]: "Last: planner · auto round 1/12"
+            - generic [ref=f1e276]: Picked up 2h ago
+            - generic [ref=f1e277]:
+              - generic [ref=f1e278]: Steer
+              - textbox "Steer" [ref=f1e279]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e280] [cursor=pointer]
+            - generic [ref=f1e281]:
+              - button "Preview ticket" [ref=f1e282] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e286] [cursor=pointer]
+              - button "Queue to challenger" [ref=f1e290] [cursor=pointer]
+          - generic [ref=f1e291]:
+            - generic [ref=f1e292]:
+              - generic [ref=f1e293]: T-000110
+              - generic [ref=f1e294]:
+                - button "Stop task" [ref=f1e295] [cursor=pointer]: Stop
+                - button "Restart task with current model" [ref=f1e296] [cursor=pointer]: Restart
+            - heading "Toaster" [level=3] [ref=f1e297]
+            - paragraph [ref=f1e298]: Add global toaster for any tickets that sets to "Done"
+            - paragraph [ref=f1e299]:
+              - generic "Model used on pickup" [ref=f1e300]: opencode-go/beam-contributor
+            - list [ref=f1e301]:
+              - listitem [ref=f1e302]: • globally can toast
+              - listitem [ref=f1e303]: • include the project name on the toaster
+            - generic [ref=f1e304]: "Last: - · auto round 2/12"
+            - generic [ref=f1e305]: Picked up 8m ago
+            - generic [ref=f1e306]:
+              - generic [ref=f1e307]: Steer
+              - textbox "Steer" [ref=f1e308]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e309] [cursor=pointer]
+            - generic [ref=f1e310]:
+              - button "Preview ticket" [ref=f1e311] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e315] [cursor=pointer]
+              - status "Agent is working on this ticket" [ref=f1e319]:
+                - generic [ref=f1e321]: Working…
+      - generic [ref=f1e322]:
+        - generic [ref=f1e323]:
+          - generic [ref=f1e324]: Challenged
+          - generic [ref=f1e325]: "2"
+        - generic [ref=f1e328]:
+          - generic [ref=f1e329]:
+            - generic [ref=f1e330]: T-009
+            - heading "Delete Ticket" [level=3] [ref=f1e332]
+            - paragraph [ref=f1e333]: Can Delete ticket only for not "Done"
+            - paragraph [ref=f1e334]:
+              - generic "Model used on pickup" [ref=f1e335]: mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit
+            - paragraph [ref=f1e336]:
+              - 'generic "Q1: Should the \"delete icon button\" AC be implemented now (minimal UI) or removed from scope?" [ref=f1e337]': Q 1/1 answered
+            - list [ref=f1e338]:
+              - listitem [ref=f1e339]: • - delete icon button
+              - listitem [ref=f1e340]: • - only when the ticket is not "Done"
+              - listitem [ref=f1e341]: • - with confirmation
+            - 'generic "approve (auto-sweep): Verdict: approve" [ref=f1e342]': "Challenge: approve (auto-sweep): Verdict: approve"
+            - 'generic "send-back (auto-sweep): n-Done delete, Done rejected, no-confirm rejected, not found, Done remains. ## Missing tests - No obvious missing risky path from AC scope; existing tests cover core gate/confirm behavior. API/UI behavior still needs executed evidence in this environment. ## Delegated to - None Verdict: send-back" [ref=f1e343]': "Review: send-back (auto-sweep): n-Done delete, Done rejected, no-confirm rejected, not f"
+            - generic [ref=f1e344]: "Last: reviewer · auto round 12/12 · needs human (Queue manually to override)"
+            - generic [ref=f1e345]: Picked up 5h ago · running 5h since first challenge
+            - generic "implement minimal UI" [ref=f1e347]: "Answered Q1: implement minimal UI"
+            - generic [ref=f1e348]:
+              - generic [ref=f1e349]: Steer
+              - textbox "Steer" [ref=f1e350]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e351] [cursor=pointer]
+            - generic [ref=f1e352]:
+              - button "Preview ticket" [ref=f1e353] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e357] [cursor=pointer]
+              - button "Queue to editor" [ref=f1e361] [cursor=pointer]
+          - generic [ref=f1e362]:
+            - generic [ref=f1e363]: T-012
+            - heading "Specs Feature" [level=3] [ref=f1e365]
+            - paragraph [ref=f1e366]: Add Button for Done tickets to sync
+            - paragraph [ref=f1e367]:
+              - generic "Model used on pickup" [ref=f1e368]: mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit
+            - paragraph [ref=f1e369]:
+              - 'generic "Q1: Where should specs.md live? | Q2: What should specs.md contain per ticket? | Q3: Should sync upsert the ticket''s section if it already exists, or append a new entry each run? | Q4: Should there be a confirmation modal before sync + auto-archive?" [ref=f1e370]': Q 4/4 answered
+            - paragraph [ref=f1e371]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f1e372]:
+              - listitem [ref=f1e373]: • icon button
+              - listitem [ref=f1e374]: • it should sync to project's specs.md file (create if not existing)
+              - listitem [ref=f1e375]: "• update agents guidelines to check `specs.md` first else if `openspec` folder is present for symantic knowledge"
+              - listitem [ref=f1e376]: + 1 more
+            - 'generic "approve (auto-sweep): Verdict: approve" [ref=f1e377]': "Challenge: approve (auto-sweep): Verdict: approve"
+            - 'generic "send-back (auto-sweep): ticket section, sets `Archived: yes`, rejects unknown project, handles concurrent sync safely. - UI/browser check at 390×844 and 1200×900: Done card shows sync icon (44px target), modal confirms + project selector behavior, archived Done hidden by default. **Verdict:** send-back Verdict: send-back" [ref=f1e378]': "Review: send-back (auto-sweep): ticket section, sets `Archived: yes`, rejects unknown pr"
+            - generic [ref=f1e379]: "Last: reviewer · auto round 12/12 · needs human (Queue manually to override)"
+            - generic [ref=f1e380]: Picked up 5h ago · running 5h since first challenge
+            - generic [ref=f1e381]:
+              - generic "selected monitored project directory" [ref=f1e382]: "Answered Q1: selected monitored project directory"
+              - generic "this specs files should contain the specs of the current project where it sets, this is additional symantic knowledge for agents as an onboarding for them so no drifting" [ref=f1e383]: "Answered Q2: this specs files should contain the specs of the current pro"
+              - generic "upsert (Recommended)" [ref=f1e384]: "Answered Q3: upsert (Recommended)"
+              - generic "yes (Recommended)" [ref=f1e385]: "Answered Q4: yes (Recommended)"
+            - generic [ref=f1e386]:
+              - generic [ref=f1e387]: Steer
+              - textbox "Steer" [ref=f1e388]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e389] [cursor=pointer]
+            - generic [ref=f1e390]:
+              - button "Preview ticket" [ref=f1e391] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e395] [cursor=pointer]
+              - button "Queue to editor" [ref=f1e399] [cursor=pointer]
+      - generic [ref=f1e400]:
+        - generic [ref=f1e401]:
+          - generic [ref=f1e402]: In Progress
+          - generic [ref=f1e403]: "0"
+        - generic [ref=f1e405]: empty
+      - generic [ref=f1e407]:
+        - generic [ref=f1e408]:
+          - generic [ref=f1e409]: Review
+          - generic [ref=f1e410]: "2"
+        - generic [ref=f1e413]:
+          - generic [ref=f1e414]:
+            - generic [ref=f1e415]: T-010
+            - heading "Archive for Done tickets" [level=3] [ref=f1e417]
+            - paragraph [ref=f1e418]: add archive for done tickets only
+            - paragraph [ref=f1e419]:
+              - generic "Model used on pickup" [ref=f1e420]: mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit
+            - list [ref=f1e421]:
+              - listitem [ref=f1e422]: • - icon button
+              - listitem [ref=f1e423]: • - only for "Done" tickets
+              - listitem [ref=f1e424]: • - hide archived tickets
+              - listitem [ref=f1e425]: + 1 more
+            - 'generic "approve (auto-sweep): e sync-overwrite risk plus the carry-through in `tasks/board.json` and `scripts/kanban-sync.py`, addressing the prior must-fix. Remaining implementation detail (where `archived` is authoritatively stored so sync doesn''t wipe it) is an editor-level concern already flagged as a risk. Verdict: approve" [ref=f1e426]': "Challenge: approve (auto-sweep): e sync-overwrite risk plus the carry-through in `tasks/boa"
+            - 'generic "send-back (auto-sweep): n renders normally; no unrelated runtime failure observed. **Missing tests:** archive persistence across `sync-board`, Done-only archive gating, archived-ticket filtering, and archived-tickets modal. Existing `test_tickets.py` covers delete behavior only. **Delegated to:** none Verdict: send-back" [ref=f1e427]': "Review: send-back (auto-sweep): n renders normally; no unrelated runtime failure observe"
+            - generic [ref=f1e428]: "Last: editor · auto round 12/12 · needs human (Queue manually to override)"
+            - generic [ref=f1e429]: Picked up 5h ago · running 5h since first challenge
+            - generic [ref=f1e430]:
+              - generic [ref=f1e431]: Steer
+              - textbox "Steer" [ref=f1e432]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e433] [cursor=pointer]
+            - generic [ref=f1e434]:
+              - button "Preview ticket" [ref=f1e435] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e439] [cursor=pointer]
+              - button "Queue to reviewer" [ref=f1e443] [cursor=pointer]
+          - generic [ref=f1e444]:
+            - generic [ref=f1e445]: T-000100
+            - heading "Rename the Run to Queue" [level=3] [ref=f1e447]
+            - paragraph [ref=f1e448]:
+              - generic "Model used on pickup" [ref=f1e449]: opencode-go/muse-spark-1.3-contributor
+            - list [ref=f1e450]:
+              - listitem [ref=f1e451]: • Button label reads "Queue to <agent>" instead of "Run <agent>"
+              - listitem [ref=f1e452]: • Clicking it posts the trigger (adds to queue) and refreshes the board
+              - listitem [ref=f1e453]: • Trigger badge / queued state still shows after click
+            - 'generic "approve (auto-sweep): board.html line 148, leaves the backend (already a queue POST) untouched, and includes a mobile-first check. The \"Run manually to override\" hint on line 124 should be updated to \"Queue manually to override\" for consistency with the rename. All three acceptance criteria are covered. Verdict: approve" [ref=f1e454]': "Challenge: approve (auto-sweep): board.html line 148, leaves the backend (already a queue P"
+            - generic [ref=f1e455]: "Last: editor · auto round 12/12 · needs human (Queue manually to override)"
+            - generic [ref=f1e456]: Picked up 5h ago · running 4h since first challenge
+            - generic [ref=f1e457]:
+              - generic [ref=f1e458]: Steer
+              - textbox "Steer" [ref=f1e459]:
+                - /placeholder: Steer prompt...
+              - button "Send steer" [ref=f1e460] [cursor=pointer]
+            - generic [ref=f1e461]:
+              - button "Preview ticket" [ref=f1e462] [cursor=pointer]
+              - button "Delete ticket" [ref=f1e466] [cursor=pointer]
+              - button "Queue to reviewer" [ref=f1e470] [cursor=pointer]
+      - generic [ref=f1e471]:
+        - generic [ref=f1e472]:
+          - generic [ref=f1e473]: Done
+          - generic [ref=f1e474]:
+            - button "Show archived tickets" [ref=f1e475] [cursor=pointer]:
+              - generic [ref=f1e479]: "0"
+            - generic [ref=f1e480]: "7"
+        - generic [ref=f1e482]:
+          - generic [ref=f1e483]:
+            - generic [ref=f1e484]: T-001
+            - heading "Add archive button on accounts" [level=3] [ref=f1e486]
+            - paragraph [ref=f1e487]: Let admins archive an account from the accounts list
+            - paragraph [ref=f1e488]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f1e489]:
+              - listitem [ref=f1e490]: • archive is only callable by an admin (non-admin raises PermissionError)
+              - listitem [ref=f1e491]: • account row is genuinely archived (archived=True, archived_at + archived_by set)
+              - listitem [ref=f1e492]: • child items (contacts, invoices) are archived in the same transaction
+              - listitem [ref=f1e493]: + 2 more
+            - 'generic "approve (auto-sweep): r revise. - **Verdict:** approve - **Must fix:** (none) - **Cheaper alternative:** none - **Questions to ask user:** Confirm admin role representation (string role vs. user object) and cascade children (contacts, invoices, or others) — carried over from prior round, still pending. Verdict: approve" [ref=f1e494]': "Challenge: approve (auto-sweep): r revise. - **Verdict:** approve - **Must fix:** (none) -"
+            - 'generic "approve (auto-sweep): (`sqlite3`, `unittest`). Check `python3 -m unittest test_accounts -v` expected exit 0 / 5 tests OK (per editor notes). **Missing tests:** none for the scoped Python module. UI/dialog/API tests remain deferred to the follow-up task (per plan out-of-scope). **Delegated to:** none. Verdict: approve" [ref=f1e495]': "Review: approve (auto-sweep): (`sqlite3`, `unittest`). Check `python3 -m unittest test_a"
+            - generic [ref=f1e496]: "Last: reviewer · auto round 10/12"
+            - generic [ref=f1e497]:
+              - button "Preview ticket" [ref=f1e498] [cursor=pointer]
+              - button "Archive ticket" [ref=f1e502] [cursor=pointer]
+          - generic [ref=f1e506]:
+            - generic [ref=f1e507]: T-002
+            - heading "Seed the kanban monitor" [level=3] [ref=f1e509]
+            - paragraph [ref=f1e510]: Exercise the planner agent end to end
+            - paragraph [ref=f1e511]: Planner
+            - list [ref=f1e512]:
+              - listitem [ref=f1e513]: • plan written
+              - listitem [ref=f1e514]: • to-do added
+            - 'generic "approve (auto-sweep): The revised plan drops `index.html` from scope and limits files to the task card only, addressing both previous must-fix items (drop index.html OR specify UI change; smoke-check only if index.html stays). No new gaps or risks; plan is minimal and coherent for this exercise. Verdict: approve" [ref=f1e515]': "Challenge: approve (auto-sweep): The revised plan drops `index.html` from scope and limits"
+            - generic [ref=f1e516]: "Last: reviewer · auto round 3/12"
+            - generic [ref=f1e517]:
+              - button "Preview ticket" [ref=f1e518] [cursor=pointer]
+              - button "Archive ticket" [ref=f1e522] [cursor=pointer]
+          - generic [ref=f1e526]:
+            - generic [ref=f1e527]: T-003
+            - heading "Live agent status indicator" [level=3] [ref=f1e529]
+            - paragraph [ref=f1e530]: Show which agent is currently working on which task
+            - paragraph [ref=f1e531]: Planner -> Challenger -> Editor
+            - list [ref=f1e532]:
+              - listitem [ref=f1e533]: • agent panel renders
+              - listitem [ref=f1e534]: • working badge pulses
+              - listitem [ref=f1e535]: • task card highlighted
+            - generic "approve" [ref=f1e536]: "Challenge: approve"
+            - generic [ref=f1e537]: "Last: reviewer · auto round 1/12"
+            - generic [ref=f1e538]:
+              - button "Preview ticket" [ref=f1e539] [cursor=pointer]
+              - button "Archive ticket" [ref=f1e543] [cursor=pointer]
+          - generic [ref=f1e547]:
+            - generic [ref=f1e548]: T-005
+            - heading "Ticket Numbering" [level=3] [ref=f1e550]
+            - paragraph [ref=f1e551]: Ticket number should be incremental and no duplication
+            - paragraph [ref=f1e552]:
+              - 'generic "Q1: Should the first generated ticket be T-000000 or T-000001?" [ref=f1e553]': Q 1/1 answered
+            - paragraph [ref=f1e554]: Planner
+            - list [ref=f1e555]:
+              - listitem [ref=f1e556]: "• New task id matches ^T-\\d{6}$ (6 zero-padded digits)."
+              - listitem [ref=f1e557]: • New id == max(existing ids in tasks/*.md and tasks/DONE.md) + 1, with an empty store treated as max = -1 so the first candidate is 0 (T-000000).
+              - listitem [ref=f1e558]: • Creating a task whose computed path already exists returns 409 and writes no duplicate file (atomic O_CREAT|O_EXCL open loop, bounded retries).
+              - listitem [ref=f1e559]: + 1 more
+            - 'generic "approve (auto-sweep): scan, padding moves to `%06d`, baseline becomes `-1`, and the Q1 timeout resolution is recorded. Remaining checks are implementation details for the editor (bounded retry loop, missing `DONE.md` handling, and regenerating the candidate path per retry), but nothing blocks approval. Verdict: approve" [ref=f1e560]': "Challenge: approve (auto-sweep): scan, padding moves to `%06d`, baseline becomes `-1`, and"
+            - 'generic "approve (auto-sweep): Verdict: approve" [ref=f1e561]': "Review: approve (auto-sweep): Verdict: approve"
+            - generic [ref=f1e562]: "Last: reviewer · auto round 8/12"
+            - generic "T-000000 (assumed on timeout; see Plan decided facts)" [ref=f1e564]: "Answered Q1: T-000000 (assumed on timeout; see Plan decided facts)"
+            - generic [ref=f1e565]:
+              - button "Preview ticket" [ref=f1e566] [cursor=pointer]
+              - button "Archive ticket" [ref=f1e570] [cursor=pointer]
+          - generic [ref=f1e574]:
+            - generic [ref=f1e575]: T-006
+            - heading "Queueing Feature" [level=3] [ref=f1e577]
+            - paragraph [ref=f1e578]: Queue all requests so "Run <agent>" enqueues work and agents drain their queue one task at a time per project
+            - paragraph [ref=f1e579]:
+              - 'generic "Q1: Should \"Run <agent>\" enqueue and let the sweep dispatch when the agent is idle, or also dispatch immediately if the agent is idle? | Q2: Should the queue persist across server restarts? | Q3: Concurrency scope for \"one task at a time\"?" [ref=f1e580]': Q 3/3 answered
+            - paragraph [ref=f1e581]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f1e582]:
+              - listitem [ref=f1e583]: • Run <agent> on a card enqueues a queue entry (project, agent, task); if the target agent is idle it dispatches immediately, otherwise the card shows a queued state; no duplicate entry exists for the same (project, agent, task) while one is pending
+              - listitem [ref=f1e584]: • A queue consumer (sweep) dispatches at most one task per (project, agent) at a time; an agent marked "working" is not given a second task until it returns to idle
+              - listitem [ref=f1e585]: • Queued items persist in tasks/queue.json and survive server restart; previously queued items remain consumable after restart
+              - listitem [ref=f1e586]: + 3 more
+            - 'generic "approve (auto-sweep): Verdict: approve" [ref=f1e587]': "Challenge: approve (auto-sweep): Verdict: approve"
+            - 'generic "approve (auto-sweep): Verdict: approve" [ref=f1e588]': "Review: approve (auto-sweep): Verdict: approve"
+            - generic [ref=f1e589]: "Last: reviewer · auto round 10/12"
+            - generic [ref=f1e590]: Picked up 5h ago · running 5h since first challenge · 30m total to done
+            - generic [ref=f1e591]:
+              - generic "dispatch immediately if idle else queue" [ref=f1e592]: "Answered Q1: dispatch immediately if idle else queue"
+              - generic "queue.json (Recommended)" [ref=f1e593]: "Answered Q2: queue.json (Recommended)"
+              - generic "allow all agents (planner, challenger, editor, reviewer) to run in parallel but each should take i ticket only" [ref=f1e594]: "Answered Q3: allow all agents (planner, challenger, editor, reviewer) to"
+            - generic [ref=f1e595]:
+              - button "Preview ticket" [ref=f1e596] [cursor=pointer]
+              - button "Archive ticket" [ref=f1e600] [cursor=pointer]
+          - generic [ref=f1e604]:
+            - generic [ref=f1e605]: T-007
+            - heading "Ticket Preview" [level=3] [ref=f1e607]
+            - paragraph [ref=f1e608]: Add icon button to preview the ticket on modal
+            - paragraph [ref=f1e609]:
+              - 'generic "Q1: Should the preview modal fetch the full task .md file for plan/notes, or should sync-board.py be extended to include Plan and Implementation notes in board.json?" [ref=f1e610]': Q 1/1 answered
+            - paragraph [ref=f1e611]: Planner
+            - list [ref=f1e612]:
+              - listitem [ref=f1e613]: • icon button for preview
+              - listitem [ref=f1e614]: • show modal
+              - listitem [ref=f1e615]: • show complete details
+              - listitem [ref=f1e616]: + 1 more
+            - 'generic "approve (auto-sweep): Verdict: approve" [ref=f1e617]': "Challenge: approve (auto-sweep): Verdict: approve"
+            - 'generic "approve (auto-sweep): oard.html`: eye-icon preview button on each card, `previewDlg` modal with task details (id, title, state, goal, owner chain, ACs, verdict/review), body-only scroll (`overflow-y-auto` + `max-height:70vh` with fixed header/footer), and page scroll lock on open. HTML structure intact. Verdict: approve" [ref=f1e618]': "Review: approve (auto-sweep): oard.html`: eye-icon preview button on each card, `preview"
+            - generic [ref=f1e619]: "Last: reviewer · auto round 6/12"
+            - generic [ref=f1e620]: Picked up 5h ago · running 5h since first challenge · 32m total to done
+            - generic "the preview modal is task ticket specific, just show only the ticket details" [ref=f1e622]: "Answered Q1: the preview modal is task ticket specific, just show only th"
+            - generic [ref=f1e623]:
+              - button "Preview ticket" [ref=f1e624] [cursor=pointer]
+              - button "Archive ticket" [ref=f1e628] [cursor=pointer]
+          - generic [ref=f1e632]:
+            - generic [ref=f1e633]: T-008
+            - heading "Add Cancel for running tickets" [level=3] [ref=f1e635]
+            - paragraph [ref=f1e636]: When an agent pick-up a ticket, it should be cancellable
+            - list [ref=f1e637]:
+              - listitem [ref=f1e638]: • icon button for cancel
+              - listitem [ref=f1e639]: • only on what is actively pickup
+            - 'generic "approve (auto-sweep): Verdict: approve" [ref=f1e640]': "Challenge: approve (auto-sweep): Verdict: approve"
+            - 'generic "approve (auto-sweep): igger and sets hold; button only renders inside `v-if=\"t.trigger\"` (actively picked up), hidden otherwise and for Done. - green: `cancelTrigger(tid)` calls DELETE then resyncs board. Missing tests: none risky beyond manual UI; behavior is declarative and endpoint verified by grep. Verdict: approve" [ref=f1e641]': "Review: approve (auto-sweep): igger and sets hold; button only renders inside `v-if=\"t.t"
+            - generic [ref=f1e642]: "Last: reviewer · auto round 4/12"
+            - generic [ref=f1e643]: Picked up 5h ago · running 5h since first challenge · 18m total to done
+            - generic [ref=f1e644]:
+              - button "Preview ticket" [ref=f1e645] [cursor=pointer]
+              - button "Archive ticket" [ref=f1e649] [cursor=pointer]
+    - paragraph [ref=f1e653]: "Data refreshes automatically: agent activity every 60s, board view every 5s."
