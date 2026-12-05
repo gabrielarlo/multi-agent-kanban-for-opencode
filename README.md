@@ -38,6 +38,8 @@ This monitor and its four agents are tailored to OpenCode:
 
 For full conventions, agent roles, and board rules, see [AGENTS.md](AGENTS.md).
 
+**License:** [MIT](LICENSE)
+
 ## Sync
 
 `POST /api/tasks/<id>/sync` publishes a `Done` ticket into a registered project's `specs.md`:
