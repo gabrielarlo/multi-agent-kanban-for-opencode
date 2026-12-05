@@ -1,81 +1,6 @@
 {
-  "updated": "2026-12-05T07:40:13.799716+00:00",
+  "updated": "2026-12-05T07:42:14.452634+00:00",
   "projects": [
-    {
-      "id": "Synapse-RAG",
-      "name": "Synapse-RAG",
-      "color": "#b0578a",
-      "sessions": [
-        {
-          "id": "ses_dbae182cdffeEI5lW09qwF8dsa",
-          "icon": "S",
-          "title": "README update",
-          "updated": "2026-12-05T07:39:04.505000+00:00"
-        },
-        {
-          "id": "ses_dbe113ef1ffe9cjwQKUY9HoaoW",
-          "icon": "S",
-          "title": "kanban auto: kanban-reviewer on T-000000",
-          "updated": "2026-12-04T16:43:02.763000+00:00"
-        },
-        {
-          "id": "ses_dbe219402ffedMqzGAMnxxqxef",
-          "icon": "S",
-          "title": "kanban auto: kanban-editor on T-000000",
-          "updated": "2026-12-04T16:34:53.429000+00:00"
-        },
-        {
-          "id": "ses_dbe1957f6ffehBlcuHx8b2Jtjt",
-          "icon": "S",
-          "title": "Review T-000000 completion",
-          "updated": "2026-12-04T16:34:46.146000+00:00"
-        },
-        {
-          "id": "ses_dbe429c77ffeHeu6RNr7CcRa6J",
-          "icon": "S",
-          "title": "kanban auto: kanban-planner on T-000000",
-          "updated": "2026-12-04T15:49:56.562000+00:00"
-        }
-      ]
-    },
-    {
-      "id": "multi-agent-kanban-style-test",
-      "name": "multi-agent-kanban-style-test",
-      "color": "#5a9a7a",
-      "sessions": [
-        {
-          "id": "ses_dbaf98cbeffe0G6jqSGA5PhK5G",
-          "icon": "M",
-          "title": "Add screenshot to README",
-          "updated": "2026-12-05T07:39:03.877000+00:00"
-        },
-        {
-          "id": "ses_dbb2bbb37ffe4qNirCvUIgG4T0",
-          "icon": "M",
-          "title": "kanban auto: kanban-editor on T-000118",
-          "updated": "2026-12-05T06:12:42.665000+00:00"
-        },
-        {
-          "id": "ses_dbb2c6328ffeZwpYALXKql3ZH0",
-          "icon": "M",
-          "title": "kanban auto: kanban-challenger on T-000118",
-          "updated": "2026-12-05T06:11:25.990000+00:00"
-        },
-        {
-          "id": "ses_dbb2d215cffenoTu31Gls0HuPf",
-          "icon": "M",
-          "title": "kanban auto: kanban-planner on T-000118",
-          "updated": "2026-12-05T06:10:42.833000+00:00"
-        },
-        {
-          "id": "ses_dbe407b15ffed3MIFmezoLi0Ha",
-          "icon": "M",
-          "title": "Review cards removed from queue",
-          "updated": "2026-12-05T06:09:57.529000+00:00"
-        }
-      ],
-      "board": "kanban/board.json"
-    },
     {
       "id": "opencode",
       "name": "opencode",
@@ -85,7 +10,7 @@
           "id": "ses_dbee6111dffeyiP4O0aekS8H9Y",
           "icon": "O",
           "title": "Ollaya workflow test status",
-          "updated": "2026-12-05T07:37:16.023000+00:00"
+          "updated": "2026-12-05T07:41:10.454000+00:00"
         },
         {
           "id": "ses_dbee28d11ffewrlgTQTkVraniO",
@@ -110,6 +35,81 @@
           "icon": "O",
           "title": "Laya/Jev prompt-scoped review agent",
           "updated": "2026-12-04T10:41:04.486000+00:00"
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-kanban-style-test",
+      "name": "multi-agent-kanban-style-test",
+      "color": "#5a9a7a",
+      "sessions": [
+        {
+          "id": "ses_dbaf98cbeffe0G6jqSGA5PhK5G",
+          "icon": "M",
+          "title": "Add screenshot to README",
+          "updated": "2026-12-05T07:40:38.308000+00:00"
+        },
+        {
+          "id": "ses_dbb6130c1ffeyg3qnsv3XYafUY",
+          "icon": "M",
+          "title": "Focus specs on implemented features",
+          "updated": "2026-12-05T07:40:09.391000+00:00"
+        },
+        {
+          "id": "ses_dbb67153effeknKnFrIORyVFug",
+          "icon": "M",
+          "title": "Prevent stuck states",
+          "updated": "2026-12-05T07:40:09.022000+00:00"
+        },
+        {
+          "id": "ses_dbe407b15ffed3MIFmezoLi0Ha",
+          "icon": "M",
+          "title": "Review cards removed from queue",
+          "updated": "2026-12-05T07:40:08.573000+00:00"
+        },
+        {
+          "id": "ses_dbb2bbb37ffe4qNirCvUIgG4T0",
+          "icon": "M",
+          "title": "kanban auto: kanban-editor on T-000118",
+          "updated": "2026-12-05T06:12:42.665000+00:00"
+        }
+      ],
+      "board": "kanban/board.json"
+    },
+    {
+      "id": "Synapse-RAG",
+      "name": "Synapse-RAG",
+      "color": "#b0578a",
+      "sessions": [
+        {
+          "id": "ses_dbae182cdffeEI5lW09qwF8dsa",
+          "icon": "S",
+          "title": "README update",
+          "updated": "2026-12-05T07:39:20.110000+00:00"
+        },
+        {
+          "id": "ses_dbe113ef1ffe9cjwQKUY9HoaoW",
+          "icon": "S",
+          "title": "kanban auto: kanban-reviewer on T-000000",
+          "updated": "2026-12-04T16:43:02.763000+00:00"
+        },
+        {
+          "id": "ses_dbe219402ffedMqzGAMnxxqxef",
+          "icon": "S",
+          "title": "kanban auto: kanban-editor on T-000000",
+          "updated": "2026-12-04T16:34:53.429000+00:00"
+        },
+        {
+          "id": "ses_dbe1957f6ffehBlcuHx8b2Jtjt",
+          "icon": "S",
+          "title": "Review T-000000 completion",
+          "updated": "2026-12-04T16:34:46.146000+00:00"
+        },
+        {
+          "id": "ses_dbe429c77ffeHeu6RNr7CcRa6J",
+          "icon": "S",
+          "title": "kanban auto: kanban-planner on T-000000",
+          "updated": "2026-12-04T15:49:56.562000+00:00"
         }
       ]
     },
