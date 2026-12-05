@@ -15,7 +15,7 @@
 - Done at:
 - Picked up by: kanban-planner
 - First challenged by: kanban-challenger
-- Updated at: 2026-12-05T07:42:21.016413+00:00
+- Updated at: 2026-12-05T07:45:46.319320+00:00
 - Goal: new project should be added
 - Acceptance criteria:
   - [ ] can select directory as project even empty dir
