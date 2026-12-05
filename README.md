@@ -1,5 +1,7 @@
 # Multi-Agent Kanban Monitor
 
+![Multi-Agent Kanban Monitor board](docs/screenshot.png)
+
 A small Kanban-style monitor for testing multi-agent task handoffs. This monitor is tailored to OpenCode.
 
 ## Board

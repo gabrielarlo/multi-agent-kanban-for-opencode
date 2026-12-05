@@ -37,7 +37,7 @@
         <span v-if="models.length" class="text-xs bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full px-2 py-0.5 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800">{{ selectedModel }}</span>
         <span class="ml-auto text-xs text-slate-500 dark:text-slate-400">updates every 5s</span>
       </div>
-      <p class="text-xs text-slate-400 mt-0.5 dark:text-slate-500" title="Sweeper ticks every 30s (LaunchAgent)">Next pickup sweep in <span role="timer" aria-label="Next pickup sweep countdown" class="font-semibold tabular-nums text-slate-600 dark:text-slate-300">{{ pickupIn }}s</span> · every 30s.</p>
+      <p class="text-xs text-slate-400 mt-0.5 dark:text-slate-500" title="Sweeper ticks every 5s (LaunchAgent)">Next pickup sweep in <span role="timer" aria-label="Next pickup sweep countdown" class="font-semibold tabular-nums text-slate-600 dark:text-slate-300">{{ pickupIn }}s</span> · every 5s.</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mt-2">
         <div v-for="a in agents" :key="a.id" class="bg-white border border-slate-200 rounded-xl px-2.5 py-2 shadow-sm dark:bg-slate-900 dark:border-slate-800" :class="a.task ? 'ring-2 ring-indigo-400 border-indigo-400 dark:ring-indigo-500 dark:border-indigo-500' : ''">
           <div class="flex items-center gap-2 min-w-0">
@@ -87,7 +87,9 @@
                 <li v-if="t.ac.length > 2 && !expanded[t.id]"><button @click="expanded[t.id] = true" class="text-indigo-600 text-[11px] min-h-[44px] min-w-[32px] px-1.5 py-0 -ml-2 rounded hover:underline dark:text-indigo-400">+ {{ t.ac.length - 2 }} more</button></li>
               </ul>
               <details v-if="t.verdict" class="mt-1 text-[11px] rounded-lg px-1.5 py-0.5 border" :class="t.verdict.startsWith('block') ? 'bg-red-50 border-red-200 text-red-800 dark:bg-red-950/50 dark:border-red-800 dark:text-red-200' : 'bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-950/50 dark:border-amber-800 dark:text-amber-200'"><summary class="cursor-pointer truncate">Challenge: {{ truncate(t.verdict, 40) }}</summary><p class="break-words mt-0.5">{{ t.verdict }}</p></details>
-              <details v-if="t.review" class="mt-1 text-[11px] rounded-lg px-1.5 py-0.5 bg-violet-50 border border-violet-200 text-violet-900 dark:bg-violet-950/50 dark:border-violet-800 dark:text-violet-200"><summary class="cursor-pointer truncate">Review: {{ truncate(t.review, 40) }}</summary><p class="break-words mt-0.5">{{ t.review }}</p></details>
+              <details v-if="t.implNotes" class="mt-1 text-[11px] rounded-lg px-1.5 py-0.5 border bg-slate-50 border-slate-200 text-slate-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300"><summary class="cursor-pointer truncate">Implementation: {{ truncate(t.implNotes, 40) }}</summary><p class="break-words mt-0.5 whitespace-pre-wrap">{{ t.implNotes }}</p></details>
+              <details v-if="t.review" :open="t.state === 'Review' || t.state === 'Done' || t.review.toLowerCase().startsWith('approve') || t.review.toLowerCase().startsWith('send-back')" class="mt-1 text-[11px] rounded-lg px-1.5 py-0.5 border" :class="t.review.toLowerCase().startsWith('send-back') ? 'bg-red-50 border-red-200 text-red-800 dark:bg-red-950/50 dark:border-red-800 dark:text-red-200' : 'bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-200'"><summary class="cursor-pointer truncate font-medium">{{ t.review.toLowerCase().startsWith('send-back') ? 'Review: send-back' : t.review.toLowerCase().startsWith('approve') ? 'Review: approve' : 'Review' }} · {{ truncate(t.review, 40) }}</summary><p class="break-words mt-1 whitespace-pre-wrap">{{ t.review }}</p></details>
+              <div v-if="t.done" class="mt-1 text-[11px] rounded bg-green-50 border border-green-200 text-green-800 px-1.5 py-0.5 dark:bg-green-950/50 dark:border-green-800 dark:text-green-200">Done: {{ t.done }}</div>
               <details v-if="t.questions && t.questions.length" :open="openCount(t) > 0" class="mt-1 text-[11px] rounded-lg px-1.5 py-0.5 border bg-amber-50 border-amber-300 text-amber-900 dark:bg-amber-950/50 dark:border-amber-700 dark:text-amber-200"><summary class="cursor-pointer truncate font-medium">Questions: {{ openCount(t) }} open{{ openCount(t) === 1 ? '' : 's' }} · {{ truncate(firstOpen(t), 30) }}</summary>
                 <ul class="mt-1 space-y-1">
                   <li v-for="q in t.questions" :key="q.id" class="break-words">
@@ -135,7 +137,12 @@
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path stroke-linecap="round" d="M5 5l10 10M15 5L5 15"/></svg>
           </button>
         </div>
-        <input id="model-search" v-model="modelQuery" placeholder="Search models..." aria-label="Search models" class="w-full border border-slate-300 rounded-lg p-2 text-sm mb-2 bg-white dark:bg-slate-800 dark:border-slate-700 focus-visible:outline-2 focus-visible:outline-indigo-500" />
+        <div class="relative mb-2">
+          <input id="model-search" v-model="modelQuery" placeholder="Search models..." aria-label="Search models" class="w-full border border-slate-300 rounded-lg p-2 pr-11 text-sm bg-white dark:bg-slate-800 dark:border-slate-700 min-h-[44px] focus-visible:outline-2 focus-visible:outline-indigo-500" />
+          <button v-if="modelQuery" @click="clearModelSearch" aria-label="Clear model search" title="Clear model search" type="button" class="absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 min-h-[32px] min-w-[32px] px-1.5 py-0 rounded inline-flex items-center justify-center dark:text-slate-400 dark:hover:text-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-500">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path stroke-linecap="round" d="M5 5l10 10M15 5L5 15"/></svg>
+          </button>
+        </div>
         <ul class="max-h-[50vh] overflow-y-auto space-y-1" role="listbox" aria-label="Models">
           <li v-for="m in filteredModels" :key="m">
             <button @click="pickModel(m)" role="option" :aria-selected="m === selectedModel" class="w-full text-left px-3 py-2 rounded-lg text-sm min-h-[44px] truncate transition-colors focus-visible:outline-2 focus-visible:outline-indigo-500" :class="m === selectedModel ? 'bg-indigo-50 text-indigo-700 font-medium dark:bg-indigo-950 dark:text-indigo-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800'">{{ m }}</button>
@@ -264,13 +271,13 @@
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path stroke-linecap="round" d="M5 5l10 10M15 5L5 15"/></svg>
           </button>
         </div>
-        <label class="block text-xs font-medium mb-1" for="add-title">Title</label>
-        <input id="add-title" v-model="newTitle" placeholder="Title" class="w-full border border-slate-300 rounded-lg p-2 text-sm mb-2 bg-white dark:bg-slate-800 dark:border-slate-700 focus-visible:outline-2 focus-visible:outline-indigo-500" />
+        <label class="block text-xs font-medium mb-1" for="add-title">Title (optional)</label>
+        <input id="add-title" v-model="newTitle" placeholder="Title (auto-filled by planner if empty)" class="w-full border border-slate-300 rounded-lg p-2 text-sm mb-2 bg-white dark:bg-slate-800 dark:border-slate-700 focus-visible:outline-2 focus-visible:outline-indigo-500" />
         <label class="block text-xs font-medium mb-1" for="add-goal">Goal</label>
         <textarea id="add-goal" v-model="newGoal" rows="2" placeholder="Goal (one sentence)" class="w-full border border-slate-300 rounded-lg p-2 text-sm mb-2 bg-white dark:bg-slate-800 dark:border-slate-700 focus-visible:outline-2 focus-visible:outline-indigo-500"></textarea>
         <label class="block text-xs font-medium mb-1" for="add-ac">Acceptance criteria</label>
         <textarea id="add-ac" v-model="newAc" rows="3" placeholder="Acceptance criteria (one per line)" class="w-full border border-slate-300 rounded-lg p-2 text-sm mb-3 bg-white dark:bg-slate-800 dark:border-slate-700 focus-visible:outline-2 focus-visible:outline-indigo-500"></textarea>
-        <button @click="createTask" :disabled="!newTitle.trim() || creating" class="w-full bg-indigo-600 text-white px-3 py-2 rounded-lg text-sm font-medium min-h-[44px] shadow-sm hover:bg-indigo-500 active:bg-indigo-700 transition-colors disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">Create in Backlog</button>
+        <button @click="createTask" :disabled="(!newTitle.trim() && !newGoal.trim()) || creating" class="w-full bg-indigo-600 text-white px-3 py-2 rounded-lg text-sm font-medium min-h-[44px] shadow-sm hover:bg-indigo-500 active:bg-indigo-700 transition-colors disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">Create in Backlog</button>
         <p v-if="addError" class="text-xs text-red-600 mt-2 dark:text-red-400">{{ addError }}</p>
       </div>
     </div>
@@ -308,7 +315,7 @@ const columns = [
   { name: "Review", header: "bg-violet-50 border-violet-300 dark:bg-violet-950 dark:border-violet-800" },
   { name: "Done", header: "bg-green-50 border-green-300 dark:bg-green-950 dark:border-green-800" },
 ];
-const NEXT_AGENT = { Backlog: "kanban-planner", Planned: "kanban-challenger", Challenged: "kanban-editor", Review: "kanban-reviewer" };
+const NEXT_AGENT = { Backlog: "kanban-planner", Planned: "kanban-challenger", Challenged: "kanban-editor", "In Progress": "kanban-editor", Review: "kanban-reviewer" };
 
 const tasks = ref([]);
 const agents = ref([]);
@@ -357,7 +364,7 @@ const TOAST_MS = 5000;
 const TOAST_MAX = 4;
 const clock = ref("");
 const nowMs = ref(Date.now());
-const SWEEP_SECONDS = 30;
+const SWEEP_SECONDS = 5;
 const sweepLastRunMs = ref(null);
 const pickupIn = computed(() => {
   if (sweepLastRunMs.value != null) {
@@ -383,6 +390,7 @@ function isProcessing(t) { return agents.value.some((a) => a.task === t.id); }
 function visibleAcs(t) { return expanded.value[t.id] ? t.ac : (t.ac || []).slice(0, 2); }
 const filteredModels = computed(() => { const q = modelQuery.value.trim().toLowerCase(); return q ? models.value.filter((m) => m.toLowerCase().includes(q)) : models.value; });
 function openModels() { modelQuery.value = ""; showModels.value = true; nextTick(() => { const el = document.getElementById("model-search"); if (el) el.focus(); }); }
+function clearModelSearch() { modelQuery.value = ""; nextTick(() => { const el = document.getElementById("model-search"); if (el) el.focus(); }); }
 function openSearch() { showSearch.value = true; searchQuery.value = loadSearchQuery(); searchResults.value = []; searching.value = false; if (searchQuery.value.trim()) runSearch(searchQuery.value.trim()); nextTick(() => { const el = document.getElementById("search-input"); if (el) el.focus(); }); }
 function closeSearch() { showSearch.value = false; if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; } }
 function clearSearch() { searchQuery.value = ""; searchResults.value = []; searching.value = false; if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; } try { localStorage.removeItem(searchKey()); } catch { /* private mode */ } nextTick(() => { const el = document.getElementById("search-input"); if (el) el.focus(); }); }
@@ -482,13 +490,24 @@ function syncSystemTheme() {
   if (theme.value === "system") document.documentElement.classList.toggle("dark", mq ? mq.matches : false);
 }
 
+function fetchWithTimeout(url, opts = {}, ms = 8000) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms);
+  return fetch(url, { ...opts, signal: c.signal }).finally(() => clearTimeout(t));
+}
+let hiddenRetry = null
+function onVis() { if (!document.hidden && loadError.value) load() }
 async function load() {
-  if (document.hidden) return;
+  if (document.hidden) {
+    if (loading.value && !hiddenRetry) hiddenRetry = setTimeout(() => { hiddenRetry = null; if (!document.hidden) load() }, 800)
+    return
+  }
+  const deadline = setTimeout(() => { if (loading.value) { loadError.value = loadError.value || "Request timed out"; loading.value = false } }, 10000)
   try {
     const [m, p, s] = await Promise.all([
-      fetch("/api/models").then((r) => r.json()).catch(() => null),
-      fetch("/projects.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
-      fetch("/api/sweep-status", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+      fetchWithTimeout("/api/models").then((r) => r.json()).catch(() => null),
+      fetchWithTimeout("/projects.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+      fetchWithTimeout("/api/sweep-status", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
     ]);
     if (m) { models.value = m.defaults || []; selectedModel.value = m.selected || ""; }
     if (s && s.lastRun) { const t = Date.parse(s.lastRun); if (!isNaN(t)) sweepLastRunMs.value = t; }
@@ -506,7 +525,7 @@ async function load() {
     }
   } catch { /* meta is best-effort; board fetch below still reports */ }
   try {
-    const pb = await fetch("/api/projects/" + encodeURIComponent(props.projectSlug) + "/board", { cache: "no-store" }).then(async (r) => { if (!r.ok) { const b = await r.json().catch(() => null); throw new Error((b && b.error) || ("board " + r.status)); } return r.json(); });
+    const pb = await fetchWithTimeout("/api/projects/" + encodeURIComponent(props.projectSlug) + "/board", { cache: "no-store" }).then(async (r) => { if (!r.ok) { const b = await r.json().catch(() => null); throw new Error((b && b.error) || ("board " + r.status)); } return r.json(); });
     const b = pb.board || {};
     local.value = !!pb.local;
     if (!Array.isArray(b.tasks)) throw new Error("bad board payload");
@@ -527,8 +546,8 @@ async function load() {
     agents.value = b.agents || [];
     loadError.value = "";
   } catch (e) {
-    loadError.value = String((e && e.message) || e);
-  } finally { loading.value = false; setStickyTop(); }
+    loadError.value = String((e && e.message) || e).includes("abort") ? "Request timed out — server not responding" : String((e && e.message) || e);
+  } finally { clearTimeout(deadline); loading.value = false; setStickyTop(); }
 }
 async function saveModel() {
   await fetch("/api/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ selected: selectedModel.value }) });
@@ -637,7 +656,7 @@ onMounted(() => {
     if (hdr) ro.observe(hdr);
     if (agents) ro.observe(agents);
   }
-  load(); tickClock(); pollTimer = setInterval(load, 5000); clockTimer = setInterval(tickClock, 1000); window.addEventListener("keydown", onKey);
+  load(); tickClock(); pollTimer = setInterval(load, 5000); clockTimer = setInterval(tickClock, 1000); window.addEventListener("keydown", onKey); document.addEventListener("visibilitychange", onVis);
 });
-onUnmounted(() => { clearInterval(pollTimer); clearInterval(clockTimer); window.removeEventListener("keydown", onKey); window.removeEventListener("resize", setStickyTop); if (ro) ro.disconnect(); if (mq && mq.removeEventListener) mq.removeEventListener("change", syncSystemTheme); if (searchTimer) clearTimeout(searchTimer); });
+onUnmounted(() => { clearInterval(pollTimer); clearInterval(clockTimer); window.removeEventListener("keydown", onKey); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("resize", setStickyTop); if (hiddenRetry) clearTimeout(hiddenRetry); if (ro) ro.disconnect(); if (mq && mq.removeEventListener) mq.removeEventListener("change", syncSystemTheme); if (searchTimer) clearTimeout(searchTimer); });
 </script>

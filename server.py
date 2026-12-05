@@ -136,6 +136,7 @@ NEXT_AGENT = {
     "Backlog": "kanban-planner",
     "Planned": "kanban-challenger",
     "Challenged": "kanban-editor",
+    "In Progress": "kanban-editor",
     "Review": "kanban-reviewer",
 }
 
@@ -510,7 +511,7 @@ class Handler(SimpleHTTPRequestHandler):
             resync_board(d)
         except RuntimeError as ex:
             return send_json(self, 500, {"error": str(ex)})
-        return send_json(self, 200, {"id": tid, "steer": prompt, "reset": True, "state": state})
+        return send_json(self, 200, {"id": tid, "steer": prompt, "reset": True, "state": state, "agent": agent, "trigger": agent})
 
     def do_POST(self):
         path = urlparse(self.path).path
@@ -636,8 +637,8 @@ class Handler(SimpleHTTPRequestHandler):
         title = (data.get("title") or "").strip()
         goal = (data.get("goal") or "").strip()
         ac = [a.strip() for a in (data.get("ac") or []) if a.strip()]
-        if not title:
-            return send_json(self, 400, {"error": "title is required"})
+        if not title and not goal:
+            return send_json(self, 400, {"error": "title or goal is required"})
         # max existing id across kanban/ and DONE.md (empty store => -1)
         best = -1
         for p in glob.glob(os.path.join(d, "T-*.md")):
@@ -651,7 +652,10 @@ class Handler(SimpleHTTPRequestHandler):
                     best = max(best, int(m.group(1)))
         except OSError:
             pass
-        slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40] or "task"
+        slug_source = title or goal
+        slug = re.sub(r"[^a-z0-9]+", "-", slug_source.lower()).strip("-")[:40] or "task"
+        if not title:
+            title = "Untitled"
         # atomic O_CREAT|O_EXCL open loop, bounded retries
         for attempt in range(100):
             tid = "T-%06d" % (best + 1 + attempt)
@@ -758,6 +762,7 @@ class Handler(SimpleHTTPRequestHandler):
             return send_json(self, 400, {"error": "unknown agent: " + agent})
         if agent != NEXT_AGENT.get(self.task_state(path)):
             return send_json(self, 409, {"error": "%s does not own the next gate for %s" % (agent, tid)})
+        self.set_field_line(path, "Hold", "")
         self.set_trigger_line(path, agent)
         try:
             resync_board(d)
@@ -831,8 +836,7 @@ class Handler(SimpleHTTPRequestHandler):
     @staticmethod
     def _queue_target(state):
         # (state_to_set, agent_to_queue) for returning a task to queue.
-        if state == "In Progress":
-            return "Challenged", "kanban-editor"
+        # Keep card in place for review (same as Planned); Done is not queueable.
         agent = NEXT_AGENT.get(state)
         return (state, agent) if agent else (None, None)
 
@@ -988,10 +992,53 @@ class Handler(SimpleHTTPRequestHandler):
         specs_path = os.path.join(directory, "specs.md")
         with open(path) as f:
             card = f.read()
-        title_m = re.search(r"^#\s*(.+)$", card, re.M)
-        title = title_m.group(1).strip() if title_m else tid
-        section = "## %s - %s\n\n%s\n" % (tid, title, card.strip())
-        # upsert by ticket id
+        title_m = re.search(r"^#\s*T-\d+\s*-\s*(.+)$", card, re.M)
+        if title_m:
+            title = title_m.group(1).strip()
+        else:
+            m2 = re.search(r"^#\s*(.+)$", card, re.M)
+            title = m2.group(1).strip() if m2 else tid
+        # compact spec: only what the project HAS, not execution history
+        gm = re.search(r"(?m)^-\s*Goal:[ \t]*(.*)$", card)
+        goal = gm.group(1).strip() if gm else ""
+        tm = re.search(r"(?m)^-\s*Type:[ \t]*(.*)$", card)
+        typ = tm.group(1).strip() if tm else ""
+        # AC block
+        ac_items = []
+        ac_block_m = re.search(r"(?m)^-\s*Acceptance criteria:\s*\n((?:[ \t]+- \[[ xX]\][^\n]*\n?)*)", card)
+        if ac_block_m:
+            for line in ac_block_m.group(1).splitlines():
+                mm = re.match(r"\s*-\s*\[[ xX]\]\s*(.+)", line)
+                if mm:
+                    ac_items.append(mm.group(1).strip())
+        if not goal and not ac_items:
+            # fallback to title only
+            goal = title
+        # Option A: one canonical spec per feature — upsert by normalized feature base
+        # "Toaster: auto-dismiss to 10s" and "Toaster" both map to base "toaster"
+        def spec_base(t):
+            return re.split(r"[:—]", t)[0].split(" - ")[0].strip().lower()
+        base = spec_base(title)
+        # canonical display title is the base capitalized (e.g. "Toaster")
+        canon_title = re.split(r"[:—]", title)[0].split(" - ")[0].strip()
+        # Build onboarding-style spec: guidance, not ticket transcript
+        lines = ["## Spec: %s (%s)" % (canon_title, tid)]
+        if typ:
+            lines.append("- Type: %s" % typ)
+        if goal:
+            lines.append("- Intent: %s" % goal)
+        if ac_items:
+            lines.append("- Capabilities (what the project now has):")
+            for a in ac_items:
+                lines.append("  - %s" % a)
+        else:
+            lines.append("- Capabilities: TBD")
+        lines.append("- For onboarding agents:")
+        lines.append("  - Read this entry + §1-6 above before planning.")
+        lines.append("  - Follow gates in §5 for this feature; verify as in §2.")
+        lines.append("  - Source: %s" % tid)
+        section = "\n".join(lines) + "\n"
+        # upsert by ticket id (support both old and new heading forms)
         existing = ""
         if os.path.exists(specs_path):
             with open(specs_path) as f:
@@ -999,10 +1046,29 @@ class Handler(SimpleHTTPRequestHandler):
         header = "# %s specs\n\n" % proj.get("name", pid)
         if not existing.strip():
             existing = header
-        # remove existing section for tid
-        pattern = re.compile(r"(?ms)^## %s - .*?(?=^## |\Z)" % re.escape(tid))
-        existing = pattern.sub("", existing)
-        existing = existing.rstrip() + "\n\n" + section + "\n"
+        # Remove any existing spec with same tid OR same feature base (canonical dedup)
+        pattern_tid = re.compile(r"(?ms)^## (?:Spec: .+ \(%s\)|%s - .*?)(?=^## |\Z)" % (re.escape(tid), re.escape(tid)))
+        existing = pattern_tid.sub("", existing)
+        # also dedup by feature base: find headings whose base == new base
+        def find_base_of_heading(h):
+            m = re.match(r"## Spec:\s*(.+?)\s*\(T-\d+\)", h)
+            raw = m.group(1).strip() if m else h
+            return spec_base(raw)
+        # remove sections whose heading base matches new base
+        parts = re.split(r"(?m)(?=^## )", existing)
+        kept = []
+        for p in parts:
+            hm = re.match(r"(?m)^## Spec:\s*(.+?)\s*\(T-\d+\)", p)
+            if hm and spec_base(hm.group(1).strip()) == base:
+                continue
+            kept.append(p)
+        existing = "".join(kept)
+        # keep onboarding guide intact: insert before marker if present
+        marker = "<!-- sync entries below"
+        if marker in existing:
+            existing = existing.replace(marker, section + "\n" + marker)
+        else:
+            existing = existing.rstrip() + "\n\n" + section + "\n"
         tmp = specs_path + ".tmp"
         with open(tmp, "w") as f:
             f.write(existing)

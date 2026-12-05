@@ -1,0 +1,26 @@
+# T-000118 - Adding new project is not working
+
+- State: Review
+- Type:
+- Trigger:
+- Hold: kanban-reviewer
+- Model: ollama/huihui_ai/qwen3.5-abliterated:4b
+- Owner chain:
+- Planner runs: 4
+- Challenger runs: 1
+- Auto rounds: 12
+- Last: needs-human
+- Picked up at: 2026-12-04T17:14:27.139353+00:00
+- First challenged at: 2026-12-05T05:09:52.305708+00:00
+- Done at:
+- Picked up by: kanban-planner
+- First challenged by: kanban-challenger
+- Updated at: 2026-12-05T07:35:51.640315+00:00
+- Goal: new project should be added
+- Acceptance criteria:
+  - [ ] can select directory as project even empty dir
+- Plan: (filled by Planner)
+- Challenger verdict: approve (auto-sweep): Read the card, check the must‑fix list, and confirm the four touchpoints. The revised plan is complete and correct; it covers the plugin sync, key update, parser pattern, and the binding direction. No additional changes are needed. Verdict: approve
+- Implementation notes: (filled by Editor)
+- Review findings: (filled by Reviewer)
+- Done: (date + outcome, filled on Done)

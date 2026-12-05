@@ -146,10 +146,15 @@ const totals = computed(() => {
   return { active, done, busy };
 });
 
+function fetchWithTimeout(url, opts = {}, ms = 8000) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms);
+  return fetch(url, { ...opts, signal: c.signal }).finally(() => clearTimeout(t));
+}
 async function loadBoards(list) {
   await Promise.allSettled((list || []).map(async (p) => {
     try {
-      const r = await fetch("/api/projects/" + encodeURIComponent(p.id) + "/board", { cache: "no-store" });
+      const r = await fetchWithTimeout("/api/projects/" + encodeURIComponent(p.id) + "/board", { cache: "no-store" });
       if (!r.ok) return;
       const body = await r.json();
       if (body && body.board) boards[p.id] = body.board;
@@ -174,16 +179,17 @@ function pickFolder(e) {
 }
 
 async function load() {
+  const deadline = setTimeout(() => { if (loading.value) { loadError.value = loadError.value || "Request timed out"; loading.value = false; } }, 10000);
   try {
-    const r = await fetch("/projects.json", { cache: "no-store" });
+    const r = await fetchWithTimeout("/projects.json", { cache: "no-store" });
     if (!r.ok) throw new Error("projects " + r.status);
     const body = await r.json();
     projects.value = body.projects || [];
     loadError.value = "";
     loadBoards(projects.value);
   } catch (e) {
-    loadError.value = String((e && e.message) || e);
-  } finally { loading.value = false; }
+    loadError.value = String((e && e.message) || e).includes("abort") ? "Request timed out — server not responding" : String((e && e.message) || e);
+  } finally { clearTimeout(deadline); loading.value = false; }
 }
 
 async function createProject() {
@@ -213,13 +219,16 @@ async function doRemove() {
   } finally { removing.value = false; }
 }
 
+function onVis() { if (!document.hidden) load() }
 onMounted(() => {
   load();
   pollTimer = setInterval(load, 5000);
+  document.addEventListener("visibilitychange", onVis);
 });
 
 onUnmounted(() => {
   if (pollTimer) clearInterval(pollTimer);
   pollTimer = null;
+  document.removeEventListener("visibilitychange", onVis);
 });
 </script>

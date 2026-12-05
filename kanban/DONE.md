@@ -22,3 +22,4 @@
 - T-000109 - Project Scoped Search - done 2026-12-04 - chain: auto - approved by reviewer (auto-sweep)
 - T-000114 - Site Identify - done 2026-12-04 - chain: auto - approved by reviewer (auto-sweep)
 - T-000115 - Fix the Terms of Use page - done 2026-12-05 - chain: auto - approved by reviewer (auto-sweep)
+- T-000117 - Auto fill title - done 2026-12-05 - chain: auto - approved by reviewer (auto-sweep)

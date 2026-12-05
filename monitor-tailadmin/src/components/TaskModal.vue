@@ -167,7 +167,7 @@ const steerList = computed(() => {
 });
 const steerCount = computed(() => steerList.value.length);
 const canSteer = computed(() => props.task?.state !== "Done");
-const NEXT_AGENT = { Backlog: "kanban-planner", Planned: "kanban-challenger", Challenged: "kanban-editor", Review: "kanban-reviewer" };
+const NEXT_AGENT = { Backlog: "kanban-planner", Planned: "kanban-challenger", Challenged: "kanban-editor", "In Progress": "kanban-editor", Review: "kanban-reviewer" };
 const nextAgent = computed(() => (props.task?.trigger ? "" : NEXT_AGENT[props.task?.state] || ""));
 const isQueued = computed(() => !!props.task?.trigger);
 function truncate(s, n) { return s && s.length > n ? s.slice(0, n) + "…" : s || ""; }
@@ -186,9 +186,12 @@ async function sendSteer() {
     else props.task.steerHistory = [saved];
     props.task.steer = saved;
     props.task.autoRounds = 0;
+    props.task.hold = "";
+    props.task.trigger = body.agent || body.trigger || (body.state ? NEXT_AGENT[body.state] || "" : NEXT_AGENT[props.task.state] || "");
+    if (props.task.trigger) props.task.queuedAt = new Date().toISOString();
     emit("steer", { id: props.task.id, steer: saved });
     steerText.value = "";
-    label.value = body.reset ? "Reset to 0/12 and steered" : "Steer saved";
+    label.value = body.reset ? "Reset to 0/12 and steered" : "Steer saved, queued";
     setTimeout(() => (label.value = ""), 2500);
   } catch (e) {
     label.value = String(e.message || e);

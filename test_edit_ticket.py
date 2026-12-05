@@ -91,5 +91,24 @@ class TestEditTicket(unittest.TestCase):
         st, _ = self.post("/api/tasks/T-999999/edit", {"title": "X", "goal": "G", "ac": ["a"]})
         self.assertEqual(st, 404)
 
+    def test_goal_only_create_succeeds(self):
+        st, body = self.post("/api/tasks", {"title": "", "goal": "Ship auto fill title", "ac": []})
+        self.assertEqual(st, 201)
+        self.assertEqual(body["title"], "Untitled")
+        self.assertTrue(body["id"].startswith("T-"))
+        matches = [p for p in os.listdir(server.KANBAN_DIR) if p.startswith(body["id"]) and p.endswith(".md")]
+        self.assertEqual(len(matches), 1)
+        name = matches[0]
+        self.assertIn("ship-auto-fill-title", name)
+        with open(os.path.join(server.KANBAN_DIR, name)) as f: c = f.read()
+        self.assertIn("# %s - Untitled" % body["id"], c)
+        self.assertIn("- Goal: Ship auto fill title", c)
+        self.assertIn("- State: Backlog", c)
+
+    def test_create_rejects_empty_title_and_goal(self):
+        st, body = self.post("/api/tasks", {"title": "  ", "goal": " ", "ac": []})
+        self.assertEqual(st, 400)
+        self.assertIn("title or goal", body["error"])
+
 if __name__ == "__main__":
     unittest.main()

@@ -449,6 +449,6 @@
     "openrouter/z-ai/glm-5.3-flash",
     "openrouter/z-ai/glm-5.4"
   ],
-  "selected": "opencode-go/iceman-contributor-free",
-  "updated": "2026-12-04T15:28:53.836340+00:00"
+  "selected": "ollama/huihui_ai/qwen3.5-abliterated:4b",
+  "updated": "2026-12-05T06:02:06.453660+00:00"
 }

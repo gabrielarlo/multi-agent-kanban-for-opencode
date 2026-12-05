@@ -279,6 +279,7 @@ EXPECTED = {
     "Backlog": ("kanban-planner",),
     "Planned": ("kanban-planner", "kanban-challenger"),
     "Challenged": ("kanban-editor",),
+    "In Progress": ("kanban-editor",),
     "Review": ("kanban-reviewer",),
 }
 WORKING_STATE = {
@@ -427,7 +428,9 @@ def apply_challenger_verdict(task, path, output):
     """Challenger cannot write (read-only): apply its verdict here."""
     verdicts = re.findall(r"(?m)^Verdict:\s*(approve|revise|block)\s*$", output)
     if not verdicts:
-        print("no parseable verdict; leaving %s untouched" % task)
+        print("no parseable verdict for %s; reverting for retry (keep queued)" % task)
+        revert_pickup(path, "kanban-challenger", task)
+        set_trigger_line(path, "kanban-challenger", stamp=False)
         return
     verdict = verdicts[-1]
     set_field(path, "Challenger verdict",
@@ -451,7 +454,9 @@ def apply_reviewer_verdict(task, path, output):
     """Reviewer cannot write (read-only): apply its verdict here."""
     verdicts = re.findall(r"(?m)^Verdict:\s*(approve|send-back)\s*$", output)
     if not verdicts:
-        print("no parseable verdict; leaving %s untouched" % task)
+        print("no parseable verdict for %s; reverting for retry (keep queued)" % task)
+        revert_pickup(path, "kanban-reviewer", task)
+        set_trigger_line(path, "kanban-reviewer", stamp=False)
         return
     verdict = verdicts[-1]
     if verdict == "approve":
@@ -498,7 +503,7 @@ def handle_single(decision):
         return
     try:
         state = task_state(path)
-        if state == "In Progress":
+        if state == "In Progress" and agent != "kanban-editor":
             print("%s finished work resting in In Progress -> Review, queued reviewer" % task)
             set_state(path, "Review")
             retag(path, "kanban-reviewer")
@@ -512,9 +517,9 @@ def handle_single(decision):
                 sh(sync_cmd)
             return
         if state == "Challenged" and not has_approve(path):
-            print("%s needs revision, not editing; back to Planned" % task)
+            print("%s needs revision, not editing; back to Planned, queued planner" % task)
             set_state(path, "Planned")
-            set_trigger_line(path, "")
+            retag(path, "kanban-planner")
             with _BOARD_LOCK:
                 sh(sync_cmd)
             return

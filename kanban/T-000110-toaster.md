@@ -17,7 +17,7 @@
 - Done at: 2026-12-04T14:40:56.086972+00:00
 - Picked up by: kanban-planner
 - First challenged by: kanban-challenger
-- Updated at: 2026-12-04T15:11:23.116538+00:00
+- Updated at: 2026-12-05T05:24:04.295195+00:00
 - Goal: Add global toaster for any tickets that sets to "Done"
 - Acceptance criteria:
   - [ ] A global (fixed-position, app-level) toast region appears on the board UI and can show toasts for any ticket transitioning to Done (AC1 "globally can toast").
