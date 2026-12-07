@@ -1,0 +1,71 @@
+- generic [active] [ref=f29e1]:
+  - generic [ref=f29e3]:
+    - banner [ref=f29e4]:
+      - generic [ref=f29e5]:
+        - generic [ref=f29e6]:
+          - generic [ref=f29e7]: K
+          - heading "Projects" [level=1] [ref=f29e8]
+        - button "Add project" [ref=f29e10]
+    - main [ref=f29e11]:
+      - region "Overview" [ref=f29e12]:
+        - generic [ref=f29e13]:
+          - paragraph [ref=f29e14]: Projects
+          - paragraph [ref=f29e15]: "3"
+        - generic [ref=f29e16]:
+          - paragraph [ref=f29e17]: Active tasks
+          - paragraph [ref=f29e18]: "0"
+        - generic [ref=f29e19]:
+          - paragraph [ref=f29e20]: Done
+          - paragraph [ref=f29e21]: "0"
+        - generic [ref=f29e22]:
+          - paragraph [ref=f29e23]: Agents busy
+          - paragraph [ref=f29e24]: "0"
+      - list [ref=f29e25]:
+        - listitem [ref=f29e26]:
+          - link "Kanban Multi-Agent loading board… /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active — Done — idle" [ref=f29e27] [cursor=pointer]:
+            - /url: /multi-agent-kanban-style-test
+            - text: Kanban Multi-Agent
+            - generic [ref=f29e28]: loading board…
+            - generic [ref=f29e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+            - generic [ref=f29e30]:
+              - generic [ref=f29e31]: Active —
+              - generic [ref=f29e32]: Done —
+              - generic [ref=f29e33]: idle
+          - generic [ref=f29e34]:
+            - link "Open" [ref=f29e35] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+            - button "Edit multi-agent-kanban-style-test" [ref=f29e36]
+            - button "Remove multi-agent-kanban-style-test" [ref=f29e39]
+        - listitem [ref=f29e42]:
+          - link "Synapse-RAG loading board… /Volumes/PANDORA/PROJECTS/Synapse-RAG Active — Done — idle" [ref=f29e43] [cursor=pointer]:
+            - /url: /Synapse-RAG
+            - text: Synapse-RAG
+            - generic [ref=f29e44]: loading board…
+            - generic [ref=f29e45]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+            - generic [ref=f29e46]:
+              - generic [ref=f29e47]: Active —
+              - generic [ref=f29e48]: Done —
+              - generic [ref=f29e49]: idle
+          - generic [ref=f29e50]:
+            - link "Open" [ref=f29e51] [cursor=pointer]:
+              - /url: /Synapse-RAG
+            - button "Edit Synapse-RAG" [ref=f29e52]
+            - button "Remove Synapse-RAG" [ref=f29e55]
+        - listitem [ref=f29e58]:
+          - link "CodePulse loading board… /Volumes/PANDORA/PROJECTS/CodePlus Active — Done — idle" [ref=f29e59] [cursor=pointer]:
+            - /url: /CodePlus
+            - text: CodePulse
+            - generic [ref=f29e60]: loading board…
+            - generic [ref=f29e61]: /Volumes/PANDORA/PROJECTS/CodePlus
+            - generic [ref=f29e62]:
+              - generic [ref=f29e63]: Active —
+              - generic [ref=f29e64]: Done —
+              - generic [ref=f29e65]: idle
+          - generic [ref=f29e66]:
+            - link "Open" [ref=f29e67] [cursor=pointer]:
+              - /url: /CodePlus
+            - button "Edit CodePlus" [ref=f29e68]
+            - button "Remove CodePlus" [ref=f29e71]
+  - contentinfo [ref=f29e74]:
+    - link "Terms of use" [ref=f29e75] [cursor=pointer]:
+      - /url: /terms.html

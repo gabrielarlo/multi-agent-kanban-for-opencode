@@ -1,0 +1,32 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - banner [ref=f1e4]:
+      - generic [ref=f1e5]:
+        - generic [ref=f1e6]:
+          - generic [ref=f1e7]: K
+          - generic [ref=f1e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f1e9]
+            - link "← Projects · multi-agent-kanban-style-test" [ref=f1e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f1e11]:
+          - generic [ref=f1e12]: 1:33:00 PM
+          - generic [ref=f1e13]: live
+          - 'button "Model: ollama/qwen2.5-coder:7b" [ref=f1e15]'
+          - 'button "Theme: system (click to change)" [ref=f1e16]'
+          - button "Search tickets" [ref=f1e19]
+          - button "Add task" [ref=f1e23]
+          - button "Refresh board" [ref=f1e26]
+    - generic [ref=f1e29]:
+      - generic [ref=f1e30]:
+        - heading "Agents — current work" [level=2] [ref=f1e31]
+        - generic [ref=f1e32]: ollama/qwen2.5-coder:7b
+        - generic [ref=f1e33]: updates every 5s
+      - paragraph [ref=f1e34]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f1e35]: 5s
+        - text: · every 5s.
+    - main [ref=f1e36]:
+      - generic [ref=f1e37]: Loading...
+  - contentinfo [ref=f1e38]:
+    - link "Terms of use" [ref=f1e39] [cursor=pointer]:
+      - /url: /terms.html

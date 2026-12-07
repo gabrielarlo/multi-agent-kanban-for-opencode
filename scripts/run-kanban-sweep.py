@@ -7,6 +7,7 @@ win. Per-project + per-agent locks mean a long editor run no longer blocks
 the other agents on the next tick; a stale lock (>45min) is reaped.
 File writes stay serial: pickup before the parallel runs, verdicts after.
 """
+import glob
 import json
 import os
 import re
@@ -25,6 +26,23 @@ DONE = None  # legacy: per-project DONE.md lives beside its cards (see apply_rev
 STALE_LOCK_SECONDS = 2700
 OPENCODE = "/opt/homebrew/bin/opencode"
 TIMEOUT = 600
+
+
+def selected_model(kanban_dir):
+    """UI-selected model for this project's board, falling back to the
+    global default in models.json (and then to no --model)."""
+    try:
+        with open(os.path.join(kanban_dir, "settings.json")) as f:
+            sel = str(json.load(f).get("selectedModel", "") or "").strip()
+        if sel:
+            return sel
+    except (OSError, ValueError):
+        pass
+    try:
+        with open(os.path.join(ROOT, "models.json")) as f:
+            return str(json.load(f).get("selected", "") or "").strip()
+    except (OSError, ValueError):
+        return ""
 
 
 def lock_name(project, agent):
@@ -191,12 +209,52 @@ def field_value(path, name):
     return ""
 
 
+def card_blocked_by(path):
+    with open(path) as f:
+        text = f.read()
+    m = re.search(r"(?m)^-\s*Blocked by:[ \t]*(.*)$", text)
+    raw = m.group(1).strip() if m else ""
+    return [p.strip() for p in raw.split(",") if p.strip()] if raw else []
+
+
+def _task_file(kanban_dir, bid):
+    matches = glob.glob(os.path.join(kanban_dir, "%s-*.md" % bid))
+    if matches:
+        return matches[0]
+    m = re.fullmatch(r"([A-Za-z][A-Za-z0-9]*)-(\d+)", bid)
+    if not m:
+        return None
+    prefix, n = m.group(1).upper(), int(m.group(2))
+    for p in glob.glob(os.path.join(kanban_dir, "*-*.md")):
+        mm = re.match(r"([A-Za-z][A-Za-z0-9]*)-(\d+)-", os.path.basename(p))
+        if mm and mm.group(1).upper() == prefix and int(mm.group(2)) == n:
+            return p
+    return None
+
+
+def blockers_satisfied(kanban_dir, ids):
+    for bid in ids:
+        path = _task_file(kanban_dir, bid)
+        if not path:
+            return False
+        try:
+            with open(path) as f:
+                text = f.read()
+        except OSError:
+            return False
+        m = re.search(r"(?m)^-\s*State:[ \t]*(.*)$", text)
+        state = m.group(1).strip() if m else ""
+        if state != "Done":
+            return False
+    return True
+
+
 def set_field(path, name, value):
     with open(path) as f:
         text = f.read()
     line = "- %s: %s" % (name, value)
     if re.search(r"(?m)^-\s*" + re.escape(name) + r":", text):
-        text = re.sub(r"(?m)^-\s*" + re.escape(name) + r":.*$", line, text)
+        text = re.sub(r"(?m)^-\s*" + re.escape(name) + r":.*$", lambda m: line, text)
     else:
         text = line + "\n" + text
     with open(path, "w") as f:
@@ -249,11 +307,11 @@ def set_agent_error(path, agent, kind, message, at, rate_limited, retry_at):
         text = f.read()
     line = "- Agent error: " + json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     if re.search(r"(?m)^-\s*Agent error:", text):
-        text = re.sub(r"(?m)^-\s*Agent error:.*$", line, text)
+        text = re.sub(r"(?m)^-\s*Agent error:.*$", lambda m: line, text)
     elif re.search(r"(?m)^-\s*Plan:", text):
-        text = re.sub(r"(?m)^(-\s*Plan:)", line + "\n" + r"\1", text, count=1)
+        text = re.sub(r"(?m)^(-\s*Plan:)", lambda m: line + "\n" + m.group(1), text, count=1)
     elif re.search(r"(?m)^-\s*Hold:", text):
-        text = re.sub(r"(?m)^(-\s*Hold:.*)$", r"\1" + "\n" + line, text, count=1)
+        text = re.sub(r"(?m)^(-\s*Hold:.*)$", lambda m: m.group(1) + "\n" + line, text, count=1)
     else:
         text = text.rstrip("\n") + "\n" + line + "\n"
     with open(path, "w") as f:
@@ -269,6 +327,41 @@ def clear_agent_error(path):
         with open(path, "w") as f:
             f.write(new)
         touch_updated(path)
+
+
+def ensure_planner_output(path, task):
+    """Deterministic fallback so a card never advances with an empty
+    pickup: if the planner LLM wrote nothing, derive Title/ACs/Plan
+    from the Goal. Idempotent; never overwrites real content."""
+    with open(path) as f:
+        text = f.read()
+    gm = re.search(r"(?m)^-\s*Goal:[ \t]*(.*)$", text)
+    goal = gm.group(1).strip() if gm else ""
+    if not goal or goal.upper() == "TBD":
+        return
+    short = re.sub(r"\s+", " ", goal).strip()[:60].rstrip(" .")
+    # Title: replace Untitled/blank heading only.
+    hm = re.search(r"(?m)^#\s+[A-Za-z][A-Za-z0-9]*-\d+\s*-\s*(.*)$", text)
+    if hm and (not hm.group(1).strip() or hm.group(1).strip().lower() == "untitled"):
+        title = short[0].upper() + short[1:] if short else goal[:60]
+        text = re.sub(r"(?m)^#\s+[A-Za-z][A-Za-z0-9]*-\d+\s*-\s*.*$",
+                      lambda m: "# %s - %s" % (task, title), text, count=1)
+    # ACs: replace a lone TBD checkbox only.
+    acm = re.search(r"(?m)^-\s*Acceptance criteria:\s*\n((?:[ \t]+- \[[ xX]\][^\n]*\n?)*)", text)
+    if acm:
+        items = [l.strip() for l in acm.group(1).splitlines() if l.strip()]
+        if len(items) == 1 and re.match(r"\s*-\s*\[[ x]\]\s*TBD\s*$", items[0], re.I):
+            block = "- Acceptance criteria:\n  - [ ] %s\n" % goal
+            text = (text[:acm.start()] + block + text[acm.end():])
+    # Plan: replace placeholder only.
+    if re.search(r"(?m)^-\s*Plan:\s*\(filled by Planner\)\s*$", text):
+        plan = ("- Plan:\n  - Goal: %s\n  - Steps: implement the change, "
+                "verify with the smallest deterministic check.\n  - Title auto-filled from Goal."
+                % goal)
+        text = re.sub(r"(?m)^-\s*Plan:\s*\(filled by Planner\)\s*$", lambda m: plan, text, count=1)
+    with open(path, "w") as f:
+        f.write(text)
+    touch_updated(path)
 
 
 # Pickup moves the card into the agent's working column (real Kanban WIP).
@@ -364,7 +457,13 @@ def mark_agent(kanban_dir, agent, status, task, action):
 
 
 def one_line_tail(output, limit=300):
-    return re.sub(r"\s+", " ", output.strip()[-limit:]).strip()
+    text = re.sub(r"\s+", " ", (output or "").strip())
+    if len(text) <= limit:
+        return text
+    tail = text[-limit:].strip()
+    # Never start mid-word: drop the leading fragment up to the first space.
+    cut = tail.find(" ")
+    return tail[cut + 1:] if cut != -1 else tail
 
 
 NONE_RE = re.compile(r"^(none|n/a|na|-|no questions?( needed| required)?|nothing|nope)\.?$", re.IGNORECASE)
@@ -381,19 +480,40 @@ def extract_user_questions(output):
             start, first = i, m.group(1).strip()
             break
     if start is None:
-        return []
-    qs = []
-    if first:
-        qs.append(re.sub(r"^[-*]\s*|\d+[.)]\s*", "", first).strip())
-    for l in lines[start + 1:]:
-        if re.match(r"^\s*\*{0,2}verdict\*{0,2}\s*:", l, re.IGNORECASE):
-            break
-        if re.match(r"^\s*\*\*.+\*\*\s*:?\s*$", l):
-            break
-        m = re.match(r"^\s*(?:[-*]|\d+[.)])\s*(.+)$", l)
-        if m:
-            qs.append(m.group(1).strip())
-    return [q for q in qs if q and not NONE_RE.match(q)][:5]
+        qs = []
+    else:
+        qs = []
+        if first:
+            qs.append(re.sub(r"^[-*]\s*|\d+[.)]\s*", "", first).strip())
+        for l in lines[start + 1:]:
+            if re.match(r"^\s*\*{0,2}verdict\*{0,2}\s*:", l, re.IGNORECASE):
+                break
+            if re.match(r"^\s*\*\*.+\*\*\s*:?\s*$", l):
+                break
+            m = re.match(r"^\s*(?:[-*]|\d+[.)])\s*(.+)$", l)
+            if m:
+                qs.append(m.group(1).strip())
+    # Convention: a real question ends with "?"; drop notes/assumptions so they
+    # never become answerable form entries on the card.
+    qs = [q for q in qs if q.endswith("?") and not NONE_RE.match(q)][:5]
+    if qs:
+        return qs
+    # Fallback: challenger embedded the question inline ("to ask user: ...?")
+    # instead of under a "Questions to ask user:" header, e.g. inside the
+    # verdict one-liner with a "| Type: radio | Options: a / b" suffix.
+    # Capture it so it still renders as an answerable question.
+    m = re.search(r"to ask user:\s*(?:[-*]\s*)?(.+?\?)", output, re.IGNORECASE | re.DOTALL)
+    if m:
+        qtext = re.sub(r"\s+", " ", m.group(1)).strip()
+        tm = re.search(r"\|\s*Type:\s*(radio|checkbox|text)", output, re.IGNORECASE)
+        om = re.search(r"\|\s*Options:\s*([^\n]+?)(?:\s*Verdict:|\s*$)", output, re.IGNORECASE)
+        if tm or om:
+            qtext += " | Type: %s" % (tm.group(1).lower() if tm else "radio")
+            if om:
+                qtext += " | Options: %s" % re.sub(r"\s+", " ", om.group(1)).strip()
+        if not NONE_RE.match(qtext):
+            return [qtext]
+    return []
 
 
 def append_questions(path, questions):
@@ -424,15 +544,82 @@ def append_questions(path, questions):
     return len(questions)
 
 
+EVIDENCE_KEYWORDS = ("exit", "OK", "Ran ", "passed", "HTTP", "200", "scrollWidth", "observed")
+CODE_PATH_RE = re.compile(r"[\w./-]+\.(py|html|js|vue|md|json|sh|yml|yaml|css|ts)")
+FALLBACK_PLAN_LINE = "implement the change, verify with the smallest deterministic check"
+PROMPT_ECHO_RES = (
+    re.compile(r"ENTIRE response with exactly one line"),
+    re.compile(r"Consider any `- Steer:` lines"),
+)
+
+
+def _field_block(path, name):
+    """Text of a top-level '- Name:' field plus its indented continuation lines.
+    Accepts a parenthesized suffix on the header (planner writes
+    '- Plan (revised ...):' for revisions)."""
+    header = r"^-\s*" + re.escape(name) + r"(?:\s*\(.*\))?\s*:"
+    with open(path) as f:
+        lines = f.read().splitlines()
+    try:
+        i = next(n for n, l in enumerate(lines) if re.match(header, l))
+    except StopIteration:
+        return ""
+    first = re.sub(header + r"\s*", "", lines[i], count=1)
+    body = [first]
+    for l in lines[i + 1:]:
+        if re.match(r"^-\s*\S", l):
+            break
+        body.append(l)
+    return "\n".join(body).strip()
+
+
+def terminal_verdict(output, allowed):
+    """Single verdict from the final non-empty line, or (None, False).
+
+    The prompt template itself contains bare 'Verdict: approve' example lines;
+    weak models echo those mid-output. Stripping template lines and requiring
+    the verdict on the terminal line keeps prompt-echo from auto-approving."""
+    kept = [l for l in output.splitlines()
+            if not any(rx.search(l) for rx in PROMPT_ECHO_RES)]
+    clean = "\n".join(kept)
+    found = re.findall(r"(?m)^Verdict:\s*(%s)\s*$" % "|".join(allowed), clean)
+    tail = [l for l in (s.strip().strip("*").strip() for s in clean.splitlines()) if l]
+    tail = [re.sub(r"^[-*]\s*", "", l) for l in tail]
+    if (found and tail and len(set(found)) == 1
+            and re.match(r"^Verdict:\s*(%s)\s*$" % "|".join(allowed), tail[-1])):
+        return found[-1], True
+    return None, False
+
+
+def plan_is_vacuous(path):
+    """True when the plan is the placeholder or the generic fallback with no file paths."""
+    plan = _field_block(path, "Plan")
+    if not plan or plan == "(filled by Planner)":
+        return True
+    return FALLBACK_PLAN_LINE in plan and not CODE_PATH_RE.search(plan)
+
+
+def implementation_has_evidence(path):
+    """True when editor notes are substantive and cite a touched file + observed result."""
+    notes = _field_block(path, "Implementation notes")
+    if not notes or notes == "(filled by Editor)":
+        return False
+    return (len(notes) >= 80 and bool(CODE_PATH_RE.search(notes))
+            and any(k in notes for k in EVIDENCE_KEYWORDS))
+
+
 def apply_challenger_verdict(task, path, output):
     """Challenger cannot write (read-only): apply its verdict here."""
-    verdicts = re.findall(r"(?m)^Verdict:\s*(approve|revise|block)\s*$", output)
-    if not verdicts:
-        print("no parseable verdict for %s; reverting for retry (keep queued)" % task)
-        revert_pickup(path, "kanban-challenger", task)
-        set_trigger_line(path, "kanban-challenger", stamp=False)
+    verdict, ok = terminal_verdict(output, ("approve", "revise", "block"))
+    if not ok:
+        set_field(path, "Challenger verdict",
+                    "revise (auto-sweep): no terminal verdict line; restate the review ending with exactly one line 'Verdict: approve|revise|block'")
+        bump(path, "Challenger runs")
+        set_field(path, "Last", "challenger")
+        set_state(path, "Planned")
+        retag(path, "kanban-planner")
+        print("echoed/non-terminal verdict for %s; forced revise, queued planner" % task)
         return
-    verdict = verdicts[-1]
     set_field(path, "Challenger verdict",
                 "%s (auto-sweep): %s" % (verdict, one_line_tail(output)))
     nq = append_questions(path, extract_user_questions(output))
@@ -440,6 +627,15 @@ def apply_challenger_verdict(task, path, output):
         print("%s: %d user question(s) added to the card" % (task, nq))
     bump(path, "Challenger runs")
     set_field(path, "Last", "challenger")
+    if verdict == "approve" and plan_is_vacuous(path):
+        set_field(path, "Challenger verdict",
+                    "revise (auto-sweep): plan is vacuous (placeholder or generic fallback with no named files); name files to touch + AC-mapped steps")
+        bump(path, "Challenger runs")
+        set_field(path, "Last", "challenger")
+        set_state(path, "Planned")
+        retag(path, "kanban-planner")
+        print("%s vacuous plan -> Planned, queued planner" % task)
+        return
     if verdict == "approve":
         set_state(path, "Challenged")
         retag(path, "kanban-editor")
@@ -452,13 +648,25 @@ def apply_challenger_verdict(task, path, output):
 
 def apply_reviewer_verdict(task, path, output):
     """Reviewer cannot write (read-only): apply its verdict here."""
-    verdicts = re.findall(r"(?m)^Verdict:\s*(approve|send-back)\s*$", output)
-    if not verdicts:
-        print("no parseable verdict for %s; reverting for retry (keep queued)" % task)
-        revert_pickup(path, "kanban-reviewer", task)
-        set_trigger_line(path, "kanban-reviewer", stamp=False)
+    verdict, ok = terminal_verdict(output, ("approve", "send-back"))
+    if not ok:
+        set_state(path, "Planned")
+        set_field(path, "Review findings",
+                    "send-back (auto-sweep): no terminal verdict line; restate the review ending with exactly one line 'Verdict: approve|send-back'")
+        set_field(path, "Last", "reviewer")
+        retag(path, "kanban-planner")
+        print("echoed/non-terminal verdict for %s; sent back, queued planner" % task)
         return
-    verdict = verdicts[-1]
+    review_tail = one_line_tail(output)
+    if verdict == "approve" and (not implementation_has_evidence(path) or len(review_tail) < 80
+            or not any(k in output for k in EVIDENCE_KEYWORDS)):
+        set_state(path, "Planned")
+        set_field(path, "Review findings",
+                    "send-back (auto-sweep): no implementation evidence (editor notes cite no file + observed check result)")
+        set_field(path, "Last", "reviewer")
+        retag(path, "kanban-planner")
+        print("%s no implementation evidence; sent back -> Planned, queued planner" % task)
+        return
     if verdict == "approve":
         set_field(path, "Review findings", "approve (auto-sweep): " + one_line_tail(output))
         set_field(path, "Done at", datetime.now(timezone.utc).isoformat())
@@ -466,7 +674,7 @@ def apply_reviewer_verdict(task, path, output):
         clear_queue(path)
         set_field(path, "Done", "%s auto-approved by kanban-reviewer" % date.today().isoformat())
         with open(path) as f:
-            title = (re.search("^#\\s+T-\\d+\\s*[-\\u2014]\\s*(.+)$", f.read(), re.M) or [None, task])[1]
+            title = (re.search("^#\\s+[A-Za-z][A-Za-z0-9]*-\\d+\\s*[-\\u2014]\\s*(.+)$", f.read(), re.M) or [None, task])[1]
         with _BOARD_LOCK:
             with open(os.path.join(os.path.dirname(path), "DONE.md"), "a") as f:
                 f.write("- %s - %s - done %s - chain: auto - approved by reviewer (auto-sweep)\n"
@@ -523,6 +731,10 @@ def handle_single(decision):
             with _BOARD_LOCK:
                 sh(sync_cmd)
             return
+        blocked = card_blocked_by(path)
+        if blocked and not blockers_satisfied(kanban_dir, blocked):
+            print("%s blocked by %s; leaving queued" % (task, ", ".join(blocked)))
+            return
         print("dispatching %s on %s" % (agent, task))
         # Pickup transfers the card into the agent's working column so
         # progress is visible on the board while the agent works.
@@ -564,15 +776,11 @@ def handle_single(decision):
         if agent == "kanban-challenger" and not field_value(path, "First challenged at"):
             set_field(path, "First challenged at", now_iso)
             set_field(path, "First challenged by", agent)
-        # Persist the current UI-selected model on pickup only; selection
+        # Persist this project's UI-selected model on pickup only; selection
         # changes alone never touch cards.
-        try:
-            with open(os.path.join(ROOT, "models.json")) as f:
-                selected = str(json.load(f).get("selected", "")).strip()
-            if selected:
-                set_field(path, "Model", selected)
-        except (OSError, ValueError):
-            pass
+        selected = selected_model(kanban_dir)
+        if selected:
+            set_field(path, "Model", selected)
         # queue tag stays while running; FIFO position preserved
         with _BOARD_LOCK:
             mark_agent(kanban_dir, agent, "working", task, "Picked up %s" % task)
@@ -595,6 +803,8 @@ def handle_single(decision):
             else:
                 prompt = ("Task %s is in Backlog with an explicit run request. Read kanban/%s, "
                           "write the plan + to-do into the card, move it to Planned. "
+                          "If Title is Untitled/missing, auto-fill it from Goal (<=60 chars) and "
+                          "expand TBD acceptance criteria from Goal; set - Type: FEAT/BUG/SPIKE. "
                           "Do not implement." % (task, fname)) + STEER
         elif agent == "kanban-challenger":
             prompt = ("Task %s is in Planned (revision round). Read kanban/%s, "
@@ -622,13 +832,9 @@ def handle_single(decision):
             return
         try:
             cmd = [OPENCODE, "run", "--agent", agent, "--archived"]
-            # Actually run with the UI-selected model (recorded on the card at
-            # pickup above); without --model the agent uses its own default.
-            try:
-                with open(os.path.join(ROOT, "models.json")) as f:
-                    run_model = str(json.load(f).get("selected", "")).strip()
-            except (OSError, ValueError):
-                run_model = ""
+            # Actually run with this project's UI-selected model (recorded on
+            # the card at pickup above); without --model the agent uses its own default.
+            run_model = selected_model(kanban_dir)
             if run_model:
                 cmd += ["--model", run_model]
             run = sh(cmd + ["--title", "kanban auto: %s on %s" % (agent, task), prompt],
@@ -663,6 +869,7 @@ def handle_single(decision):
         clear_agent_error(path)
         set_field(path, "Hold", "")
         if agent == "kanban-planner":
+            ensure_planner_output(path, task)
             bump(path, "Planner runs")
             set_field(path, "Last", "planner")
             if task_state(path) == "Backlog":
@@ -675,8 +882,16 @@ def handle_single(decision):
             set_field(path, "Last", "reviewer")
             apply_reviewer_verdict(task, path, run.stdout or "")
         elif agent == "kanban-editor":
-            set_field(path, "Last", "editor")
-            retag(path, "kanban-reviewer")
+            if implementation_has_evidence(path):
+                set_field(path, "Last", "editor")
+                retag(path, "kanban-reviewer")
+            else:
+                set_agent_error(path, agent, "empty",
+                                "no implementation evidence (notes missing/short or cite no file + observed check result); retry with real code + check output",
+                                datetime.now(timezone.utc).isoformat(), False, None)
+                revert_pickup(path, agent, task)
+                set_trigger_line(path, agent, stamp=False)
+                print("%s editor produced no evidence; reverted, queued editor" % task)
         elif agent == "kanban-challenger":
             apply_challenger_verdict(task, path, run.stdout or "")
         with _BOARD_LOCK:

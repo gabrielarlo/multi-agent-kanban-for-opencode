@@ -1,0 +1,175 @@
+- generic [active] [ref=f51e1]:
+  - generic [ref=f51e3]:
+    - banner [ref=f51e4]:
+      - generic [ref=f51e5]:
+        - generic [ref=f51e6]:
+          - generic [ref=f51e7]: K
+          - generic [ref=f51e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f51e9]
+            - link "← Projects · Kanban Multi-Agent" [ref=f51e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f51e11]:
+          - generic [ref=f51e12]: 12:26:03 PM
+          - generic [ref=f51e13]: live
+          - 'button "Model: opencode-go/subq-savant-1.4-…" [ref=f51e15]'
+          - 'button "Theme: system (click to change)" [ref=f51e16]'
+          - button "Board legend" [ref=f51e19]
+          - button "Settings" [ref=f51e23]
+          - button "Search tickets" [ref=f51e27]
+          - button "Add task" [ref=f51e31]
+          - button "Refresh board" [ref=f51e34]
+    - generic [ref=f51e37]:
+      - generic [ref=f51e38]:
+        - heading "Agents — current work" [level=2] [ref=f51e39]
+        - generic [ref=f51e40]: opencode-go/subq-savant-1.4-free
+        - generic [ref=f51e41]: updates every 5s
+      - paragraph [ref=f51e42]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f51e43]: 3s
+        - text: · every 5s.
+      - generic [ref=f51e68]:
+        - generic [ref=f51e69]:
+          - generic [ref=f51e70]:
+            - generic [ref=f51e71]: P
+            - generic [ref=f51e72]: Planner
+            - generic [ref=f51e73]: ● idle
+          - generic [ref=f51e74]: KAN-000001 run finished
+        - generic [ref=f51e75]:
+          - generic [ref=f51e76]:
+            - generic [ref=f51e77]: P
+            - generic [ref=f51e78]: Plan Challenger
+            - generic [ref=f51e79]: ● idle
+          - generic [ref=f51e80]: KAN-000000 capped at 12/12
+        - generic [ref=f51e81]:
+          - generic [ref=f51e82]:
+            - generic [ref=f51e83]: E
+            - generic [ref=f51e84]: Editor (Coder)
+            - generic [ref=f51e85]: T-000121
+          - generic [ref=f51e90]: Picked up T-000121
+        - generic [ref=f51e91]:
+          - generic [ref=f51e92]:
+            - generic [ref=f51e93]: R
+            - generic [ref=f51e94]: Reviewer
+            - generic [ref=f51e95]: ● idle
+          - generic [ref=f51e96]: T-000136 run finished
+    - main [ref=f51e44]:
+      - generic [ref=f51e97]:
+        - generic [ref=f51e98]:
+          - generic [ref=f51e99]:
+            - text: Backlog
+            - generic [ref=f51e100]: "0"
+          - paragraph [ref=f51e102]: empty
+        - generic [ref=f51e103]:
+          - generic [ref=f51e104]:
+            - text: Planned
+            - generic [ref=f51e105]: "1"
+          - article [ref=f51e107]:
+            - generic [ref=f51e108]: KAN-000001
+            - heading "Favorite model pinned to top of model list" [level=3] [ref=f51e109]
+            - paragraph [ref=f51e110]: When the model is on favorite, there should be a book for the favorite model on the top of the list models.
+            - generic "opencode-go/subq-savant-1.4-free" [ref=f51e111]
+            - generic [ref=f51e112]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f51e113]:
+              - listitem [ref=f51e114]: · Favorited models appear above non-favorites in the model picker list.
+              - listitem [ref=f51e115]: · Toggling favorite/unfavorite reorders the list immediately without a reload.
+              - listitem [ref=f51e116]:
+                - button "+ 3 more" [ref=f51e117]
+            - generic [ref=f51e118]: "Done: (date + outcome, filled on Done)"
+            - generic [ref=f51e119]: "Last: planner · 1/12 · Picked up 2m ago"
+            - generic [ref=f51e120]:
+              - button "Preview KAN-000001" [ref=f51e121]
+              - button "Delete KAN-000001" [ref=f51e125]
+              - button "Queued..." [ref=f51e128]
+              - button "Cancel KAN-000001" [ref=f51e129]
+        - generic [ref=f51e132]:
+          - generic [ref=f51e133]:
+            - text: Challenged
+            - generic [ref=f51e134]: "1"
+          - article [ref=f51e136]:
+            - generic [ref=f51e137]: KAN-000000
+            - 'heading "Project list toaster: dismiss only manually" [level=3] [ref=f51e138]'
+            - paragraph [ref=f51e139]: In project list, the toaster notification will not be automatically dismissed. It should manually only be dismissed.
+            - generic "opencode-go/subq-savant-1.4-free" [ref=f51e140]
+            - generic [ref=f51e141]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f51e142]:
+              - listitem [ref=f51e143]: "· Toasts in the project list view (`monitor-tailadmin/src/views/Projects.vue`) never auto-dismiss: each stays until the user clicks Dismiss (or activates it to open the ticket)."
+              - listitem [ref=f51e144]: · Persistent project-list toasts show no shrinking countdown bar.
+              - listitem [ref=f51e145]:
+                - button "+ 3 more" [ref=f51e146]
+            - group [ref=f51e147]:
+              - 'generic "Challenge: revise (auto-sweep): plan is vacuous (pl…" [ref=f51e148] [cursor=pointer]'
+            - generic [ref=f51e149]: "Done: (date + outcome, filled on Done)"
+            - generic [ref=f51e150]: "Last: needs-human · 12/12 · Picked up 44m ago"
+            - generic [ref=f51e151]:
+              - button "Preview KAN-000000" [ref=f51e152]
+              - button "Delete KAN-000000" [ref=f51e156]
+              - button "Queue to editor" [ref=f51e159]
+        - generic [ref=f51e160]:
+          - generic [ref=f51e161]:
+            - text: In Progress
+            - generic [ref=f51e162]: "1"
+          - article [ref=f51e164]:
+            - generic [ref=f51e167]: T-000121
+            - heading "Add modal to show the content of sync file" [level=3] [ref=f51e168]
+            - paragraph [ref=f51e169]: add modal to show the content of sync file.
+            - generic "opencode-go/subq-savant-1.4-free" [ref=f51e170]
+            - list [ref=f51e171]:
+              - listitem [ref=f51e172]: "· A visible icon button (house icon-button style, with tooltip + aria-label) in the board header opens a modal that shows the content of the project's sync file (`specs.md`); existing synced status on Done cards remains visible/unchanged."
+              - listitem [ref=f51e173]: · The icon button is discoverable in the board header action group (alongside existing header controls) so its location is unambiguous; no per-card/archived trigger changes (per latest Steer + challenger).
+              - listitem [ref=f51e174]:
+                - button "+ 5 more" [ref=f51e175]
+            - group [ref=f51e176]:
+              - 'generic "Challenge: block (auto-sweep): is still missing fro…" [ref=f51e177] [cursor=pointer]'
+            - group [ref=f51e178]:
+              - 'generic "Implementation: - Added read-only `GET /api/projects/<sl…" [ref=f51e179] [cursor=pointer]'
+            - group [ref=f51e180]:
+              - 'generic "Review: approve · approve (auto-sweep): kanban-style-test/…" [ref=f51e181] [cursor=pointer]'
+              - paragraph [ref=f51e182]: "approve (auto-sweep): kanban-style-test/specs` => 200, keys `[project,path,exists,content]`, `exists=true`, `contentLen=7143`. **Missing tests:** n/a (UI-testable change; endpoint is trivial read-only file read, no unit-logic branch/money/security path requiring a new unit test) **Delegated to:** none Verdict: approve"
+            - generic [ref=f51e183]: "Done: 2026-12-05 auto-approved by kanban-reviewer"
+            - group [ref=f51e184]:
+              - 'generic "Questions: 0 opens ·" [ref=f51e185] [cursor=pointer]'
+            - generic [ref=f51e186]: Picked up 19h ago
+            - generic [ref=f51e187]:
+              - button "Preview T-000121" [ref=f51e188]
+              - button "Delete T-000121" [ref=f51e192]
+              - button "● Processing..." [ref=f51e195]
+              - button "Cancel T-000121" [ref=f51e196]
+        - generic [ref=f51e199]:
+          - generic [ref=f51e200]:
+            - text: Review
+            - generic [ref=f51e201]: "0"
+          - paragraph [ref=f51e203]: empty
+        - generic [ref=f51e204]:
+          - generic [ref=f51e205]:
+            - text: Done
+            - button "View specs.md" [ref=f51e206]
+            - button "Show archived tickets" [ref=f51e209]:
+              - generic [ref=f51e212]: "43"
+            - generic [ref=f51e213]: "1"
+          - article [ref=f51e215]:
+            - generic [ref=f51e216]: T-000136
+            - heading "Favorite option for selected model" [level=3] [ref=f51e217]
+            - paragraph [ref=f51e218]: Add favorite option for selected model. Also can be removed.
+            - generic "opencode-go/subq-savant-1.4-free" [ref=f51e219]
+            - list [ref=f51e220]:
+              - listitem [ref=f51e221]: · In the model picker dialog, each model row has a favorite toggle (star) control; the selected model can be favorited.
+              - listitem [ref=f51e222]: · Toggling a favorited model removes it from favorites (toggle off) using the same control.
+              - listitem [ref=f51e223]:
+                - button "+ 3 more" [ref=f51e224]
+            - group [ref=f51e225]:
+              - 'generic "Challenge: approve (auto-sweep): competing plan for…" [ref=f51e226] [cursor=pointer]'
+            - group [ref=f51e227]:
+              - 'generic "Implementation: - Already-implemented check: `grep -ri \"…" [ref=f51e228] [cursor=pointer]'
+            - group [ref=f51e229]:
+              - 'generic "Review: approve · approve (auto-sweep): the editor, and th…" [ref=f51e230] [cursor=pointer]'
+              - paragraph [ref=f51e231]: "approve (auto-sweep): the editor, and the equivalent behavior was verified live against the served API instead. Missing tests: n/a as a blocker: the change is covered by the editor's cited `Ran 11 tests ... OK` / full suite `Ran 92 tests ... OK` plus my live API and browser checks. Delegated to: none. Verdict: approve"
+            - generic [ref=f51e232]: "Done: 2026-12-06 auto-approved by kanban-reviewer"
+            - generic [ref=f51e233]: "Last: reviewer · 7/12 · Picked up 1h ago"
+            - generic [ref=f51e234]:
+              - button "Preview T-000136" [ref=f51e235]
+              - button "Re-run T-000136 from Planned" [ref=f51e239]
+              - button "Sync specs and archive T-000136" [ref=f51e242]
+              - button "Archive T-000136" [ref=f51e246]
+  - contentinfo [ref=f51e66]:
+    - link "Terms of use" [ref=f51e67] [cursor=pointer]:
+      - /url: /terms.html

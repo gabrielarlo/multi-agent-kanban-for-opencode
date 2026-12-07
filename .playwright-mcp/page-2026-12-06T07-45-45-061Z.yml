@@ -1,0 +1,140 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - banner [ref=f1e4]:
+      - generic [ref=f1e5]:
+        - generic [ref=f1e6]:
+          - generic [ref=f1e7]: K
+          - generic [ref=f1e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f1e9]
+            - link "← Projects · Kanban Multi-Agent" [ref=f1e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f1e11]:
+          - generic [ref=f1e12]: 3:45:44 PM
+          - generic [ref=f1e13]: live
+          - 'button "Model: opencode-go/subq-savant-1.4-…" [ref=f1e15]'
+          - 'button "Theme: system (click to change)" [ref=f1e16]'
+          - button "Board legend" [ref=f1e19]
+          - button "Settings" [ref=f1e23]
+          - button "Search tickets" [ref=f1e27]
+          - button "Add task" [ref=f1e31]
+          - button "Refresh board" [ref=f1e34]
+    - generic [ref=f1e37]:
+      - generic [ref=f1e38]:
+        - heading "Agents — current work" [level=2] [ref=f1e39]
+        - generic [ref=f1e40]: opencode-go/subq-savant-1.4-free
+        - generic [ref=f1e41]: updates every 5s
+      - paragraph [ref=f1e45]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f1e46]: 4s
+        - text: · every 5s.
+      - generic [ref=f1e71]:
+        - generic [ref=f1e72]:
+          - generic [ref=f1e73]:
+            - generic [ref=f1e74]: P
+            - generic [ref=f1e75]: Planner
+            - generic [ref=f1e76]: ● idle
+          - generic [ref=f1e77]: KAN-000006 run finished
+        - generic [ref=f1e78]:
+          - generic [ref=f1e79]:
+            - generic [ref=f1e80]: P
+            - generic [ref=f1e81]: Plan Challenger
+            - generic [ref=f1e82]: ● idle
+          - generic [ref=f1e83]: KAN-000006 run finished
+        - generic [ref=f1e84]:
+          - generic [ref=f1e85]:
+            - generic [ref=f1e86]: E
+            - generic [ref=f1e87]: Editor (Coder)
+            - generic [ref=f1e88]: KAN-000005
+          - generic [ref=f1e93]: Picked up KAN-000005
+        - generic [ref=f1e94]:
+          - generic [ref=f1e95]:
+            - generic [ref=f1e96]: R
+            - generic [ref=f1e97]: Reviewer
+            - generic [ref=f1e98]: ● idle
+          - generic [ref=f1e99]: KAN-000004 run finished
+    - main [ref=f1e47]:
+      - generic [ref=f1e100]:
+        - generic [ref=f1e101]:
+          - generic [ref=f1e102]:
+            - text: Backlog
+            - generic [ref=f1e103]: "0"
+          - paragraph [ref=f1e105]: empty
+        - generic [ref=f1e106]:
+          - generic [ref=f1e107]:
+            - text: Planned
+            - generic [ref=f1e108]: "1"
+          - article [ref=f1e110]:
+            - generic [ref=f1e111]: KAN-000006
+            - heading "Order notifications newest first on projects page" [level=3] [ref=f1e112]
+            - paragraph [ref=f1e113]: In project list page, make the order of the notification created at descending
+            - generic "opencode-go/subq-savant-1.4-free" [ref=f1e114]
+            - generic [ref=f1e115]:
+              - generic [ref=f1e116]: 0/5 AC
+              - list [ref=f1e117]:
+                - listitem [ref=f1e118]:
+                  - checkbox [disabled] [ref=f1e119]
+                  - generic [ref=f1e120]: "Today's notifications panel on the Projects page lists entries newest first by their created-at (`at`) timestamp, including entries restored from localStorage after a reload."
+                - listitem [ref=f1e121]:
+                  - checkbox [disabled] [ref=f1e122]
+                  - generic [ref=f1e123]: "Entries with equal `at` values keep a deterministic order (most recently recorded first) with no flicker between polls."
+                - listitem [ref=f1e124]:
+                  - button "+ 3 more" [ref=f1e125]
+            - group [ref=f1e126]:
+              - 'generic "Challenge: revise (auto-sweep): explicitly. **Cheap…" [ref=f1e127] [cursor=pointer]'
+            - generic [ref=f1e128]: "Done: (date + outcome, filled on Done)"
+            - generic [ref=f1e129]: "Last: challenger · 2/12 · Picked up 6m ago"
+            - generic [ref=f1e130]:
+              - button "Preview KAN-000006" [ref=f1e131]
+              - button "Delete KAN-000006" [ref=f1e135]
+              - button "Queued..." [ref=f1e138]
+              - button "Cancel KAN-000006" [ref=f1e139]
+        - generic [ref=f1e142]:
+          - generic [ref=f1e143]:
+            - text: Challenged
+            - generic [ref=f1e144]: "0"
+          - paragraph [ref=f1e146]: empty
+        - generic [ref=f1e147]:
+          - generic [ref=f1e148]:
+            - text: In Progress
+            - generic [ref=f1e149]: "1"
+          - article [ref=f1e151]:
+            - generic [ref=f1e154]: KAN-000005
+            - heading "AC checkbox marked by agents" [level=3] [ref=f1e155]
+            - paragraph [ref=f1e156]: Make the AC a checkbox for agents and editor or reviewer will mark it
+            - generic "opencode-go/subq-savant-1.4-free" [ref=f1e157]
+            - generic [ref=f1e158]:
+              - generic [ref=f1e159]: 5/6 AC
+              - list [ref=f1e160]:
+                - listitem [ref=f1e161]:
+                  - checkbox [checked] [disabled] [ref=f1e162]
+                  - generic [ref=f1e163]: "`scripts/sync-board.py` parses each AC line into `{text, done}` (`done` true for `[x]`/`[X]`) and the board JSON exposes the done flag."
+                - listitem [ref=f1e164]:
+                  - checkbox [checked] [disabled] [ref=f1e165]
+                  - generic [ref=f1e166]: "Board card (`monitor-tailadmin/src/views/Board.vue`) and task modal (`TaskModal.vue`) render each AC as a checkbox reflecting `done` (checked + strikethrough), with an `n/m` progress count."
+                - listitem [ref=f1e167]:
+                  - button "+ 4 more" [ref=f1e168]
+            - group [ref=f1e169]:
+              - 'generic "Challenge: approve (auto-sweep): map collapses dupl…" [ref=f1e170] [cursor=pointer]'
+            - generic [ref=f1e171]: "Done: (date + outcome, filled on Done)"
+            - generic [ref=f1e172]: "Last: challenger · 5/12 · Picked up 10m ago"
+            - generic [ref=f1e173]:
+              - button "Preview KAN-000005" [ref=f1e174]
+              - button "Delete KAN-000005" [ref=f1e178]
+              - button "● Processing..." [ref=f1e181]
+              - button "Cancel KAN-000005" [ref=f1e182]
+        - generic [ref=f1e185]:
+          - generic [ref=f1e186]:
+            - text: Review
+            - generic [ref=f1e187]: "0"
+          - paragraph [ref=f1e189]: empty
+        - generic [ref=f1e190]:
+          - generic [ref=f1e191]:
+            - text: Done
+            - button "View specs.md" [ref=f1e192]
+            - button "Show archived tickets" [ref=f1e195]:
+              - generic [ref=f1e198]: "49"
+            - generic [ref=f1e199]: "0"
+          - paragraph [ref=f1e201]: empty
+  - contentinfo [ref=f1e69]:
+    - link "Terms of use" [ref=f1e70] [cursor=pointer]:
+      - /url: /terms.html

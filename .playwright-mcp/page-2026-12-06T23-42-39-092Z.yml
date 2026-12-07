@@ -1,0 +1,99 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e3]:
+    - banner [ref=f7e4]:
+      - generic [ref=f7e5]:
+        - generic [ref=f7e6]:
+          - generic [ref=f7e7]: K
+          - heading "Projects" [level=1] [ref=f7e8]
+        - button "Add project" [ref=f7e10]
+    - generic [ref=f7e11]:
+      - main [ref=f7e12]:
+        - region "Overview" [ref=f7e13]:
+          - generic [ref=f7e14]:
+            - paragraph [ref=f7e15]: Projects
+            - paragraph [ref=f7e16]: "3"
+          - generic [ref=f7e17]:
+            - paragraph [ref=f7e18]: Active tasks
+            - paragraph [ref=f7e19]: "0"
+          - generic [ref=f7e20]:
+            - paragraph [ref=f7e21]: Done
+            - paragraph [ref=f7e22]: "0"
+          - generic [ref=f7e23]:
+            - paragraph [ref=f7e24]: Agents busy
+            - paragraph [ref=f7e25]: "0"
+        - list [ref=f7e26]:
+          - listitem [ref=f7e27]:
+            - link "Kanban Multi-Agent loading board… /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active — Done — idle" [ref=f7e28] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+              - text: Kanban Multi-Agent
+              - generic [ref=f7e29]: loading board…
+              - generic [ref=f7e30]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+              - generic [ref=f7e31]:
+                - generic [ref=f7e32]: Active —
+                - generic [ref=f7e33]: Done —
+                - generic [ref=f7e34]: idle
+            - generic [ref=f7e35]:
+              - link "Open" [ref=f7e36] [cursor=pointer]:
+                - /url: /multi-agent-kanban-style-test
+              - button "Edit multi-agent-kanban-style-test" [ref=f7e37]
+              - button "Remove multi-agent-kanban-style-test" [ref=f7e40]
+          - listitem [ref=f7e43]:
+            - link "Synapse-RAG loading board… /Volumes/PANDORA/PROJECTS/Synapse-RAG Active — Done — idle" [ref=f7e44] [cursor=pointer]:
+              - /url: /Synapse-RAG
+              - text: Synapse-RAG
+              - generic [ref=f7e45]: loading board…
+              - generic [ref=f7e46]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+              - generic [ref=f7e47]:
+                - generic [ref=f7e48]: Active —
+                - generic [ref=f7e49]: Done —
+                - generic [ref=f7e50]: idle
+            - generic [ref=f7e51]:
+              - link "Open" [ref=f7e52] [cursor=pointer]:
+                - /url: /Synapse-RAG
+              - button "Edit Synapse-RAG" [ref=f7e53]
+              - button "Remove Synapse-RAG" [ref=f7e56]
+          - listitem [ref=f7e59]:
+            - link "CodePulse loading board… /Volumes/PANDORA/PROJECTS/CodePlus Active — Done — idle" [ref=f7e60] [cursor=pointer]:
+              - /url: /CodePlus
+              - text: CodePulse
+              - generic [ref=f7e61]: loading board…
+              - generic [ref=f7e62]: /Volumes/PANDORA/PROJECTS/CodePlus
+              - generic [ref=f7e63]:
+                - generic [ref=f7e64]: Active —
+                - generic [ref=f7e65]: Done —
+                - generic [ref=f7e66]: idle
+            - generic [ref=f7e67]:
+              - link "Open" [ref=f7e68] [cursor=pointer]:
+                - /url: /CodePlus
+              - button "Edit CodePlus" [ref=f7e69]
+              - button "Remove CodePlus" [ref=f7e72]
+      - complementary [ref=f7e75]:
+        - heading "Today's notifications" [level=2] [ref=f7e76]
+        - list [ref=f7e77]:
+          - listitem [ref=f7e78]:
+            - button "T-000020 Done CodePulse Finish button with AI summary and next-round suggestions 7:17 AM" [ref=f7e79]:
+              - generic [ref=f7e80]:
+                - generic [ref=f7e81]: T-000020
+                - generic [ref=f7e82]: Done
+                - generic [ref=f7e83]: CodePulse
+              - generic [ref=f7e84]: Finish button with AI summary and next-round suggestions
+              - generic [ref=f7e85]: 7:17 AM
+          - listitem [ref=f7e86]:
+            - button "T-000017 Done CodePulse Confirm before showing result; lock editor after 7:03 AM" [ref=f7e87]:
+              - generic [ref=f7e88]:
+                - generic [ref=f7e89]: T-000017
+                - generic [ref=f7e90]: Done
+                - generic [ref=f7e91]: CodePulse
+              - generic [ref=f7e92]: Confirm before showing result; lock editor after
+              - generic [ref=f7e93]: 7:03 AM
+          - listitem [ref=f7e94]:
+            - button "KAN-000006 Done Kanban Multi-Agent Order notifications newest first on projects page 6:57 AM" [ref=f7e95]:
+              - generic [ref=f7e96]:
+                - generic [ref=f7e97]: KAN-000006
+                - generic [ref=f7e98]: Done
+                - generic [ref=f7e99]: Kanban Multi-Agent
+              - generic [ref=f7e100]: Order notifications newest first on projects page
+              - generic [ref=f7e101]: 6:57 AM
+  - contentinfo [ref=f7e102]:
+    - link "Terms of use" [ref=f7e103] [cursor=pointer]:
+      - /url: /terms.html

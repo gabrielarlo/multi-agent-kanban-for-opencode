@@ -1,0 +1,70 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e3]:
+    - banner [ref=f3e4]:
+      - generic [ref=f3e5]:
+        - generic [ref=f3e6]:
+          - generic [ref=f3e7]: K
+          - heading "Projects" [level=1] [ref=f3e8]
+        - button "Add project" [ref=f3e10]
+    - main [ref=f3e11]:
+      - region "Overview" [ref=f3e12]:
+        - generic [ref=f3e13]:
+          - paragraph [ref=f3e14]: Projects
+          - paragraph [ref=f3e15]: "3"
+        - generic [ref=f3e16]:
+          - paragraph [ref=f3e17]: Active tasks
+          - paragraph [ref=f3e18]: "2"
+        - generic [ref=f3e19]:
+          - paragraph [ref=f3e20]: Done
+          - paragraph [ref=f3e21]: "4"
+        - generic [ref=f3e22]:
+          - paragraph [ref=f3e23]: Agents busy
+          - paragraph [ref=f3e24]: "1"
+      - list [ref=f3e25]:
+        - listitem [ref=f3e26]:
+          - link "multi-agent-kanban-style-test loading board… /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active — Done — idle" [ref=f3e27] [cursor=pointer]:
+            - /url: /multi-agent-kanban-style-test
+            - text: multi-agent-kanban-style-test
+            - generic [ref=f3e28]: loading board…
+            - generic [ref=f3e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+            - generic [ref=f3e30]:
+              - generic [ref=f3e31]: Active —
+              - generic [ref=f3e32]: Done —
+              - generic [ref=f3e33]: idle
+          - generic [ref=f3e34]:
+            - link "Open" [ref=f3e35] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+            - button "Remove multi-agent-kanban-style-test" [ref=f3e36]
+        - listitem [ref=f3e39]:
+          - link "Synapse-RAG all tasks done /Volumes/PANDORA/PROJECTS/Synapse-RAG Active 0 Done 1 idle updated 20h ago" [ref=f3e40] [cursor=pointer]:
+            - /url: /Synapse-RAG
+            - text: Synapse-RAG
+            - generic [ref=f3e41]: all tasks done
+            - generic [ref=f3e42]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+            - generic [ref=f3e43]:
+              - generic [ref=f3e44]: Active 0
+              - generic [ref=f3e45]: Done 1
+              - generic [ref=f3e46]: idle
+              - generic [ref=f3e47]: updated 20h ago
+          - generic [ref=f3e50]:
+            - link "Open" [ref=f3e51] [cursor=pointer]:
+              - /url: /Synapse-RAG
+            - button "Remove Synapse-RAG" [ref=f3e52]
+        - listitem [ref=f3e55]:
+          - 'link "CodePlus T-000003 Gamified home with center play button and mode bottles · T-000004 Untitled /Volumes/PANDORA/PROJECTS/CodePlus Active 2 Done 3 1 working: kanban-reviewer:T-000003 updated 4m ago" [ref=f3e56] [cursor=pointer]':
+            - /url: /CodePlus
+            - text: CodePlus
+            - generic [ref=f3e57]: T-000003 Gamified home with center play button and mode bottles · T-000004 Untitled
+            - generic [ref=f3e58]: /Volumes/PANDORA/PROJECTS/CodePlus
+            - generic [ref=f3e59]:
+              - generic [ref=f3e60]: Active 2
+              - generic [ref=f3e61]: Done 3
+              - generic [ref=f3e62]: "1 working: kanban-reviewer:T-000003"
+              - generic [ref=f3e63]: updated 4m ago
+          - generic [ref=f3e68]:
+            - link "Open" [ref=f3e69] [cursor=pointer]:
+              - /url: /CodePlus
+            - button "Remove CodePlus" [ref=f3e70]
+  - contentinfo [ref=f3e73]:
+    - link "Terms of use" [ref=f3e74] [cursor=pointer]:
+      - /url: /terms.html

@@ -1,0 +1,70 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - generic [ref=e7]: K
+          - heading "Projects" [level=1] [ref=e8]
+        - button "Add project" [ref=e10]
+    - main [ref=e11]:
+      - region "Overview" [ref=e12]:
+        - generic [ref=e13]:
+          - paragraph [ref=e14]: Projects
+          - paragraph [ref=e15]: "3"
+        - generic [ref=e16]:
+          - paragraph [ref=e17]: Active tasks
+          - paragraph [ref=e18]: "0"
+        - generic [ref=e19]:
+          - paragraph [ref=e20]: Done
+          - paragraph [ref=e21]: "2"
+        - generic [ref=e22]:
+          - paragraph [ref=e23]: Agents busy
+          - paragraph [ref=e24]: "0"
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "multi-agent-kanban-style-test loading board… /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active — Done — idle" [ref=e27] [cursor=pointer]:
+            - /url: /multi-agent-kanban-style-test
+            - text: multi-agent-kanban-style-test
+            - generic [ref=e28]: loading board…
+            - generic [ref=e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+            - generic [ref=e30]:
+              - generic [ref=e31]: Active —
+              - generic [ref=e32]: Done —
+              - generic [ref=e33]: idle
+          - generic [ref=e34]:
+            - link "Open" [ref=e35] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+            - button "Remove multi-agent-kanban-style-test" [ref=e36]
+        - listitem [ref=e39]:
+          - link "Synapse-RAG all tasks done /Volumes/PANDORA/PROJECTS/Synapse-RAG Active 0 Done 1 idle updated 18h ago" [ref=e40] [cursor=pointer]:
+            - /url: /Synapse-RAG
+            - text: Synapse-RAG
+            - generic [ref=e41]: all tasks done
+            - generic [ref=e42]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+            - generic [ref=e43]:
+              - generic [ref=e44]: Active 0
+              - generic [ref=e45]: Done 1
+              - generic [ref=e46]: idle
+              - generic [ref=e47]: updated 18h ago
+          - generic [ref=e50]:
+            - link "Open" [ref=e51] [cursor=pointer]:
+              - /url: /Synapse-RAG
+            - button "Remove Synapse-RAG" [ref=e52]
+        - listitem [ref=e55]:
+          - link "CodePlus all tasks done /Volumes/PANDORA/PROJECTS/CodePlus Active 0 Done 1 idle updated 2m ago" [ref=e56] [cursor=pointer]:
+            - /url: /CodePlus
+            - text: CodePlus
+            - generic [ref=e57]: all tasks done
+            - generic [ref=e58]: /Volumes/PANDORA/PROJECTS/CodePlus
+            - generic [ref=e59]:
+              - generic [ref=e60]: Active 0
+              - generic [ref=e61]: Done 1
+              - generic [ref=e62]: idle
+              - generic [ref=e63]: updated 2m ago
+          - generic [ref=e66]:
+            - link "Open" [ref=e67] [cursor=pointer]:
+              - /url: /CodePlus
+            - button "Remove CodePlus" [ref=e68]
+  - contentinfo [ref=e71]:
+    - link "Terms of use" [ref=e72] [cursor=pointer]:
+      - /url: /terms.html

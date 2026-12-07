@@ -1,0 +1,95 @@
+- generic [ref=f18e1]:
+  - generic [ref=f18e3]:
+    - banner [ref=f18e4]:
+      - generic [ref=f18e5]:
+        - generic [ref=f18e6]:
+          - generic [ref=f18e7]: K
+          - generic [ref=f18e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f18e9]
+            - link "← Projects · Kanban Multi-Agent" [ref=f18e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f18e11]:
+          - generic [ref=f18e12]: 11:22:00 AM
+          - generic [ref=f18e13]: live
+          - 'button "Model: opencode-go/iceman-contribut…" [ref=f18e15]'
+          - 'button "Theme: system (click to change)" [ref=f18e16]'
+          - button "Board legend" [ref=f18e19]
+          - button "Settings" [active] [ref=f18e23]
+          - button "Search tickets" [ref=f18e27]
+          - button "Refresh board" [ref=f18e34]
+    - generic [ref=f18e37]:
+      - generic [ref=f18e38]:
+        - heading "Agents — current work" [level=2] [ref=f18e39]
+        - generic [ref=f18e40]: opencode-go/iceman-contributor-free
+        - generic [ref=f18e41]: updates every 5s
+      - paragraph [ref=f18e42]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f18e43]: 3s
+        - text: · every 5s.
+    - main [ref=f18e44]:
+      - generic [ref=f18e68]: "Read-only: this board is served by another monitor. Queue, steer, add, delete and sync are disabled here."
+      - generic [ref=f18e69]:
+        - generic [ref=f18e70]:
+          - generic [ref=f18e71]:
+            - text: Backlog
+            - generic [ref=f18e72]: "0"
+          - paragraph [ref=f18e74]: empty
+        - generic [ref=f18e75]:
+          - generic [ref=f18e76]:
+            - text: Planned
+            - generic [ref=f18e77]: "0"
+          - paragraph [ref=f18e79]: empty
+        - generic [ref=f18e80]:
+          - generic [ref=f18e81]:
+            - text: Challenged
+            - generic [ref=f18e82]: "0"
+          - paragraph [ref=f18e84]: empty
+        - generic [ref=f18e85]:
+          - generic [ref=f18e86]:
+            - text: In Progress
+            - generic [ref=f18e87]: "0"
+          - paragraph [ref=f18e89]: empty
+        - generic [ref=f18e90]:
+          - generic [ref=f18e91]:
+            - text: Review
+            - generic [ref=f18e92]: "0"
+          - paragraph [ref=f18e94]: empty
+        - generic [ref=f18e95]:
+          - generic [ref=f18e96]:
+            - text: Done
+            - button "View specs.md" [ref=f18e97]
+            - button "Show archived tickets" [ref=f18e100]
+            - generic [ref=f18e103]: "1"
+          - article [ref=f18e105]:
+            - generic [ref=f18e106]: T-9008
+            - heading "Mobile toast task" [level=3] [ref=f18e107]
+            - button "Preview T-9008" [ref=f18e109]
+    - dialog [ref=f18e114]:
+      - generic [ref=f18e115]:
+        - heading "Settings" [level=2] [ref=f18e116]
+        - button "Close settings" [ref=f18e117]
+      - generic [ref=f18e120]:
+        - generic [ref=f18e121]: Toaster dismiss duration
+        - combobox "Toaster dismiss duration" [ref=f18e122]:
+          - option "5s"
+          - option "10s"
+          - option "20s" [selected]
+          - option "30s"
+          - option "60s"
+        - paragraph [ref=f18e123]: Applies to new notifications.
+        - button "Test toaster" [ref=f18e124]
+      - generic [ref=f18e125]:
+        - generic [ref=f18e126]: Auto-delete synced tickets after (days)
+        - spinbutton "Auto-delete synced tickets after (days)" [ref=f18e127]: "90"
+        - paragraph [ref=f18e128]: Synced archived tickets older than this are deleted by the prune sweep (every 30s). 0 disables. Default 90.
+        - button "Save retention" [ref=f18e129]
+      - generic [ref=f18e130]:
+        - generic [ref=f18e131]: Ticket prefix
+        - textbox "Ticket prefix" [ref=f18e132]:
+          - /placeholder: T
+          - text: T
+        - paragraph [ref=f18e133]: Used for new ticket IDs (e.g. BUG-000001). Existing tickets keep their IDs. 1-16 chars, starts with a letter. Default T.
+        - button "Save prefix" [ref=f18e134]
+  - contentinfo [ref=f18e66]:
+    - link "Terms of use" [ref=f18e67] [cursor=pointer]:
+      - /url: /terms.html

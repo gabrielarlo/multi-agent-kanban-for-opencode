@@ -1,0 +1,3 @@
+#!/bin/sh
+# kanban-prune: delete synced archived tickets past retention, every 30s.
+exec /opt/homebrew/bin/python3 /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test/scripts/kanban-prune.py

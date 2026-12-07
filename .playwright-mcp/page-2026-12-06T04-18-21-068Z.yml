@@ -1,0 +1,30 @@
+- main [ref=f46e2]:
+  - paragraph [ref=f46e3]:
+    - link "Back to app" [ref=f46e4] [cursor=pointer]:
+      - /url: /
+  - heading "Terms of Use" [level=1] [ref=f46e5]
+  - paragraph [ref=f46e6]: "Kanban Monitor · Effective date: 2026-12-04 · Draft for review"
+  - paragraph [ref=f46e7]: This is a working draft provided for operational use. Review with legal counsel before relying on it for production or public distribution.
+  - heading "1. Acceptance of Terms" [level=2] [ref=f46e8]
+  - paragraph [ref=f46e9]: By accessing or using Kanban Monitor ("the Service"), you agree to these Terms of Use. If you do not agree, do not use the Service.
+  - heading "2. Use of the Service" [level=2] [ref=f46e10]
+  - paragraph [ref=f46e11]: "You may use the Service for lawful purposes related to managing and monitoring your own projects and tasks. You agree not to:"
+  - list [ref=f46e12]:
+    - listitem [ref=f46e13]: Use the Service in any way that violates applicable laws or regulations.
+    - listitem [ref=f46e14]: Attempt to disrupt, overload, or gain unauthorized access to the Service or its data.
+    - listitem [ref=f46e15]: Use the Service to store or transmit malicious code or unlawful content.
+  - heading "3. Accounts and Responsibilities" [level=2] [ref=f46e16]
+  - paragraph [ref=f46e17]: You are responsible for the activity that occurs through your access to the Service and for maintaining the confidentiality of any credentials or access paths you control. You are responsible for the accuracy of the content and data you submit.
+  - heading "4. Intellectual Property" [level=2] [ref=f46e18]
+  - paragraph [ref=f46e19]: The Service, including its interface, code, and documentation, is owned by its respective owners and protected by applicable intellectual property laws. These Terms do not grant you ownership of the Service. Your data remains yours.
+  - heading "5. Disclaimers" [level=2] [ref=f46e20]
+  - paragraph [ref=f46e21]: The Service is provided "as is" and "as available" without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the Service will be uninterrupted, error-free, or completely secure.
+  - heading "6. Limitation of Liability" [level=2] [ref=f46e22]
+  - paragraph [ref=f46e23]: To the maximum extent permitted by law, the owners and contributors of the Service shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or business opportunities, arising from or related to your use of the Service.
+  - heading "7. Changes to These Terms" [level=2] [ref=f46e24]
+  - paragraph [ref=f46e25]: We may update these Terms from time to time. Updated Terms take effect when posted on this page with a revised effective date. Continued use of the Service after changes means you accept the updated Terms.
+  - heading "8. Contact" [level=2] [ref=f46e26]
+  - paragraph [ref=f46e27]: Questions about these Terms? Contact the project owner or administrator through the channel provided for your deployment.
+  - paragraph [ref=f46e28]:
+    - link "Back to app" [ref=f46e29] [cursor=pointer]:
+      - /url: /

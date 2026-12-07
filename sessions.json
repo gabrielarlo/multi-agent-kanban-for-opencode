@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T07:45:45.814643+00:00",
+  "updated": "2026-12-07T07:42:36.920365+00:00",
   "projects": [
     {
       "id": "opencode",
@@ -7,34 +7,34 @@
       "color": "#5a8ab0",
       "sessions": [
         {
-          "id": "ses_dbee6111dffeyiP4O0aekS8H9Y",
+          "id": "ses_db0d70c34ffevyBhMYx2jRP2RU",
           "icon": "O",
-          "title": "Ollaya workflow test status",
-          "updated": "2026-12-05T07:44:38.468000+00:00"
+          "title": "Spec-kit vs OpenSpec",
+          "updated": "2026-12-07T07:40:05.444000+00:00"
         },
         {
-          "id": "ses_dbee28d11ffewrlgTQTkVraniO",
+          "id": "ses_db0902e6bffeEKn3e7m5T1iYTo",
           "icon": "O",
-          "title": "Review prompt-reviewer enforcement work",
-          "updated": "2026-12-04T12:53:25.685000+00:00"
+          "title": "Review kanban repo uncommitted changes",
+          "updated": "2026-12-07T07:39:00.416000+00:00"
         },
         {
-          "id": "ses_dbf4b6006ffeZaMhJGoKFezbwu",
+          "id": "ses_db21e6404ffeHbu1mjydx66Irk",
           "icon": "O",
-          "title": "Prompt reviewer agent issue",
-          "updated": "2026-12-04T12:04:21.930000+00:00"
+          "title": "laya-typed-decision for Laya MCP",
+          "updated": "2026-12-07T07:30:38.332000+00:00"
         },
         {
-          "id": "ses_dbf4af489ffek7FAcbZs9UVHh5",
+          "id": "ses_db0bdc547ffe6n5Nuc3mA2IzTz",
           "icon": "O",
-          "title": "Test prompt reviewer",
-          "updated": "2026-12-04T10:59:15.986000+00:00"
+          "title": "Review workflow optimization work",
+          "updated": "2026-12-07T06:48:31.687000+00:00"
         },
         {
-          "id": "ses_dbf6c939cffdZ7Qf8IizOLfQqI",
+          "id": "ses_db0c0a641ffeJKRcjevblz0VpZ",
           "icon": "O",
-          "title": "Laya/Jev prompt-scoped review agent",
-          "updated": "2026-12-04T10:41:04.486000+00:00"
+          "title": "Challenge workflow optimization plan",
+          "updated": "2026-12-07T06:45:26.861000+00:00"
         }
       ]
     },
@@ -44,85 +44,72 @@
       "color": "#5a9a7a",
       "sessions": [
         {
-          "id": "ses_dbaf98cbeffe0G6jqSGA5PhK5G",
+          "id": "ses_db08fcc33ffeyHly0QvEAWS9EB",
           "icon": "M",
-          "title": "Add screenshot to README",
-          "updated": "2026-12-05T07:44:36.730000+00:00"
+          "title": "Uncommitted changes review and fixes",
+          "updated": "2026-12-07T07:39:00.300000+00:00"
         },
         {
-          "id": "ses_dbb6130c1ffeyg3qnsv3XYafUY",
+          "id": "ses_db08fa9b0ffe1VamUFLwo9WHnN",
           "icon": "M",
-          "title": "Focus specs on implemented features",
-          "updated": "2026-12-05T07:40:09.391000+00:00"
+          "title": "Review uncommitted changes in multi-agent-kanban-style-test",
+          "updated": "2026-12-07T07:38:47.561000+00:00"
         },
         {
-          "id": "ses_dbb67153effeknKnFrIORyVFug",
+          "id": "ses_db2dc5d57ffeF6ym0Srr7X03Za",
           "icon": "M",
-          "title": "Prevent stuck states",
-          "updated": "2026-12-05T07:40:09.022000+00:00"
+          "title": "Question classification",
+          "updated": "2026-12-07T07:37:55.959000+00:00"
         },
         {
-          "id": "ses_dbe407b15ffed3MIFmezoLi0Ha",
+          "id": "ses_db0f9556affeXyzkrj4sg7BkRN",
           "icon": "M",
-          "title": "Review cards removed from queue",
-          "updated": "2026-12-05T07:40:08.573000+00:00"
+          "title": "kanban auto: kanban-reviewer on KAN-000009",
+          "updated": "2026-12-07T05:43:41.698000+00:00"
         },
         {
-          "id": "ses_dbb2bbb37ffe4qNirCvUIgG4T0",
+          "id": "ses_db0ffc4d3ffeyDeiU3XfHKfQmP",
           "icon": "M",
-          "title": "kanban auto: kanban-editor on T-000118",
-          "updated": "2026-12-05T06:12:42.665000+00:00"
+          "title": "kanban auto: kanban-editor on KAN-000009",
+          "updated": "2026-12-07T05:42:40.969000+00:00"
         }
       ],
       "board": "kanban/board.json"
     },
     {
-      "id": "Synapse-RAG",
-      "name": "Synapse-RAG",
-      "color": "#b0578a",
+      "id": "CodePlus",
+      "name": "CodePlus",
+      "color": "#5a8ab0",
       "sessions": [
         {
-          "id": "ses_dbae182cdffeEI5lW09qwF8dsa",
-          "icon": "S",
-          "title": "README update",
-          "updated": "2026-12-05T07:39:20.110000+00:00"
+          "id": "ses_db6b4072bffeySiX0KROy449P7",
+          "icon": "C",
+          "title": "Question editing and verification flow",
+          "updated": "2026-12-07T07:37:55.434000+00:00"
         },
         {
-          "id": "ses_dbe113ef1ffe9cjwQKUY9HoaoW",
-          "icon": "S",
-          "title": "kanban auto: kanban-reviewer on T-000000",
-          "updated": "2026-12-04T16:43:02.763000+00:00"
+          "id": "ses_db14fb6c6ffeJncV2n3kCbf1o0",
+          "icon": "C",
+          "title": "kanban auto: kanban-editor on T-000025",
+          "updated": "2026-12-07T04:34:01.435000+00:00"
         },
         {
-          "id": "ses_dbe219402ffedMqzGAMnxxqxef",
-          "icon": "S",
-          "title": "kanban auto: kanban-editor on T-000000",
-          "updated": "2026-12-04T16:34:53.429000+00:00"
+          "id": "ses_db1467a41ffeBu51c7vR6eh3kU",
+          "icon": "C",
+          "title": "kanban auto: kanban-editor on T-000025",
+          "updated": "2026-12-07T04:33:58.582000+00:00"
         },
         {
-          "id": "ses_dbe1957f6ffehBlcuHx8b2Jtjt",
-          "icon": "S",
-          "title": "Review T-000000 completion",
-          "updated": "2026-12-04T16:34:46.146000+00:00"
+          "id": "ses_db13d146effeTp8kc8YHPAg2aE",
+          "icon": "C",
+          "title": "kanban auto: kanban-reviewer on T-000025",
+          "updated": "2026-12-07T04:32:04.598000+00:00"
         },
         {
-          "id": "ses_dbe429c77ffeHeu6RNr7CcRa6J",
-          "icon": "S",
-          "title": "kanban auto: kanban-planner on T-000000",
-          "updated": "2026-12-04T15:49:56.562000+00:00"
-        }
-      ]
-    },
-    {
-      "id": "n8n",
-      "name": "n8n",
-      "color": "#b0763a",
-      "sessions": [
-        {
-          "id": "ses_dbef08257ffe6K7d5Zj2SDYIDp",
-          "icon": "N",
-          "title": "n8n Ollama model updates via SSH",
-          "updated": "2026-12-05T06:08:08.982000+00:00"
+          "id": "ses_db158f3e8ffeQQDD3NzcU3fHqm",
+          "icon": "C",
+          "title": "kanban auto: kanban-editor on T-000025",
+          "updated": "2026-12-07T04:29:15.967000+00:00"
         }
       ]
     },
@@ -132,47 +119,10 @@
       "color": "#4a9a8b",
       "sessions": [
         {
-          "id": "ses_dbbdc18f1ffeid9gQbWLaIszeu",
+          "id": "ses_db677a95cffeQnTRhnkN5aHikI",
           "icon": "M",
-          "title": "Saving GGUF files for Ollama",
-          "updated": "2026-12-05T04:48:42.549000+00:00"
-        }
-      ]
-    },
-    {
-      "id": "home",
-      "name": "home",
-      "color": "#b0763a",
-      "sessions": [
-        {
-          "id": "ses_dbb9b8299ffej7qh0AiMPwkXDc",
-          "icon": "H",
-          "title": "Greeting",
-          "updated": "2026-12-05T04:37:13.782000+00:00"
-        },
-        {
-          "id": "ses_dbba9c11affevMs1jaM06Js12o",
-          "icon": "H",
-          "title": "Greeting",
-          "updated": "2026-12-05T04:08:16.756000+00:00"
-        },
-        {
-          "id": "ses_dbbb59b1cffe6YQeGkxUV1nr1w",
-          "icon": "H",
-          "title": "(untitled)",
-          "updated": "2026-12-05T03:42:28.941000+00:00"
-        },
-        {
-          "id": "ses_dbf5c482effeEo2npuv9J4eKkE",
-          "icon": "H",
-          "title": "Plan challenger plugin status",
-          "updated": "2026-12-04T10:46:17.586000+00:00"
-        },
-        {
-          "id": "ses_dbf5aa3c3ffef2jD6v23urt20m",
-          "icon": "H",
-          "title": "Smoke test prompt-reviewer",
-          "updated": "2026-12-04T10:42:18.148000+00:00"
+          "title": "mac-mini-m4 security scan failure",
+          "updated": "2026-12-06T08:33:10.252000+00:00"
         }
       ]
     }

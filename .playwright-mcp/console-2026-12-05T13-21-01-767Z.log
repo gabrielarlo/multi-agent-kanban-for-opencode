@@ -1,0 +1,1 @@
+[      88ms] [ERROR] Failed to load resource: the server responded with a status of 410 (Gone) @ http://localhost:8080/board.html?project=multi-agent-kanban-style-test:0

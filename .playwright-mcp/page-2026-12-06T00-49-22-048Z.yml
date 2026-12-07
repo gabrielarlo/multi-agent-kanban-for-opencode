@@ -1,0 +1,190 @@
+- generic [ref=f9e1]:
+  - generic [ref=f9e3]:
+    - banner [ref=f9e4]:
+      - generic [ref=f9e5]:
+        - generic [ref=f9e6]:
+          - generic [ref=f9e7]: K
+          - generic [ref=f9e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f9e9]
+            - link "← Projects · multi-agent-kanban-style-test" [ref=f9e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f9e11]:
+          - generic [ref=f9e12]: 8:49:21 AM
+          - generic [ref=f9e13]: live
+          - 'button "Model: opencode-go/iceman-contribut…" [ref=f9e67]'
+          - 'button "Theme: system (click to change)" [ref=f9e16]'
+          - button "Board legend" [ref=f9e19]
+          - button "Settings" [active] [ref=f9e23]
+          - button "Search tickets" [ref=f9e27]
+          - button "Add task" [ref=f9e31]
+          - button "Refresh board" [ref=f9e34]
+    - generic [ref=f9e37]:
+      - generic [ref=f9e38]:
+        - heading "Agents — current work" [level=2] [ref=f9e39]
+        - generic [ref=f9e68]: opencode-go/iceman-contributor-free
+        - generic [ref=f9e40]: updates every 5s
+      - paragraph [ref=f9e41]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f9e42]: 2s
+        - text: · every 5s.
+      - generic [ref=f9e69]:
+        - generic [ref=f9e70]:
+          - generic [ref=f9e71]:
+            - generic [ref=f9e72]: P
+            - generic [ref=f9e73]: Planner
+            - generic [ref=f9e74]: T-000121
+          - generic [ref=f9e79]: Picked up T-000121
+        - generic [ref=f9e80]:
+          - generic [ref=f9e81]:
+            - generic [ref=f9e82]: P
+            - generic [ref=f9e83]: Plan Challenger
+            - generic [ref=f9e84]: ● idle
+          - generic [ref=f9e85]: T-000121 run finished
+        - generic [ref=f9e86]:
+          - generic [ref=f9e87]:
+            - generic [ref=f9e88]: E
+            - generic [ref=f9e89]: Editor (Coder)
+            - generic [ref=f9e90]: ● idle
+          - generic [ref=f9e91]: T-000129 run finished
+        - generic [ref=f9e92]:
+          - generic [ref=f9e93]:
+            - generic [ref=f9e94]: R
+            - generic [ref=f9e95]: Reviewer
+            - generic [ref=f9e96]: T-000129
+          - generic [ref=f9e101]: Picked up T-000129
+    - main [ref=f9e43]:
+      - generic [ref=f9e102]:
+        - generic [ref=f9e103]:
+          - generic [ref=f9e104]:
+            - text: Backlog
+            - generic [ref=f9e105]: "1"
+          - article [ref=f9e107]:
+            - generic [ref=f9e108]: T-000130
+            - heading "Untitled" [level=3] [ref=f9e109]
+            - paragraph [ref=f9e110]: In the add task model, the tab is not working. So, from title input tab to goal input, it's working. Goal input to block input, it's working. But from block by input to acceptance criteria, it's not working because it goes to another element. It should be continuous. when pressing the tab.
+            - list [ref=f9e111]:
+              - listitem [ref=f9e112]: · TBD
+            - generic [ref=f9e113]: "Done: (date + outcome, filled on Done)"
+            - generic [ref=f9e114]:
+              - button "Preview T-000130" [ref=f9e115]
+              - button "Delete T-000130" [ref=f9e119]
+              - button "Queued..." [ref=f9e122]
+              - button "Cancel T-000130" [ref=f9e123]
+        - generic [ref=f9e126]:
+          - generic [ref=f9e127]:
+            - text: Planned
+            - generic [ref=f9e128]: "1"
+          - article [ref=f9e130]:
+            - generic [ref=f9e133]: T-000121
+            - heading "Add modal to show the content of sync file" [level=3] [ref=f9e134]
+            - paragraph [ref=f9e135]: add modal to show the content of sync file.
+            - generic "opencode-go/iceman-contributor-free" [ref=f9e136]
+            - list [ref=f9e137]:
+              - listitem [ref=f9e138]: "· A visible icon button (house icon-button style, with tooltip + aria-label) in the board header opens a modal that shows the content of the project's sync file (`specs.md`); existing synced status on Done cards remains visible/unchanged."
+              - listitem [ref=f9e139]: · The icon button is discoverable in the board header action group (alongside existing header controls) so its location is unambiguous; no per-card/archived trigger changes (per latest Steer + challenger).
+              - listitem [ref=f9e140]:
+                - button "+ 5 more" [ref=f9e141]
+            - group [ref=f9e142]:
+              - 'generic "Challenge: revise (auto-sweep): plan is vacuous (pl…" [ref=f9e143] [cursor=pointer]'
+            - group [ref=f9e144]:
+              - 'generic "Implementation: - Added read-only `GET /api/projects/<sl…" [ref=f9e145] [cursor=pointer]'
+            - group [ref=f9e146]:
+              - 'generic "Review: approve · approve (auto-sweep): kanban-style-test/…" [ref=f9e147] [cursor=pointer]'
+              - paragraph [ref=f9e148]: "approve (auto-sweep): kanban-style-test/specs` => 200, keys `[project,path,exists,content]`, `exists=true`, `contentLen=7143`. **Missing tests:** n/a (UI-testable change; endpoint is trivial read-only file read, no unit-logic branch/money/security path requiring a new unit test) **Delegated to:** none Verdict: approve"
+            - generic [ref=f9e149]: "Done: 2026-12-05 auto-approved by kanban-reviewer"
+            - group [ref=f9e150]:
+              - 'generic "Questions: 0 opens ·" [ref=f9e151] [cursor=pointer]'
+            - generic [ref=f9e152]: "Last: challenger · 3/12 · Picked up 16h ago"
+            - generic [ref=f9e153]:
+              - button "Preview T-000121" [ref=f9e154]
+              - button "Delete T-000121" [ref=f9e158]
+              - button "● Processing..." [ref=f9e161]
+              - button "Cancel T-000121" [ref=f9e162]
+        - generic [ref=f9e165]:
+          - generic [ref=f9e166]:
+            - text: Challenged
+            - generic [ref=f9e167]: "0"
+          - paragraph [ref=f9e169]: empty
+        - generic [ref=f9e170]:
+          - generic [ref=f9e171]:
+            - text: In Progress
+            - generic [ref=f9e172]: "0"
+          - paragraph [ref=f9e174]: empty
+        - generic [ref=f9e175]:
+          - generic [ref=f9e176]:
+            - text: Review
+            - generic [ref=f9e177]: "1"
+          - article [ref=f9e179]:
+            - generic [ref=f9e182]: T-000129
+            - heading "Fix notification toaster sound" [level=3] [ref=f9e183]
+            - paragraph [ref=f9e184]: "Fix: Notification toaster has no sound"
+            - generic "opencode-go/iceman-contributor-free" [ref=f9e185]
+            - list [ref=f9e186]:
+              - listitem [ref=f9e187]: · A toast notification (Done transition or new-question, triggered by poll) plays an audible sound when shown after the user has interacted with the page.
+              - listitem [ref=f9e188]: · The "Test toaster" button in Settings produces an audible sound on click (user gesture).
+              - listitem [ref=f9e189]:
+                - button "+ 2 more" [ref=f9e190]
+            - group [ref=f9e191]:
+              - 'generic "Challenge: approve (auto-sweep): Verdict: approve" [ref=f9e192] [cursor=pointer]'
+            - group [ref=f9e193]:
+              - 'generic "Implementation: Steer considered (\"already done, no codi…" [ref=f9e194] [cursor=pointer]'
+            - generic [ref=f9e195]: "Done: (date + outcome, filled on Done)"
+            - generic [ref=f9e196]: "Last: editor · 3/12 · Picked up 11h ago"
+            - generic [ref=f9e197]:
+              - button "Preview T-000129" [ref=f9e198]
+              - button "Delete T-000129" [ref=f9e202]
+              - button "● Processing..." [ref=f9e205]
+              - button "Cancel T-000129" [ref=f9e206]
+        - generic [ref=f9e209]:
+          - generic [ref=f9e210]:
+            - text: Done
+            - button "View specs.md" [ref=f9e211]
+            - button "Show archived tickets" [ref=f9e214]:
+              - generic [ref=f9e217]: "35"
+            - generic [ref=f9e218]: "1"
+          - article [ref=f9e220]:
+            - generic [ref=f9e221]: T-000126
+            - heading "Add blocked-by dependency for backlog tasks" [level=3] [ref=f9e222]
+            - paragraph [ref=f9e223]: Add dependency option for creating a backlog task. For example, this task cannot be processed if the specific ticket is not yet done. Or something like blocked by this ticket, or a related to this ticket.
+            - generic "opencode-go/iceman-contributor-free" [ref=f9e224]
+            - list [ref=f9e225]:
+              - listitem [ref=f9e226]: "· A backlog task can declare one or more blocker tickets via a `Blocked by` field (comma-separated ticket IDs, e.g. `T-000001`)."
+              - listitem [ref=f9e227]: "· Creating a task (API `POST /api/tasks` and the Add task UI) accepts an optional blocked-by value; empty/missing means no dependency."
+              - listitem [ref=f9e228]:
+                - button "+ 8 more" [ref=f9e229]
+            - group [ref=f9e230]:
+              - 'generic "Challenge: approve (auto-sweep): ontract gap found.…" [ref=f9e231] [cursor=pointer]'
+            - group [ref=f9e232]:
+              - 'generic "Implementation: - Already implemented, verified, no chan…" [ref=f9e233] [cursor=pointer]'
+            - group [ref=f9e234]:
+              - 'generic "Review: approve · approve (auto-sweep): session (browser v…" [ref=f9e235] [cursor=pointer]'
+              - paragraph [ref=f9e236]: "approve (auto-sweep): session (browser visual pass was recorded in prior implementation notes at 390x844/1200x900); source+served asset+API/logic checks pass. **Missing tests:** n/a (non-testable change beyond existing unit/harness coverage; scope-matched API/logic checks run). **Delegated to:** none Verdict: approve"
+            - generic [ref=f9e237]: "Done: 2026-12-06 auto-approved by kanban-reviewer"
+            - generic [ref=f9e238]: "Last: reviewer · 2/12 · Picked up 13h ago"
+            - generic [ref=f9e239]:
+              - button "Preview T-000126" [ref=f9e240]
+              - button "Re-run T-000126 from Planned" [ref=f9e244]
+              - button "Sync specs and archive T-000126" [ref=f9e247]
+              - button "Archive T-000126" [ref=f9e251]
+    - dialog [ref=f9e255]:
+      - generic [ref=f9e256]:
+        - heading "Settings" [level=2] [ref=f9e257]
+        - button "Close settings" [ref=f9e258]
+      - generic [ref=f9e261]:
+        - generic [ref=f9e262]: Toaster dismiss duration
+        - combobox "Toaster dismiss duration" [ref=f9e263]:
+          - option "5s"
+          - option "10s"
+          - option "20s" [selected]
+          - option "30s"
+          - option "60s"
+        - paragraph [ref=f9e264]: Applies to new notifications.
+        - button "Test toaster" [ref=f9e265]
+      - generic [ref=f9e266]:
+        - generic [ref=f9e267]: Auto-delete synced tickets after (days)
+        - spinbutton "Auto-delete synced tickets after (days)" [ref=f9e268]: "90"
+        - paragraph [ref=f9e269]: Synced archived tickets older than this are deleted by the prune sweep (every 30s). 0 disables. Default 90.
+        - button "Save retention" [ref=f9e270]
+  - contentinfo [ref=f9e65]:
+    - link "Terms of use" [ref=f9e66] [cursor=pointer]:
+      - /url: /terms.html

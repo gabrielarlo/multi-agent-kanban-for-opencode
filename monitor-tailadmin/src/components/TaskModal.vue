@@ -3,7 +3,7 @@
     <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg dark:bg-slate-900 dark:border dark:border-slate-700 flex flex-col max-h-[90vh]" role="dialog" aria-modal="true" :aria-label="'Preview ' + task.id">
       <div class="flex justify-between items-center gap-2 px-6 pt-6 pb-4 shrink-0">
         <h2 class="text-lg font-semibold truncate min-w-0">{{ task.id }} - {{ task.title }}</h2>
-        <button @click="$emit('close')" aria-label="Close preview" class="shrink-0 text-slate-500 hover:text-slate-800 min-h-[44px] min-w-[32px] px-1.5 py-0 rounded inline-flex items-center justify-center dark:text-slate-400 dark:hover:text-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-500">
+        <button @click="$emit('close')" aria-label="Close preview" title="Close preview" class="shrink-0 text-slate-500 hover:text-slate-800 min-h-[44px] min-w-[32px] px-1.5 py-0 rounded inline-flex items-center justify-center dark:text-slate-400 dark:hover:text-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-500">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path stroke-linecap="round" d="M5 5l10 10M15 5L5 15"/></svg>
         </button>
       </div>
@@ -11,32 +11,43 @@
         <div class="text-sm text-slate-600 mb-3 dark:text-slate-300">{{ task.state }} · {{ task.type || "no type" }}</div>
         <p class="text-sm mb-3 break-words"><span class="font-medium">Goal: </span><span v-if="task.goal">{{ task.goal }}</span><span v-else class="text-slate-400 italic dark:text-slate-500">missing (old card, needs backfill)</span></p>
         <div v-if="task.ownerChain" class="text-xs text-slate-500 mb-3 truncate dark:text-slate-400">Owner chain: {{ task.ownerChain }}</div>
+        <div v-if="task.blockedBy && task.blockedBy.length" class="mb-3 min-w-0">
+          <span v-if="blocked" class="inline-flex items-center rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 text-[11px] font-medium text-rose-700 dark:bg-rose-950/50 dark:border-rose-800 dark:text-rose-300">Blocked</span>
+          <span v-else class="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300">Unblocked</span>
+          <div class="text-xs text-slate-500 mt-1 break-words dark:text-slate-400"><span class="font-medium text-slate-700 dark:text-slate-200">Blocked by:</span> {{ (task.blockedBy || []).join(', ') }}</div>
+        </div>
         <div v-if="task.ac && task.ac.length && task.ac.length <= 4" class="mb-3">
-          <h3 class="text-sm font-medium mb-1">Acceptance criteria ({{ task.ac.length }})</h3>
+          <h3 class="text-sm font-medium mb-1">Acceptance criteria ({{ acDone }}/{{ task.ac.length }})</h3>
           <ul class="text-sm space-y-0.5 break-words">
-            <li v-for="(a, i) in task.ac" :key="i">· {{ a }}</li>
+            <li v-for="(a, i) in task.ac" :key="i" class="flex items-start gap-1.5">
+              <input type="checkbox" :checked="acIsDone(a)" disabled class="shrink-0 mt-0.5 h-3.5 w-3.5 rounded border-slate-300 dark:border-slate-600" />
+              <span :class="acIsDone(a) ? 'line-through text-slate-400 dark:text-slate-500' : ''">{{ acText(a) }}</span>
+            </li>
           </ul>
         </div>
         <details v-if="task.ac && task.ac.length > 4" class="mb-3 text-sm rounded-lg px-2 py-1 border border-slate-200 dark:border-slate-700">
-          <summary class="cursor-pointer truncate font-medium">Acceptance criteria ({{ task.ac.length }}) · {{ truncate(task.ac[0], 40) }}</summary>
+          <summary class="cursor-pointer truncate font-medium">Acceptance criteria ({{ acDone }}/{{ task.ac.length }}) · {{ truncate(acText(task.ac[0]), 40) }}</summary>
           <ul class="space-y-0.5 break-words mt-1">
-            <li v-for="(a, i) in task.ac" :key="i">· {{ a }}</li>
+            <li v-for="(a, i) in task.ac" :key="i" class="flex items-start gap-1.5">
+              <input type="checkbox" :checked="acIsDone(a)" disabled class="shrink-0 mt-0.5 h-3.5 w-3.5 rounded border-slate-300 dark:border-slate-600" />
+              <span :class="acIsDone(a) ? 'line-through text-slate-400 dark:text-slate-500' : ''">{{ acText(a) }}</span>
+            </li>
           </ul>
         </details>
-        <details v-if="task.plan" class="mb-3 text-sm rounded-lg px-2 py-1 border border-slate-200 dark:border-slate-700">
-          <summary class="cursor-pointer truncate font-medium">Plan: {{ preview(task.plan, 80) }}</summary>
+        <details v-if="task.plan" open class="mb-3 text-sm rounded-lg px-2 py-1 border border-slate-200 dark:border-slate-700">
+          <summary class="cursor-pointer font-medium break-words whitespace-normal">Plan: {{ preview(task.plan, 80) }}</summary>
           <p class="whitespace-pre-wrap break-words mt-1 text-slate-700 dark:text-slate-300">{{ task.plan }}</p>
         </details>
-        <details v-if="task.verdict" class="mb-3 text-sm rounded-lg px-2 py-1 border bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-950/50 dark:border-amber-800 dark:text-amber-200">
-          <summary class="cursor-pointer truncate font-medium">Challenger verdict: {{ preview(task.verdict, 70) }}</summary>
+        <details v-if="task.verdict" open class="mb-3 text-sm rounded-lg px-2 py-1 border bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-950/50 dark:border-amber-800 dark:text-amber-200">
+          <summary class="cursor-pointer font-medium break-words whitespace-normal">Challenger verdict: {{ preview(task.verdict, 70) }}</summary>
           <p class="break-words mt-1 whitespace-pre-wrap">{{ task.verdict }}</p>
         </details>
-        <details v-if="task.implNotes" class="mb-3 text-sm rounded-lg px-2 py-1 border border-slate-200 dark:border-slate-700">
-          <summary class="cursor-pointer truncate font-medium">Implementation notes: {{ preview(task.implNotes, 70) }}</summary>
+        <details v-if="task.implNotes" open class="mb-3 text-sm rounded-lg px-2 py-1 border border-slate-200 dark:border-slate-700">
+          <summary class="cursor-pointer font-medium break-words whitespace-normal">Implementation notes: {{ preview(task.implNotes, 70) }}</summary>
           <p class="whitespace-pre-wrap break-words mt-1 text-slate-700 dark:text-slate-300">{{ task.implNotes }}</p>
         </details>
-        <details v-if="task.review" class="mb-3 text-sm rounded-lg px-2 py-1 bg-violet-50 border border-violet-200 text-violet-900 dark:bg-violet-950/50 dark:border-violet-800 dark:text-violet-200">
-          <summary class="cursor-pointer truncate font-medium">Review findings: {{ preview(task.review, 70) }}</summary>
+        <details v-if="task.review" open class="mb-3 text-sm rounded-lg px-2 py-1 bg-violet-50 border border-violet-200 text-violet-900 dark:bg-violet-950/50 dark:border-violet-800 dark:text-violet-200">
+          <summary class="cursor-pointer font-medium break-words whitespace-normal">Review findings: {{ preview(task.review, 70) }}</summary>
           <p class="break-words mt-1 whitespace-pre-wrap">{{ task.review }}</p>
         </details>
         <div v-if="task.done" class="mb-3 text-sm text-green-700 dark:text-green-300">Done: {{ task.done }}</div>
@@ -91,7 +102,10 @@
           </div>
         </div>
       </div>
-      <div v-if="!readonly" class="flex gap-2 px-6 py-4 shrink-0 border-t border-slate-100 dark:border-slate-800">
+      <div v-if="!readonly" class="flex flex-wrap gap-2 px-6 py-4 shrink-0 border-t border-slate-100 dark:border-slate-800">
+        <button v-if="task.state === 'Done'" @click="$emit('rerun', task)" class="border border-indigo-300 text-indigo-700 rounded-lg px-3 text-[13px] leading-none font-medium min-h-[36px] hover:bg-indigo-50 active:bg-indigo-100 transition-colors dark:border-indigo-700 dark:text-indigo-300 dark:hover:bg-indigo-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500" title="Re-run from Planned" :aria-label="'Re-run ' + task.id + ' from Planned'">Re-run</button>
+        <button v-if="task.state === 'Done'" @click="$emit('sync', task)" class="border border-emerald-300 text-emerald-700 rounded-lg px-3 text-[13px] leading-none font-medium min-h-[36px] hover:bg-emerald-50 active:bg-emerald-100 transition-colors dark:border-emerald-700 dark:text-emerald-300 dark:hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500" title="Sync specs & archive" :aria-label="'Sync specs and archive ' + task.id">Sync specs &amp; archive</button>
+        <button v-if="task.state === 'Done'" @click="$emit('archive', task)" class="border border-amber-300 text-amber-700 rounded-lg px-3 text-[13px] leading-none font-medium min-h-[36px] hover:bg-amber-50 active:bg-amber-100 transition-colors dark:border-amber-700 dark:text-amber-300 dark:hover:bg-amber-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500" title="Archive ticket" :aria-label="'Archive ' + task.id">Archive</button>
         <button v-if="task.state !== 'Done'" @click="confirmDelete = true" class="border border-red-300 text-red-600 rounded-lg px-1.5 py-0 min-h-[32px] min-w-[32px] inline-flex items-center justify-center hover:bg-red-50 active:bg-red-100 transition-colors dark:border-red-700 dark:text-red-400 dark:hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-red-500" title="Delete" :aria-label="'Delete ' + task.id">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3.5 h-3.5"><path stroke-linecap="round" d="M6 6l8 8M14 6l-8 8"/></svg>
         </button>
@@ -104,8 +118,9 @@
 
 <script setup>
 import { ref, computed } from "vue";
-const props = defineProps({ task: Object, project: { type: String, default: "" }, readonly: { type: Boolean, default: false } });
-const emit = defineEmits(["close", "run", "cancel", "steer", "delete"]);
+import { acText, acDone as acIsDone } from "../lib/ac";
+const props = defineProps({ task: Object, project: { type: String, default: "" }, readonly: { type: Boolean, default: false }, blocked: { type: Boolean, default: false } });
+const emit = defineEmits(["close", "run", "cancel", "steer", "delete", "rerun", "sync", "archive"]);
 const steerText = ref("");
 const sending = ref(false);
 const label = ref("");
@@ -170,6 +185,7 @@ const canSteer = computed(() => props.task?.state !== "Done");
 const NEXT_AGENT = { Backlog: "kanban-planner", Planned: "kanban-challenger", Challenged: "kanban-editor", "In Progress": "kanban-editor", Review: "kanban-reviewer" };
 const nextAgent = computed(() => (props.task?.trigger ? "" : NEXT_AGENT[props.task?.state] || ""));
 const isQueued = computed(() => !!props.task?.trigger);
+const acDone = computed(() => (props.task?.ac || []).filter(acIsDone).length);
 function truncate(s, n) { return s && s.length > n ? s.slice(0, n) + "…" : s || ""; }
 function preview(s, n) { return truncate((s || "").replace(/\s+/g, " ").trim(), n); }
 async function sendSteer() {

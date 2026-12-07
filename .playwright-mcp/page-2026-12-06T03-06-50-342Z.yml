@@ -1,0 +1,74 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - generic [ref=e7]: K
+          - heading "Projects" [level=1] [ref=e8]
+        - button "Add project" [ref=e10]
+    - main [ref=e11]:
+      - region "Overview" [ref=e12]:
+        - generic [ref=e13]:
+          - paragraph [ref=e14]: Projects
+          - paragraph [ref=e15]: "3"
+        - generic [ref=e16]:
+          - paragraph [ref=e17]: Active tasks
+          - paragraph [ref=e18]: "5"
+        - generic [ref=e19]:
+          - paragraph [ref=e20]: Done
+          - paragraph [ref=e21]: "55"
+        - generic [ref=e22]:
+          - paragraph [ref=e23]: Agents busy
+          - paragraph [ref=e24]: "2"
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - 'link "Kanban Multi-Agent T-000121 Add modal to show the content of sync file · T-000133 Project-list toasters for done tasks and questions /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active 4 Done 40 1 working: kanban-reviewer:T-000133 updated just now" [ref=e27] [cursor=pointer]':
+            - /url: /multi-agent-kanban-style-test
+            - text: Kanban Multi-Agent
+            - generic [ref=e28]: T-000121 Add modal to show the content of sync file · T-000133 Project-list toasters for done tasks and questions
+            - generic [ref=e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+            - generic [ref=e30]:
+              - generic [ref=e31]: Active 4
+              - generic [ref=e32]: Done 40
+              - generic [ref=e33]: "1 working: kanban-reviewer:T-000133"
+              - generic [ref=e34]: updated just now
+          - generic [ref=e39]:
+            - link "Open" [ref=e40] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+            - button "Edit multi-agent-kanban-style-test" [ref=e41]
+            - button "Remove multi-agent-kanban-style-test" [ref=e44]
+        - listitem [ref=e47]:
+          - 'link "Synapse-RAG T-000001 Admin system prompt settings page /Volumes/PANDORA/PROJECTS/Synapse-RAG Active 1 Done 1 1 working: kanban-editor:T-000001 updated just now" [ref=e48] [cursor=pointer]':
+            - /url: /Synapse-RAG
+            - text: Synapse-RAG
+            - generic [ref=e49]: T-000001 Admin system prompt settings page
+            - generic [ref=e50]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+            - generic [ref=e51]:
+              - generic [ref=e52]: Active 1
+              - generic [ref=e53]: Done 1
+              - generic [ref=e54]: "1 working: kanban-editor:T-000001"
+              - generic [ref=e55]: updated just now
+          - generic [ref=e59]:
+            - link "Open" [ref=e60] [cursor=pointer]:
+              - /url: /Synapse-RAG
+            - button "Edit Synapse-RAG" [ref=e61]
+            - button "Remove Synapse-RAG" [ref=e64]
+        - listitem [ref=e67]:
+          - link "CodePulse all tasks done /Volumes/PANDORA/PROJECTS/CodePlus Active 0 Done 14 idle updated just now" [ref=e68] [cursor=pointer]:
+            - /url: /CodePlus
+            - text: CodePulse
+            - generic [ref=e69]: all tasks done
+            - generic [ref=e70]: /Volumes/PANDORA/PROJECTS/CodePlus
+            - generic [ref=e71]:
+              - generic [ref=e72]: Active 0
+              - generic [ref=e73]: Done 14
+              - generic [ref=e74]: idle
+              - generic [ref=e75]: updated just now
+          - generic [ref=e78]:
+            - link "Open" [ref=e79] [cursor=pointer]:
+              - /url: /CodePlus
+            - button "Edit CodePlus" [ref=e80]
+            - button "Remove CodePlus" [ref=e83]
+  - contentinfo [ref=e86]:
+    - link "Terms of use" [ref=e87] [cursor=pointer]:
+      - /url: /terms.html

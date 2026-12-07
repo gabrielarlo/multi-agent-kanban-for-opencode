@@ -1,0 +1,86 @@
+- generic [ref=f13e1]:
+  - generic [ref=f13e3]:
+    - banner [ref=f13e4]:
+      - generic [ref=f13e5]:
+        - generic [ref=f13e6]:
+          - generic [ref=f13e7]: K
+          - heading "Projects" [level=1] [ref=f13e8]
+        - button "Add project" [ref=f13e10]
+    - main [ref=f13e11]:
+      - region "Overview" [ref=f13e12]:
+        - generic [ref=f13e13]:
+          - paragraph [ref=f13e14]: Projects
+          - paragraph [ref=f13e15]: "3"
+        - generic [ref=f13e16]:
+          - paragraph [ref=f13e17]: Active tasks
+          - paragraph [ref=f13e18]: "6"
+        - generic [ref=f13e19]:
+          - paragraph [ref=f13e20]: Done
+          - paragraph [ref=f13e21]: "54"
+        - generic [ref=f13e22]:
+          - paragraph [ref=f13e23]: Agents busy
+          - paragraph [ref=f13e24]: "1"
+      - list [ref=f13e25]:
+        - listitem [ref=f13e26]:
+          - 'link "multi-agent-kanban-style-test T-000121 Add modal to show the content of sync file · T-000132 Add project edit on list page /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active 5 Done 39 1 working: kanban-editor:T-000132 updated just now" [ref=f13e76] [cursor=pointer]':
+            - /url: /multi-agent-kanban-style-test
+            - text: multi-agent-kanban-style-test
+            - generic [ref=f13e28]: T-000121 Add modal to show the content of sync file · T-000132 Add project edit on list page
+            - generic [ref=f13e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+            - generic [ref=f13e30]:
+              - generic [ref=f13e31]: Active 5
+              - generic [ref=f13e32]: Done 39
+              - generic [ref=f13e77]: "1 working: kanban-editor:T-000132"
+              - generic [ref=f13e78]: updated just now
+          - generic [ref=f13e34]:
+            - link "Open" [ref=f13e35] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+            - button "Edit multi-agent-kanban-style-test" [active] [ref=f13e36]
+            - button "Remove multi-agent-kanban-style-test" [ref=f13e39]
+        - listitem [ref=f13e42]:
+          - link "Synapse-RAG T-000001 Admin system prompt settings page /Volumes/PANDORA/PROJECTS/Synapse-RAG Active 1 Done 1 idle updated 1m ago" [ref=f13e84] [cursor=pointer]:
+            - /url: /Synapse-RAG
+            - text: Synapse-RAG
+            - generic [ref=f13e44]: T-000001 Admin system prompt settings page
+            - generic [ref=f13e45]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+            - generic [ref=f13e46]:
+              - generic [ref=f13e47]: Active 1
+              - generic [ref=f13e48]: Done 1
+              - generic [ref=f13e49]: idle
+              - generic [ref=f13e85]: updated 1m ago
+          - generic [ref=f13e50]:
+            - link "Open" [ref=f13e51] [cursor=pointer]:
+              - /url: /Synapse-RAG
+            - button "Edit Synapse-RAG" [ref=f13e52]
+            - button "Remove Synapse-RAG" [ref=f13e55]
+        - listitem [ref=f13e58]:
+          - link "CodePlus all tasks done /Volumes/PANDORA/PROJECTS/CodePlus Active 0 Done 14 idle updated 1m ago" [ref=f13e89] [cursor=pointer]:
+            - /url: /CodePlus
+            - text: CodePlus
+            - generic [ref=f13e60]: all tasks done
+            - generic [ref=f13e61]: /Volumes/PANDORA/PROJECTS/CodePlus
+            - generic [ref=f13e62]:
+              - generic [ref=f13e63]: Active 0
+              - generic [ref=f13e64]: Done 14
+              - generic [ref=f13e65]: idle
+              - generic [ref=f13e90]: updated 1m ago
+          - generic [ref=f13e66]:
+            - link "Open" [ref=f13e67] [cursor=pointer]:
+              - /url: /CodePlus
+            - button "Edit CodePlus" [ref=f13e68]
+            - button "Remove CodePlus" [ref=f13e71]
+    - dialog "Edit project" [ref=f13e94]:
+      - generic [ref=f13e95]:
+        - heading "Edit project" [level=2] [ref=f13e96]
+        - button "Close edit dialog" [ref=f13e97]
+      - paragraph [ref=f13e100]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+      - paragraph [ref=f13e101]: "Id (read-only): multi-agent-kanban-style-test"
+      - generic [ref=f13e102]: Name
+      - textbox "Name" [ref=f13e103]: multi-agent-kanban-style-test
+      - generic [ref=f13e104]: Description (optional)
+      - textbox "Description (optional)" [ref=f13e105]:
+        - /placeholder: What is this project?
+      - button "Save changes" [ref=f13e106]
+  - contentinfo [ref=f13e74]:
+    - link "Terms of use" [ref=f13e75] [cursor=pointer]:
+      - /url: /terms.html

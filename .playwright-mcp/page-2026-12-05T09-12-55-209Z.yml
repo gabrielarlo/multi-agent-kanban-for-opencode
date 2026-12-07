@@ -1,0 +1,56 @@
+- generic [active] [ref=f14e1]:
+  - generic [ref=f14e3]:
+    - banner [ref=f14e4]:
+      - generic [ref=f14e5]:
+        - generic [ref=f14e6]:
+          - generic [ref=f14e7]: K
+          - heading "Projects" [level=1] [ref=f14e8]
+        - button "Add project" [ref=f14e10]
+    - main [ref=f14e11]:
+      - region "Overview" [ref=f14e12]:
+        - generic [ref=f14e13]:
+          - paragraph [ref=f14e14]: Projects
+          - paragraph [ref=f14e15]: "2"
+        - generic [ref=f14e16]:
+          - paragraph [ref=f14e17]: Active tasks
+          - paragraph [ref=f14e18]: "4"
+        - generic [ref=f14e19]:
+          - paragraph [ref=f14e20]: Done
+          - paragraph [ref=f14e21]: "28"
+        - generic [ref=f14e22]:
+          - paragraph [ref=f14e23]: Agents busy
+          - paragraph [ref=f14e24]: "1"
+      - list [ref=f14e25]:
+        - listitem [ref=f14e26]:
+          - 'link "multi-agent-kanban-style-test T-000119 Make the toaster auto dismissed after 20s · T-000120 Add helper/legend modal like what is sync feature /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active 4 Done 27 1 working: kanban-reviewer:T-000119 updated just now" [ref=f14e27] [cursor=pointer]':
+            - /url: /multi-agent-kanban-style-test
+            - text: multi-agent-kanban-style-test
+            - generic [ref=f14e28]: T-000119 Make the toaster auto dismissed after 20s · T-000120 Add helper/legend modal like what is sync feature
+            - generic [ref=f14e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+            - generic [ref=f14e30]:
+              - generic [ref=f14e31]: Active 4
+              - generic [ref=f14e32]: Done 27
+              - generic [ref=f14e33]: "1 working: kanban-reviewer:T-000119"
+              - generic [ref=f14e34]: updated just now
+          - generic [ref=f14e39]:
+            - link "Open" [ref=f14e40] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+            - button "Remove multi-agent-kanban-style-test" [ref=f14e41]
+        - listitem [ref=f14e44]:
+          - link "Synapse-RAG all tasks done /Volumes/PANDORA/PROJECTS/Synapse-RAG Active 0 Done 1 idle updated 16h ago" [ref=f14e45] [cursor=pointer]:
+            - /url: /Synapse-RAG
+            - text: Synapse-RAG
+            - generic [ref=f14e46]: all tasks done
+            - generic [ref=f14e47]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+            - generic [ref=f14e48]:
+              - generic [ref=f14e49]: Active 0
+              - generic [ref=f14e50]: Done 1
+              - generic [ref=f14e51]: idle
+              - generic [ref=f14e52]: updated 16h ago
+          - generic [ref=f14e55]:
+            - link "Open" [ref=f14e56] [cursor=pointer]:
+              - /url: /Synapse-RAG
+            - button "Remove Synapse-RAG" [ref=f14e57]
+  - contentinfo [ref=f14e60]:
+    - link "Terms of use" [ref=f14e61] [cursor=pointer]:
+      - /url: /terms.html

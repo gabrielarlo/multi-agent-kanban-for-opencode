@@ -1,0 +1,154 @@
+- generic [ref=f8e1]:
+  - generic [ref=f8e3]:
+    - banner [ref=f8e4]:
+      - generic [ref=f8e5]:
+        - generic [ref=f8e6]:
+          - generic [ref=f8e7]: K
+          - generic [ref=f8e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f8e9]
+            - link "← Projects · Kanban Multi-Agent" [ref=f8e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f8e11]:
+          - generic [ref=f8e12]: 7:43:01 AM
+          - generic [ref=f8e13]: live
+          - 'button "Model: opencode-go/subq-savant-1.4-…" [ref=f8e15]'
+          - 'button "Theme: system (click to change)" [ref=f8e16]'
+          - button "Board legend" [ref=f8e19]
+          - button "Settings" [ref=f8e23]
+          - button "Search tickets" [ref=f8e27]
+          - button "Add task" [ref=f8e31]
+          - button "Refresh board" [ref=f8e34]
+    - generic [ref=f8e37]:
+      - generic [ref=f8e38]:
+        - heading "Agents — current work" [level=2] [ref=f8e39]
+        - generic [ref=f8e40]: opencode-go/subq-savant-1.4-free
+        - generic [ref=f8e41]: updates every 5s
+        - button "Hide agents" [expanded] [ref=f8e42]
+      - paragraph [ref=f8e45]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f8e46]: 4s
+        - text: · every 5s.
+      - generic [ref=f8e71]:
+        - generic [ref=f8e72]:
+          - generic [ref=f8e73]:
+            - generic [ref=f8e74]: P
+            - generic [ref=f8e75]: Planner
+            - generic [ref=f8e76]: ● idle
+          - generic [ref=f8e77]: KAN-000008 run finished
+        - generic [ref=f8e78]:
+          - generic [ref=f8e79]:
+            - generic [ref=f8e80]: P
+            - generic [ref=f8e81]: Plan Challenger
+            - generic [ref=f8e82]: ● idle
+          - generic [ref=f8e83]: KAN-000008 run finished
+        - generic [ref=f8e84]:
+          - generic [ref=f8e85]:
+            - generic [ref=f8e86]: E
+            - generic [ref=f8e87]: Editor (Coder)
+            - generic [ref=f8e88]: KAN-000008
+          - generic [ref=f8e93]: Picked up KAN-000008
+        - generic [ref=f8e94]:
+          - generic [ref=f8e95]:
+            - generic [ref=f8e96]: R
+            - generic [ref=f8e97]: Reviewer
+            - generic [ref=f8e98]: ● idle
+          - generic [ref=f8e99]: KAN-000006 run finished
+    - main [ref=f8e47]:
+      - generic [ref=f8e100]:
+        - generic [ref=f8e101]:
+          - generic [ref=f8e102]:
+            - text: Backlog
+            - generic [ref=f8e103]: "0"
+          - paragraph [ref=f8e105]: empty
+        - generic [ref=f8e106]:
+          - generic [ref=f8e107]:
+            - text: Planned
+            - generic [ref=f8e108]: "0"
+          - paragraph [ref=f8e110]: empty
+        - generic [ref=f8e111]:
+          - generic [ref=f8e112]:
+            - text: Challenged
+            - generic [ref=f8e113]: "0"
+          - paragraph [ref=f8e115]: empty
+        - generic [ref=f8e116]:
+          - generic [ref=f8e117]:
+            - text: In Progress
+            - generic [ref=f8e118]: "1"
+          - article [ref=f8e120]:
+            - generic [ref=f8e123]: KAN-000008
+            - heading "Make the UI mobile friendly, focus on UX" [level=3] [ref=f8e124]
+            - paragraph [ref=f8e125]: make this mobile friendly focus on ui/ux
+            - generic "opencode-go/subq-savant-1.4-free" [ref=f8e126]
+            - generic [ref=f8e127]:
+              - generic [ref=f8e128]: 0/11 AC
+              - list [ref=f8e129]:
+                - listitem [ref=f8e130]:
+                  - checkbox [disabled] [ref=f8e131]
+                  - generic [ref=f8e132]: "Board page has no horizontal scroll at 390x844 and 1200x900 (`document.documentElement.scrollWidth === clientWidth`)"
+                - listitem [ref=f8e133]:
+                  - checkbox [disabled] [ref=f8e134]
+                  - generic [ref=f8e135]: Projects page has no horizontal scroll at both viewports
+                - listitem [ref=f8e136]:
+                  - button "+ 9 more" [ref=f8e137]
+            - group [ref=f8e138]:
+              - 'generic "Challenge: approve (auto-sweep): must-fix items can…" [ref=f8e139] [cursor=pointer]'
+            - generic [ref=f8e140]: "Done: (date + outcome, filled on Done)"
+            - generic [ref=f8e141]: "Last: challenger · 7/12 · Picked up 16m ago"
+            - generic [ref=f8e142]:
+              - button "Preview KAN-000008" [active] [ref=f8e143]
+              - button "Delete KAN-000008" [ref=f8e147]
+              - button "● Processing..." [ref=f8e150]
+              - button "Cancel KAN-000008" [ref=f8e151]
+        - generic [ref=f8e154]:
+          - generic [ref=f8e155]:
+            - text: Review
+            - generic [ref=f8e156]: "0"
+          - paragraph [ref=f8e158]: empty
+        - generic [ref=f8e159]:
+          - generic [ref=f8e160]:
+            - text: Done
+            - button "View specs.md" [ref=f8e161]
+            - button "Show archived tickets" [ref=f8e164]:
+              - generic [ref=f8e167]: "52"
+            - generic [ref=f8e168]: "0"
+          - paragraph [ref=f8e170]: empty
+    - dialog "Preview KAN-000008" [ref=f8e212]:
+      - generic [ref=f8e213]:
+        - heading "KAN-000008 - Make the UI mobile friendly, focus on UX" [level=2] [ref=f8e214]
+        - button "Close preview" [ref=f8e215]
+      - generic [ref=f8e218]:
+        - generic [ref=f8e219]: In Progress · FEAT
+        - paragraph [ref=f8e220]: "Goal: make this mobile friendly focus on ui/ux"
+        - group [ref=f8e221]:
+          - generic "Acceptance criteria (0/11) · Board page has no horizontal scroll at 3…" [ref=f8e222] [cursor=pointer]
+        - group [ref=f8e223]:
+          - 'generic "Plan: no code written. No `- Steer:` lines on the card. - Challenger verdict is again …" [ref=f8e224] [cursor=pointer]'
+          - paragraph [ref=f8e225]: "no code written. No `- Steer:` lines on the card. - Challenger verdict is again truncated on the card; only the tail is legible: \"sync-dist.mjs:21-31). So skip the manual bump: run `npm run build`, assert the new `kanban-vN` in `sw.js`, then `docker compose up --build -d` and curl-grep the served bytes. A pre-bump would just be bumped twice. No questions needed; all four are resolvable from the repo.\" - Must-fix (legible) -> RESOLVED: no manual `sw.js` pre-bump. Verified in repo: `monitor-tailadmin/package.json:8` runs `vite build && node scripts/sync-dist.mjs`, and `scripts/sync-dist.mjs:21-31` auto-increments `kanban-vN` in `sw.js`. Step 7 now: `npm run build` -> assert the bumped `kanban-vN` in `sw.js` (read before/after) -> `docker compose up --build -d` -> curl 200 + grep served bytes for the change. - Unstated must-fix items: the verdict names \"all four\" but three are cut off. I address the legible one; if the other three were distinct, the challenger must restate them verbatim on the card. All previously planned AC work stands unchanged (AC map: 1-2 -> steps 1-3 + 8; 3 -> step 6; 4 -> steps 2-3; 5 -> steps 2-3; 6-7 -> step 4; 8-9 -> step 6; 10 -> step 7; 11 -> step 8). - Shared responsive checklist (Board + Projects): `w-full sm:w-auto` header actions; `flex-col gap-2 sm:flex-row` filter rows; `md:hidden` card list + `hidden md:block` table; `min-h-[44px]` controls (icon buttons keep house `px-1.5 py-0 min-h-[24px] min-w-[32px]`); `truncate`/`min-w-0` for long titles/IDs; sticky bars opaque + `max-h-[70vh] overflow-y-auto`. - 1. Audit Board.vue and Projects.vue at 390px against the shared checklist; reuse KAN-000004's collapsible agents card. - 2. Apply the shared checklist to Board.vue (header actions, filters, cards, sticky bars). - 3. Apply the same checklist to Projects.vue (notifications aside stacks below the list; project card controls full-width, 44px). - 4. TaskModal.vue + ToastStack.vue: modal body-only scroll (`max-h` + `overflow-y-auto`), footer wraps, toast stack viewport-bounded, dismiss >=44px. - 5. Shared styles (`src/assets/main.css`/`style.css`): only what Tailwind cannot express; no duplicated per-page CSS. - 6. Accessibility: aria-label + tooltip on every icon-only button, visible focus rings, logical tab order, keyboard walkthrough of every control. - 7. Ship: `npm run build` -> assert bumped `kanban-vN` in `sw.js` -> `docker compose up --build -d` -> curl 200 + grep served bytes for the change. - 8. Browser verification (browser MCP first, Playwright fallback) at 390x844 and 1200x900: `scrollWidth === clientWidth` on both pages, cards on mobile, tables on desktop; cite command + result. - Files to touch: monitor-tailadmin/src/views/Board.vue, Projects.vue, components/TaskModal.vue, ToastStack.vue, src/assets/main.css (or style.css), Dockerfile (only if new static file). `sw.js` changes only via the build. - Risks: stale PWA cache hiding changes; long task titles/IDs causing overflow; sticky layout regressions; dark-mode contrast. - Out of scope: new features, backend/API changes, agent prompt changes, redoing the KAN-000004 agents-bar collapse."
+        - group [ref=f8e226]:
+          - 'generic "Challenger verdict: approve (auto-sweep): must-fix items can be restated because the prior…" [ref=f8e227] [cursor=pointer]'
+          - paragraph [ref=f8e228]: "approve (auto-sweep): must-fix items can be restated because the prior verdict text is truncated on the card; the plan addresses everything derivable from the Goal and ACs, and every claim I could check held. Challenger runs = 2 on the card, so this is not a cap escalation. Questions to ask user: none Verdict: approve"
+        - generic [ref=f8e229]: "Done: (date + outcome, filled on Done)"
+        - generic [ref=f8e230]:
+          - generic [ref=f8e231]:
+            - term [ref=f8e232]: "Model:"
+            - definition [ref=f8e233]: opencode-go/subq-savant-1.4-free
+          - generic [ref=f8e234]:
+            - term [ref=f8e235]: "Last:"
+            - definition [ref=f8e236]: challenger · 7/12
+          - generic [ref=f8e237]:
+            - term [ref=f8e238]: "Picked up:"
+            - definition [ref=f8e239]: 2026-12-06T23:26:56.300192+00:00 by kanban-planner
+          - generic [ref=f8e240]:
+            - term [ref=f8e241]: "Updated:"
+            - definition [ref=f8e242]: 2026-12-06T23:26:48.753973+00:00
+          - generic [ref=f8e243]:
+            - term [ref=f8e244]: "Trigger:"
+            - definition [ref=f8e245]: kanban-editor
+        - group [ref=f8e246]:
+          - generic "Steer input" [ref=f8e247] [cursor=pointer]
+      - generic [ref=f8e248]:
+        - button "Delete KAN-000008" [ref=f8e249]
+        - button "Cancel" [ref=f8e252]
+  - contentinfo [ref=f8e69]:
+    - link "Terms of use" [ref=f8e70] [cursor=pointer]:
+      - /url: /terms.html

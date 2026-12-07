@@ -8,8 +8,8 @@ from datetime import datetime, timezone
 from typing import Optional
 
 
-def check_deletable(state, confirm=True):
-    if state == "Done":
+def check_deletable(state, confirm=True, archived=False):
+    if state == "Done" and not archived:
         raise ValueError("cannot delete a Done ticket")
     if not confirm:
         raise ValueError("confirmation required")
@@ -120,7 +120,7 @@ class TicketStore:
         for key in ("ac", "questions", "timeline", "steerHistory"):
             v = c.get(key, [])
             if isinstance(v, list):
-                parts.extend(str(a) for a in v if a)
+                parts.extend(str(a.get("text", "") if isinstance(a, dict) else a) for a in v if a)
             elif v:
                 parts.append(str(v))
         extra = str(c.get("body", "") or "")
@@ -147,7 +147,7 @@ class TicketStore:
     def _fts_query(query):
         # Quote tokens so user input is treated as literals, not FTS syntax.
         # Drop single-char tokens (e.g. the "T" in "T-000113"): the fast
-        # path covers id lookup, and "T" alone only adds noise.
+        # path covers id lookup, and a lone prefix only adds noise.
         tokens = [t for t in re.findall(r"[A-Za-z0-9_]+", query or "") if len(t) > 1]
         if not tokens:
             tokens = re.findall(r"[A-Za-z0-9_]+", query or "")
@@ -163,7 +163,7 @@ class TicketStore:
         seen = set()
         out = []
         # Fast path: ticket-id prefix (handles hyphens FTS splits on).
-        m = re.search(r"[A-Za-z]-?\d{1,8}", q)
+        m = re.search(r"[A-Za-z][A-Za-z0-9]*-?\d{1,8}", q)
         if m:
             digits = re.sub(r"\D", "", m.group(0))
             first = q.lower().split()[0].lower()

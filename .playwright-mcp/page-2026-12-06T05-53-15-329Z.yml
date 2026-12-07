@@ -1,0 +1,91 @@
+- generic [active] [ref=f8e1]:
+  - generic [ref=f8e3]:
+    - banner [ref=f8e4]:
+      - generic [ref=f8e5]:
+        - generic [ref=f8e6]:
+          - generic [ref=f8e7]: K
+          - heading "Projects" [level=1] [ref=f8e8]
+        - button "Add project" [ref=f8e10]
+    - generic [ref=f8e11]:
+      - main [ref=f8e12]:
+        - region "Overview" [ref=f8e13]:
+          - generic [ref=f8e14]:
+            - paragraph [ref=f8e15]: Projects
+            - paragraph [ref=f8e16]: "3"
+          - generic [ref=f8e17]:
+            - paragraph [ref=f8e18]: Active tasks
+            - paragraph [ref=f8e19]: "0"
+          - generic [ref=f8e20]:
+            - paragraph [ref=f8e21]: Done
+            - paragraph [ref=f8e22]: "0"
+          - generic [ref=f8e23]:
+            - paragraph [ref=f8e24]: Agents busy
+            - paragraph [ref=f8e25]: "0"
+        - list [ref=f8e26]:
+          - listitem [ref=f8e27]:
+            - link "Kanban Multi-Agent loading board… /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active — Done — idle" [ref=f8e28] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+              - text: Kanban Multi-Agent
+              - generic [ref=f8e29]: loading board…
+              - generic [ref=f8e30]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+              - generic [ref=f8e31]:
+                - generic [ref=f8e32]: Active —
+                - generic [ref=f8e33]: Done —
+                - generic [ref=f8e34]: idle
+            - generic [ref=f8e35]:
+              - link "Open" [ref=f8e36] [cursor=pointer]:
+                - /url: /multi-agent-kanban-style-test
+              - button "Edit multi-agent-kanban-style-test" [ref=f8e37]
+              - button "Remove multi-agent-kanban-style-test" [ref=f8e40]
+          - listitem [ref=f8e43]:
+            - link "Synapse-RAG loading board… /Volumes/PANDORA/PROJECTS/Synapse-RAG Active — Done — idle" [ref=f8e44] [cursor=pointer]:
+              - /url: /Synapse-RAG
+              - text: Synapse-RAG
+              - generic [ref=f8e45]: loading board…
+              - generic [ref=f8e46]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+              - generic [ref=f8e47]:
+                - generic [ref=f8e48]: Active —
+                - generic [ref=f8e49]: Done —
+                - generic [ref=f8e50]: idle
+            - generic [ref=f8e51]:
+              - link "Open" [ref=f8e52] [cursor=pointer]:
+                - /url: /Synapse-RAG
+              - button "Edit Synapse-RAG" [ref=f8e53]
+              - button "Remove Synapse-RAG" [ref=f8e56]
+          - listitem [ref=f8e59]:
+            - link "CodePulse loading board… /Volumes/PANDORA/PROJECTS/CodePlus Active — Done — idle" [ref=f8e60] [cursor=pointer]:
+              - /url: /CodePlus
+              - text: CodePulse
+              - generic [ref=f8e61]: loading board…
+              - generic [ref=f8e62]: /Volumes/PANDORA/PROJECTS/CodePlus
+              - generic [ref=f8e63]:
+                - generic [ref=f8e64]: Active —
+                - generic [ref=f8e65]: Done —
+                - generic [ref=f8e66]: idle
+            - generic [ref=f8e67]:
+              - link "Open" [ref=f8e68] [cursor=pointer]:
+                - /url: /CodePlus
+              - button "Edit CodePlus" [ref=f8e69]
+              - button "Remove CodePlus" [ref=f8e72]
+      - complementary [ref=f8e75]:
+        - heading "Today's notifications" [level=2] [ref=f8e76]
+        - list [ref=f8e77]:
+          - listitem [ref=f8e78]:
+            - button "KAN-000003 Done Kanban Multi-Agent Projects list page uses full viewport width 1:47 PM" [ref=f8e79]:
+              - generic [ref=f8e80]:
+                - generic [ref=f8e81]: KAN-000003
+                - generic [ref=f8e82]: Done
+                - generic [ref=f8e83]: Kanban Multi-Agent
+              - generic [ref=f8e84]: Projects list page uses full viewport width
+              - generic [ref=f8e85]: 1:47 PM
+          - listitem [ref=f8e86]:
+            - button "T-42 Done Kanban Multi-Agent Checked ticket 12:57 PM" [ref=f8e87]:
+              - generic [ref=f8e88]:
+                - generic [ref=f8e89]: T-42
+                - generic [ref=f8e90]: Done
+                - generic [ref=f8e91]: Kanban Multi-Agent
+              - generic [ref=f8e92]: Checked ticket
+              - generic [ref=f8e93]: 12:57 PM
+  - contentinfo [ref=f8e94]:
+    - link "Terms of use" [ref=f8e95] [cursor=pointer]:
+      - /url: /terms.html

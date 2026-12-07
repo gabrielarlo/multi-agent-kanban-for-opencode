@@ -1,0 +1,3 @@
+- contentinfo [ref=e2]:
+  - link "Terms of use" [ref=e3] [cursor=pointer]:
+    - /url: /terms.html

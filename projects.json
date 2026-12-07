@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-04T14:13:28.364015+00:00",
+  "updated": "2026-12-06T03:06:12.901875+00:00",
   "projects": [
     {
       "id": "multi-agent-kanban-style-test",
-      "name": "multi-agent-kanban-style-test",
+      "name": "Kanban Multi-Agent",
       "description": "",
       "directory": "/Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test",
       "board": "kanban/board.json"
@@ -14,6 +14,12 @@
       "description": "",
       "directory": "/Volumes/PANDORA/PROJECTS/Synapse-RAG",
       "board": "kanban/board.json"
+    },
+    {
+      "id": "CodePlus",
+      "name": "CodePulse",
+      "description": "",
+      "directory": "/Volumes/PANDORA/PROJECTS/CodePlus"
     }
   ]
 }

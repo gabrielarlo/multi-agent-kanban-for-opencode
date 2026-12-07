@@ -1,0 +1,72 @@
+- generic [active] [ref=f54e1]:
+  - generic [ref=f54e3]:
+    - banner [ref=f54e4]:
+      - generic [ref=f54e5]:
+        - generic [ref=f54e6]:
+          - generic [ref=f54e7]: K
+          - heading "Projects" [level=1] [ref=f54e8]
+        - button "Add project" [ref=f54e10]
+    - main [ref=f54e11]:
+      - region "Overview" [ref=f54e12]:
+        - generic [ref=f54e13]:
+          - paragraph [ref=f54e14]: Projects
+          - paragraph [ref=f54e15]: "3"
+        - generic [ref=f54e16]:
+          - paragraph [ref=f54e17]: Active tasks
+          - paragraph [ref=f54e18]: "1"
+        - generic [ref=f54e19]:
+          - paragraph [ref=f54e20]: Done
+          - paragraph [ref=f54e21]: "3"
+        - generic [ref=f54e22]:
+          - paragraph [ref=f54e23]: Agents busy
+          - paragraph [ref=f54e24]: "1"
+      - list [ref=f54e25]:
+        - listitem [ref=f54e26]:
+          - link "Kanban Multi-Agent loading board… /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active — Done — idle" [ref=f54e27] [cursor=pointer]:
+            - /url: /multi-agent-kanban-style-test
+            - text: Kanban Multi-Agent
+            - generic [ref=f54e28]: loading board…
+            - generic [ref=f54e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+            - generic [ref=f54e30]:
+              - generic [ref=f54e31]: Active —
+              - generic [ref=f54e32]: Done —
+              - generic [ref=f54e33]: idle
+          - generic [ref=f54e34]:
+            - link "Open" [ref=f54e35] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+            - button "Edit multi-agent-kanban-style-test" [ref=f54e36]
+            - button "Remove multi-agent-kanban-style-test" [ref=f54e39]
+        - listitem [ref=f54e42]:
+          - 'link "Synapse-RAG SRAG-000001 Expand system prompt textarea to fill available space /Volumes/PANDORA/PROJECTS/Synapse-RAG Active 1 Done 3 1 working: kanban-challenger:SRAG-000001 updated just now" [ref=f54e43] [cursor=pointer]':
+            - /url: /Synapse-RAG
+            - text: Synapse-RAG
+            - generic [ref=f54e44]: SRAG-000001 Expand system prompt textarea to fill available space
+            - generic [ref=f54e45]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+            - generic [ref=f54e46]:
+              - generic [ref=f54e47]: Active 1
+              - generic [ref=f54e48]: Done 3
+              - generic [ref=f54e49]: "1 working: kanban-challenger:SRAG-000001"
+              - generic [ref=f54e50]: updated just now
+          - generic [ref=f54e54]:
+            - link "Open" [ref=f54e55] [cursor=pointer]:
+              - /url: /Synapse-RAG
+            - button "Edit Synapse-RAG" [ref=f54e56]
+            - button "Remove Synapse-RAG" [ref=f54e59]
+        - listitem [ref=f54e62]:
+          - link "CodePulse loading board… /Volumes/PANDORA/PROJECTS/CodePlus Active — Done — idle" [ref=f54e63] [cursor=pointer]:
+            - /url: /CodePlus
+            - text: CodePulse
+            - generic [ref=f54e64]: loading board…
+            - generic [ref=f54e65]: /Volumes/PANDORA/PROJECTS/CodePlus
+            - generic [ref=f54e66]:
+              - generic [ref=f54e67]: Active —
+              - generic [ref=f54e68]: Done —
+              - generic [ref=f54e69]: idle
+          - generic [ref=f54e70]:
+            - link "Open" [ref=f54e71] [cursor=pointer]:
+              - /url: /CodePlus
+            - button "Edit CodePlus" [ref=f54e72]
+            - button "Remove CodePlus" [ref=f54e75]
+  - contentinfo [ref=f54e78]:
+    - link "Terms of use" [ref=f54e79] [cursor=pointer]:
+      - /url: /terms.html

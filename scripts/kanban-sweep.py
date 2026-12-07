@@ -39,7 +39,7 @@ def read_card(path):
             return 0
 
     base = os.path.basename(path)
-    m = re.match(r"(T-\d+)", base)
+    m = re.match(r"([A-Za-z][A-Za-z0-9]*-\d+)", base)
     verdict = field("Challenger verdict")
     review = field("Review findings")
     asked, answered, in_q, in_a = set(), set(), False, False
@@ -49,8 +49,12 @@ def read_card(path):
         if re.match(r"^-\s*Answers:", line):
             in_q, in_a = False, True; continue
         if in_q:
-            m2 = re.match(r"\s*-\s*\[(Q\d+)\]", line)
-            if m2: asked.add(m2.group(1))
+            m2 = re.match(r"\s*-\s*\[(Q\d+)\]\s*(.+)$", line)
+            # Only real questions ("?" or explicit options/type) count as asked;
+            # notes in the Questions section must not pause the card.
+            if m2 and (m2.group(2).rstrip().endswith("?")
+                       or "| Options:" in m2.group(2) or "| Type:" in m2.group(2)):
+                asked.add(m2.group(1))
             elif line.strip() and not line.startswith(" "): in_q = False
         elif in_a:
             m2 = re.match(r"\s*-\s*\[(Q\d+)\]", line)
@@ -70,6 +74,8 @@ def read_card(path):
         qts = None
     if qts is not None and str(qts) == "nan":
         qts = None
+    raw_bb = field("Blocked by")
+    blocked_by = [p.strip() for p in raw_bb.split(",") if p.strip()] if raw_bb else []
     return {"id": m.group(1) if m else base, "file": base,
             "state": field("State") or "Backlog",
             "trigger": field("Trigger") or None,
@@ -81,7 +87,40 @@ def read_card(path):
             "plannerRuns": num("Planner runs"),
             "challengerRuns": num("Challenger runs"),
             "autoRounds": num("Auto rounds"),
+            "blockedBy": blocked_by,
             "title": (re.search(r"^#\s+(.+)$", text, re.M) or [None, ""])[1]}
+
+
+def _task_file(kanban_dir, bid):
+    matches = glob.glob(os.path.join(kanban_dir, "%s-*.md" % bid))
+    if matches:
+        return matches[0]
+    m = re.fullmatch(r"([A-Za-z][A-Za-z0-9]*)-(\d+)", bid)
+    if not m:
+        return None
+    prefix, n = m.group(1).upper(), int(m.group(2))
+    for p in glob.glob(os.path.join(kanban_dir, "*-*.md")):
+        mm = re.match(r"([A-Za-z][A-Za-z0-9]*)-(\d+)-", os.path.basename(p))
+        if mm and mm.group(1).upper() == prefix and int(mm.group(2)) == n:
+            return p
+    return None
+
+
+def blockers_satisfied(kanban_dir, ids):
+    for bid in ids:
+        path = _task_file(kanban_dir, bid)
+        if not path:
+            return False
+        try:
+            with open(path) as f:
+                text = f.read()
+        except OSError:
+            return False
+        m = re.search(r"(?m)^-\s*State:[ \t]*(.*)$", text)
+        state = m.group(1).strip() if m else ""
+        if state != "Done":
+            return False
+    return True
 
 
 def set_trigger_line(path, agent):
@@ -106,7 +145,8 @@ def set_trigger_line(path, agent):
 
 def main():
     cards = []
-    for p in sorted(glob.glob(os.path.join(KANBAN, "T-*.md"))):
+    for p in sorted(p for p in glob.glob(os.path.join(KANBAN, "*.md"))
+                    if re.match(r"[A-Za-z][A-Za-z0-9]*-\d+", os.path.basename(p))):
         try:
             # Repair: a Review card with no trigger is not queued; re-queue reviewer.
             with open(p) as _f:
@@ -167,6 +207,8 @@ def main():
             continue
         if c["pending"] and not c["timedOut"]:
             continue  # fresh questions: agent skips for now, stays queued
+        if c.get("blockedBy") and not blockers_satisfied(KANBAN, c["blockedBy"]):
+            continue  # blocked: leave queued until all blockers Done
         emit({"action": "run", "agent": c["trigger"],
               "task": c["id"], "file": c["file"]})
     if not batch:

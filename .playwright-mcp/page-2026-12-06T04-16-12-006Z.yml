@@ -1,0 +1,14 @@
+- generic [active] [ref=f42e1]:
+  - generic [ref=f42e3]:
+    - banner [ref=f42e4]:
+      - generic [ref=f42e5]:
+        - generic [ref=f42e6]:
+          - generic [ref=f42e7]: K
+          - heading "Projects" [level=1] [ref=f42e8]
+        - button "Add project" [ref=f42e10]
+    - main [ref=f42e11]:
+      - paragraph [ref=f42e12]: Loading...
+      - paragraph [ref=f42e13]: No projects registered yet. Add one to get started.
+  - contentinfo [ref=f42e14]:
+    - link "Terms of use" [ref=f42e15] [cursor=pointer]:
+      - /url: /terms.html

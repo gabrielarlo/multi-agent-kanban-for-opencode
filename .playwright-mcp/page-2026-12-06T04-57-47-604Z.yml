@@ -1,0 +1,201 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e3]:
+    - banner [ref=f3e4]:
+      - generic [ref=f3e5]:
+        - generic [ref=f3e6]:
+          - generic [ref=f3e7]: K
+          - generic [ref=f3e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f3e9]
+            - link "← Projects · Kanban Multi-Agent" [ref=f3e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f3e11]:
+          - generic [ref=f3e12]: 12:57:47 PM
+          - generic [ref=f3e13]: live
+          - 'button "Model: opencode-go/subq-savant-1.4-…" [ref=f3e15]'
+          - 'button "Theme: system (click to change)" [ref=f3e16]'
+          - button "Board legend" [ref=f3e19]
+          - button "Settings" [ref=f3e23]
+          - button "Search tickets" [ref=f3e27]
+          - button "Add task" [ref=f3e31]
+          - button "Refresh board" [ref=f3e34]
+    - generic [ref=f3e37]:
+      - generic [ref=f3e38]:
+        - heading "Agents — current work" [level=2] [ref=f3e39]
+        - generic [ref=f3e40]: opencode-go/subq-savant-1.4-free
+        - generic [ref=f3e41]: updates every 5s
+      - paragraph [ref=f3e42]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f3e43]: 3s
+        - text: · every 5s.
+      - generic [ref=f3e44]:
+        - generic [ref=f3e45]:
+          - generic [ref=f3e46]:
+            - generic [ref=f3e47]: P
+            - generic [ref=f3e48]: Planner
+            - generic [ref=f3e49]: ● idle
+          - generic [ref=f3e50]: KAN-000002 run finished
+        - generic [ref=f3e51]:
+          - generic [ref=f3e52]:
+            - generic [ref=f3e53]: P
+            - generic [ref=f3e54]: Plan Challenger
+            - generic [ref=f3e55]: ● idle
+          - generic [ref=f3e56]: KAN-000002 run finished
+        - generic [ref=f3e57]:
+          - generic [ref=f3e58]:
+            - generic [ref=f3e59]: E
+            - generic [ref=f3e60]: Editor (Coder)
+            - generic [ref=f3e61]: ● idle
+          - generic [ref=f3e62]: KAN-000002 run finished
+        - generic [ref=f3e63]:
+          - generic [ref=f3e64]:
+            - generic [ref=f3e65]: R
+            - generic [ref=f3e66]: Reviewer
+            - generic [ref=f3e67]: KAN-000002
+          - generic [ref=f3e72]: Picked up KAN-000002
+    - main [ref=f3e73]:
+      - generic [ref=f3e74]:
+        - generic [ref=f3e75]:
+          - generic [ref=f3e76]:
+            - text: Backlog
+            - generic [ref=f3e77]: "0"
+          - paragraph [ref=f3e79]: empty
+        - generic [ref=f3e80]:
+          - generic [ref=f3e81]:
+            - text: Planned
+            - generic [ref=f3e82]: "0"
+          - paragraph [ref=f3e84]: empty
+        - generic [ref=f3e85]:
+          - generic [ref=f3e86]:
+            - text: Challenged
+            - generic [ref=f3e87]: "0"
+          - paragraph [ref=f3e89]: empty
+        - generic [ref=f3e90]:
+          - generic [ref=f3e91]:
+            - text: In Progress
+            - generic [ref=f3e92]: "0"
+          - paragraph [ref=f3e94]: empty
+        - generic [ref=f3e95]:
+          - generic [ref=f3e96]:
+            - text: Review
+            - generic [ref=f3e97]: "1"
+          - article [ref=f3e99]:
+            - generic [ref=f3e102]: KAN-000002
+            - 'heading "Projects page: today''s notifications history" [level=3] [ref=f3e103]'
+            - paragraph [ref=f3e104]: on projects list page, add todays notifications history on the right. when clicked opened a new tab then open that specific ticket
+            - generic "opencode-go/subq-savant-1.4-free" [ref=f3e105]
+            - list [ref=f3e106]:
+              - listitem [ref=f3e107]: "· Projects list page (`/`) shows a \"Today's notifications\" panel on the right at desktop width, stacked below the project list on mobile (no horizontal scroll at 390px)."
+              - listitem [ref=f3e108]: · Panel lists today's notification events only (Done / New question / Needs human), newest first, each with task id, title, project name, kind label and time; older days are pruned.
+              - listitem [ref=f3e109]:
+                - button "+ 6 more" [ref=f3e110]
+            - group [ref=f3e111]:
+              - 'generic "Challenge: approve (auto-sweep): kind, label, proje…" [ref=f3e112] [cursor=pointer]'
+            - group [ref=f3e113]:
+              - 'generic "Implementation: Implemented per plan. Added `monitor-tai…" [ref=f3e114] [cursor=pointer]'
+            - generic [ref=f3e115]: "Done: (date + outcome, filled on Done)"
+            - generic [ref=f3e116]: "Last: editor · 6/12 · Picked up 15m ago"
+            - generic [ref=f3e117]:
+              - button "Preview KAN-000002" [ref=f3e118]
+              - button "Delete KAN-000002" [ref=f3e122]
+              - button "● Processing..." [ref=f3e125]
+              - button "Cancel KAN-000002" [ref=f3e126]
+        - generic [ref=f3e129]:
+          - generic [ref=f3e130]:
+            - text: Done
+            - button "View specs.md" [ref=f3e131]
+            - button "Show archived tickets" [ref=f3e134]:
+              - generic [ref=f3e137]: "44"
+            - generic [ref=f3e138]: "2"
+          - generic [ref=f3e139]:
+            - article [ref=f3e140]:
+              - generic [ref=f3e141]: KAN-000001
+              - heading "Favorite model pinned to top of model list" [level=3] [ref=f3e142]
+              - paragraph [ref=f3e143]: When the model is on favorite, there should be a book for the favorite model on the top of the list models.
+              - generic "opencode-go/subq-savant-1.4-free" [ref=f3e144]
+              - generic [ref=f3e145]: Planner -> Challenger -> Editor -> Reviewer
+              - list [ref=f3e146]:
+                - listitem [ref=f3e147]: · Favorited models appear above non-favorites in the model picker list.
+                - listitem [ref=f3e148]: · Toggling favorite/unfavorite reorders the list immediately without a reload.
+                - listitem [ref=f3e149]:
+                  - button "+ 3 more" [ref=f3e150]
+              - group [ref=f3e151]:
+                - 'generic "Challenge: approve (auto-sweep): — the verify-only …" [ref=f3e152] [cursor=pointer]'
+              - group [ref=f3e153]:
+                - 'generic "Implementation: - Specs read: specs.md absent, openspec …" [ref=f3e154] [cursor=pointer]'
+              - group [ref=f3e155]:
+                - 'generic "Review: approve · approve (auto-sweep): level; the optiona…" [ref=f3e156] [cursor=pointer]'
+                - paragraph [ref=f3e157]: "approve (auto-sweep): level; the optional vitest case was skipped with a stated reason (mounting Board.vue is heavier than the browser check), which is acceptable. **Delegated to:** none. The board move to Done and the `kanban/DONE.md` append are applied by the verdict script from the line below. Verdict: approve"
+              - generic [ref=f3e158]: "Done: 2026-12-06 auto-approved by kanban-reviewer"
+              - generic [ref=f3e159]: "Last: reviewer · 6/12 · Picked up 34m ago"
+              - generic [ref=f3e160]:
+                - button "Preview KAN-000001" [ref=f3e161]
+                - button "Re-run KAN-000001 from Planned" [ref=f3e165]
+                - button "Sync specs and archive KAN-000001" [ref=f3e168]
+                - button "Archive KAN-000001" [ref=f3e172]
+            - article [ref=f3e175]:
+              - generic [ref=f3e176]: T-000136
+              - heading "Favorite option for selected model" [level=3] [ref=f3e177]
+              - paragraph [ref=f3e178]: Add favorite option for selected model. Also can be removed.
+              - generic "opencode-go/subq-savant-1.4-free" [ref=f3e179]
+              - list [ref=f3e180]:
+                - listitem [ref=f3e181]: · In the model picker dialog, each model row has a favorite toggle (star) control; the selected model can be favorited.
+                - listitem [ref=f3e182]: · Toggling a favorited model removes it from favorites (toggle off) using the same control.
+                - listitem [ref=f3e183]:
+                  - button "+ 3 more" [ref=f3e184]
+              - group [ref=f3e185]:
+                - 'generic "Challenge: approve (auto-sweep): competing plan for…" [ref=f3e186] [cursor=pointer]'
+              - group [ref=f3e187]:
+                - 'generic "Implementation: - Already-implemented check: `grep -ri \"…" [ref=f3e188] [cursor=pointer]'
+              - group [ref=f3e189]:
+                - 'generic "Review: approve · approve (auto-sweep): the editor, and th…" [ref=f3e190] [cursor=pointer]'
+                - paragraph [ref=f3e191]: "approve (auto-sweep): the editor, and the equivalent behavior was verified live against the served API instead. Missing tests: n/a as a blocker: the change is covered by the editor's cited `Ran 11 tests ... OK` / full suite `Ran 92 tests ... OK` plus my live API and browser checks. Delegated to: none. Verdict: approve"
+              - generic [ref=f3e192]: "Done: 2026-12-06 auto-approved by kanban-reviewer"
+              - generic [ref=f3e193]: "Last: reviewer · 7/12 · Picked up 1h ago"
+              - generic [ref=f3e194]:
+                - button "Preview T-000136" [ref=f3e195]
+                - button "Re-run T-000136 from Planned" [ref=f3e199]
+                - button "Sync specs and archive T-000136" [ref=f3e202]
+                - button "Archive T-000136" [ref=f3e206]
+    - dialog "Preview KAN-000002" [ref=f3e210]:
+      - generic [ref=f3e211]:
+        - 'heading "KAN-000002 - Projects page: today''s notifications history" [level=2] [ref=f3e212]'
+        - button "Close preview" [ref=f3e213]
+      - generic [ref=f3e216]:
+        - generic [ref=f3e217]: Review · FEAT
+        - paragraph [ref=f3e218]: "Goal: on projects list page, add todays notifications history on the right. when clicked opened a new tab then open that specific ticket"
+        - group [ref=f3e219]:
+          - 'generic "Acceptance criteria (8) · Projects list page (`/`) shows a \"Today''…" [ref=f3e220] [cursor=pointer]'
+        - group [ref=f3e221]:
+          - 'generic "Plan: - Goal: on projects list page, add todays notifications history on the right. wh…" [ref=f3e222] [cursor=pointer]'
+          - paragraph [ref=f3e223]: "- Goal: on projects list page, add todays notifications history on the right. when clicked opened a new tab then open that specific ticket - Revision 2: addresses each challenger must-fix item: (a) AC2/AC3 mapped explicitly below; (b) archived-id contradiction and `?task` lifecycle resolved as one-shot + param cleared (AC5); (c) AC6 accessibility mapped (heading, list semantics, 44px, focus ring); (d) `sw.js` CACHE bump moved to step 0 and verification greps the served bundle, not `/` (AC8). - Type triage: Laya `decide` -> FEAT, confidence 0.7533 (>=0.60, accepted). [LAYA] 0.75 - Title auto-filled from Goal: Projects page: today's notifications history - Specs read: specs.md present, openspec present, skill none - Assumption (decided, no question asked): \"today's notifications history\" = a client-side record of the events the monitor already turns into toasts (Done / New question / Needs human), persisted per day in localStorage on the projects page. Durable server-side history and cross-device sync are NOT requested, so they are out of scope. - Existing pieces to reuse: `Projects.vue#loadBoards()` already emits per-project events with `projectId`; `useToasts.js#createSeenTracker()` already detects transitions; `Board.vue` has `selected` + `TaskModal`; route `/:projectSlug`."
+        - group [ref=f3e224]:
+          - 'generic "Challenger verdict: approve (auto-sweep): kind, label, projectId }`, `useToasts.js:60` `cr…" [ref=f3e225] [cursor=pointer]'
+          - paragraph [ref=f3e226]: "approve (auto-sweep): kind, label, projectId }`, `useToasts.js:60` `createSeenTracker()`, `Board.vue:159` `TaskModal` + `selected` ref (line 498), and the `/:projectSlug` route in `router/index.ts`. No AC is left without a mapped step, and no step lacks a verifiable outcome. Questions to ask user: none Verdict: approve"
+        - group [ref=f3e227]:
+          - 'generic "Implementation notes: Implemented per plan. Added `monitor-tailadmin/src/composables/useNoti…" [ref=f3e228] [cursor=pointer]'
+          - paragraph [ref=f3e229]: "Implemented per plan. Added `monitor-tailadmin/src/composables/useNotifications.js` (day-scoped localStorage bucket `kanban-notifications:<YYYY-MM-DD>`, `record`, `pruneToToday`, `ticketUrl`, MAX_ENTRIES=200, try/catch storage access with window.localStorage fallback). Wired `monitor-tailadmin/src/views/Projects.vue`: records every toast event (Done / New question / Needs human), prunes on each poll, and renders a right-hand `<aside aria-labelledby>` panel with `<ul>/<li>` entries as 44px buttons that `window.open(ticketUrl(...), \"_blank\", \"noopener\")`; empty state included; layout is `lg:grid-cols-[minmax(0,1fr)_20rem]`, stacked on mobile. Added one-shot `?task` deep link in `monitor-tailadmin/src/views/Board.vue` (selects the loaded ticket, clears the param, ignores unknown/archived ids). Bumped `sw.js` CACHE (build's sync-dist final value `kanban-v163`). Added `monitor-tailadmin/src/composables/__tests__/useNotifications.spec.ts`. Check evidence: `cd monitor-tailadmin && npx vitest run` -> Test Files 4 passed, Tests 15 passed. `npm run build` -> vite build OK (dist/assets/index-ugcmYSVm.js). `docker compose up --build -d` then `curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/` -> 200; `curl -s http://localhost:8080/sw.js | grep kanban-v` -> kanban-v163; served bundle `assets/index-ugcmYSVm.js` contains \"Today's notifications\" and \"kanban-notifications:\"; `docker compose ps` -> Up (healthy). Mobile 390px check not run in this headless session (no browser MCP available here) -> reviewer should verify scrollWidth === clientWidth at 390px."
+        - generic [ref=f3e230]: "Done: (date + outcome, filled on Done)"
+        - generic [ref=f3e231]:
+          - generic [ref=f3e232]:
+            - term [ref=f3e233]: "Model:"
+            - definition [ref=f3e234]: opencode-go/subq-savant-1.4-free
+          - generic [ref=f3e235]:
+            - term [ref=f3e236]: "Last:"
+            - definition [ref=f3e237]: editor · 6/12
+          - generic [ref=f3e238]:
+            - term [ref=f3e239]: "Picked up:"
+            - definition [ref=f3e240]: 2026-12-06T04:42:37.678634+00:00 by kanban-planner
+          - generic [ref=f3e241]:
+            - term [ref=f3e242]: "Updated:"
+            - definition [ref=f3e243]: 2026-12-06T04:39:05.764181+00:00
+          - generic [ref=f3e244]:
+            - term [ref=f3e245]: "Trigger:"
+            - definition [ref=f3e246]: kanban-reviewer
+        - group [ref=f3e247]:
+          - generic "Steer input" [ref=f3e248] [cursor=pointer]
+      - generic [ref=f3e249]:
+        - button "Delete KAN-000002" [ref=f3e250]
+        - button "Cancel" [ref=f3e253]
+  - contentinfo [ref=f3e254]:
+    - link "Terms of use" [ref=f3e255] [cursor=pointer]:
+      - /url: /terms.html

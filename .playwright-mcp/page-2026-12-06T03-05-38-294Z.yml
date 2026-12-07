@@ -1,0 +1,198 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e110]:
+    - banner [ref=e111]:
+      - generic [ref=e112]:
+        - generic [ref=e113]:
+          - generic [ref=e114]: K
+          - generic [ref=e115]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=e116]
+            - link "← Projects · multi-agent-kanban-style-test" [ref=e117] [cursor=pointer]:
+              - /url: /
+        - generic [ref=e118]:
+          - generic [ref=e119]: 11:05:38 AM
+          - generic [ref=e120]: live
+          - 'button "Model: opencode-go/subq-savant-1.4-…" [ref=e122]'
+          - 'button "Theme: system (click to change)" [ref=e123]'
+          - button "Board legend" [ref=e126]
+          - button "Settings" [ref=e130]
+          - button "Search tickets" [ref=e134]
+          - button "Add task" [ref=e138]
+          - button "Refresh board" [ref=e141]
+    - generic [ref=e144]:
+      - generic [ref=e145]:
+        - heading "Agents — current work" [level=2] [ref=e146]
+        - generic [ref=e147]: opencode-go/subq-savant-1.4-free
+        - generic [ref=e148]: updates every 5s
+      - paragraph [ref=e149]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=e150]: 2s
+        - text: · every 5s.
+      - generic [ref=e151]:
+        - generic [ref=e152]:
+          - generic [ref=e153]:
+            - generic [ref=e154]: P
+            - generic [ref=e155]: Planner
+            - generic [ref=e156]: ● idle
+          - generic [ref=e157]: T-000134 run finished
+        - generic [ref=e158]:
+          - generic [ref=e159]:
+            - generic [ref=e160]: P
+            - generic [ref=e161]: Plan Challenger
+            - generic [ref=e162]: ● idle
+          - generic [ref=e163]: T-000121 run finished
+        - generic [ref=e164]:
+          - generic [ref=e165]:
+            - generic [ref=e166]: E
+            - generic [ref=e167]: Editor (Coder)
+            - generic [ref=e168]: T-000133
+          - generic [ref=e173]: Picked up T-000133
+        - generic [ref=e174]:
+          - generic [ref=e175]:
+            - generic [ref=e176]: R
+            - generic [ref=e177]: Reviewer
+            - generic [ref=e178]: ● idle
+          - generic [ref=e179]: T-000132 run finished
+    - main [ref=e180]:
+      - generic [ref=e181]:
+        - generic [ref=e182]:
+          - generic [ref=e183]:
+            - text: Backlog
+            - generic [ref=e184]: "0"
+          - paragraph [ref=e186]: empty
+        - generic [ref=e187]:
+          - generic [ref=e188]:
+            - text: Planned
+            - generic [ref=e189]: "3"
+          - generic [ref=e190]:
+            - article [ref=e191]:
+              - generic [ref=e192]: T-000121
+              - heading "Add modal to show the content of sync file" [level=3] [ref=e193]
+              - paragraph [ref=e194]: add modal to show the content of sync file.
+              - generic "opencode-go/subq-savant-1.4-free" [ref=e195]
+              - list [ref=e196]:
+                - listitem [ref=e197]: "· A visible icon button (house icon-button style, with tooltip + aria-label) in the board header opens a modal that shows the content of the project's sync file (`specs.md`); existing synced status on Done cards remains visible/unchanged."
+                - listitem [ref=e198]: · The icon button is discoverable in the board header action group (alongside existing header controls) so its location is unambiguous; no per-card/archived trigger changes (per latest Steer + challenger).
+                - listitem [ref=e199]:
+                  - button "+ 5 more" [ref=e200]
+              - group [ref=e201]:
+                - 'generic "Challenge: revise (auto-sweep): plan is vacuous (pl…" [ref=e202] [cursor=pointer]'
+              - group [ref=e203]:
+                - 'generic "Implementation: - Added read-only `GET /api/projects/<sl…" [ref=e204] [cursor=pointer]'
+              - group [ref=e205]:
+                - 'generic "Review: approve · approve (auto-sweep): kanban-style-test/…" [ref=e206] [cursor=pointer]'
+                - paragraph [ref=e207]: "approve (auto-sweep): kanban-style-test/specs` => 200, keys `[project,path,exists,content]`, `exists=true`, `contentLen=7143`. **Missing tests:** n/a (UI-testable change; endpoint is trivial read-only file read, no unit-logic branch/money/security path requiring a new unit test) **Delegated to:** none Verdict: approve"
+              - generic [ref=e208]: "Done: 2026-12-05 auto-approved by kanban-reviewer"
+              - group [ref=e209]:
+                - 'generic "Questions: 0 opens ·" [ref=e210] [cursor=pointer]'
+              - generic [ref=e211]: "Last: challenger · 10/12 · Picked up 18h ago"
+              - generic [ref=e212]:
+                - button "Preview T-000121" [ref=e213]
+                - button "Delete T-000121" [ref=e217]
+                - button "Queued..." [ref=e220]
+                - button "Cancel T-000121" [ref=e221]
+            - article [ref=e224]:
+              - generic [ref=e225]: T-000134
+              - heading "Configurable ticket ID prefix" [level=3] [ref=e226]
+              - paragraph [ref=e227]: "Add settings for the prefix of the ticket instead of just T. So, but by default, it is T. ex: <PREFIX>-000000"
+              - generic "opencode-go/subq-savant-1.4-free" [ref=e228]
+              - generic [ref=e229]: Planner -> Challenger -> Editor -> Reviewer
+              - list [ref=e230]:
+                - listitem [ref=e231]: "· `kanban/settings.json` supports `ticketPrefix` (string, default `\"T\"`). GET `/api/settings` returns it; POST `/api/settings` accepts optional `ticketPrefix` and persists it while preserving existing `syncedRetentionDays`/`deletedArchived` behavior. Invalid prefix is rejected with 400 (must be 1-16 chars, start with a letter, alphanumeric only; normalized to uppercase)."
+                - listitem [ref=e232]: "· New ticket creation uses the configured prefix in `<PREFIX>-000000` format (6-digit zero-padded). Default remains `T-000000` when unset/legacy settings file has no `ticketPrefix`."
+                - listitem [ref=e233]:
+                  - button "+ 4 more" [ref=e234]
+              - group [ref=e235]:
+                - 'generic "Challenge: revise (auto-sweep): so the editor does …" [ref=e236] [cursor=pointer]'
+              - generic [ref=e237]: "Done: (date + outcome, filled on Done)"
+              - generic [ref=e238]: "Last: planner · 3/12 · Picked up 21m ago"
+              - generic [ref=e239]:
+                - button "Preview T-000134" [ref=e240]
+                - button "Delete T-000134" [ref=e244]
+                - button "Queued..." [ref=e247]
+                - button "Cancel T-000134" [ref=e248]
+            - article [ref=e251]:
+              - generic [ref=e252]: T-000135
+              - heading "Toaster for tickets that need human" [level=3] [ref=e253]
+              - paragraph [ref=e254]: Add toaster for a ticket that needs human, especially those hit the round of twelve over twelve.
+              - generic "opencode-go/subq-savant-1.4-free" [ref=e255]
+              - list [ref=e256]:
+                - listitem [ref=e257]: "· A toast appears when a ticket becomes \"needs human\": Auto rounds reaches 12/12 (the round-of-twelve case), or the ticket is put on Hold for the owning agent."
+                - listitem [ref=e258]: · The toast shows the ticket id, title and project, is dismissible, and auto-dismisses after the configured Toaster duration.
+                - listitem [ref=e259]:
+                  - button "+ 5 more" [ref=e260]
+              - group [ref=e261]:
+                - 'generic "Challenge: revise (auto-sweep): the ship checklist …" [ref=e262] [cursor=pointer]'
+              - generic [ref=e263]: "Done: (date + outcome, filled on Done)"
+              - generic [ref=e264]: "Last: challenger · 2/12 · Picked up 15m ago"
+              - generic [ref=e265]:
+                - button "Preview T-000135" [ref=e266]
+                - button "Delete T-000135" [ref=e270]
+                - button "Queued..." [ref=e273]
+                - button "Cancel T-000135" [ref=e274]
+        - generic [ref=e277]:
+          - generic [ref=e278]:
+            - text: Challenged
+            - generic [ref=e279]: "0"
+          - paragraph [ref=e281]: empty
+        - generic [ref=e282]:
+          - generic [ref=e283]:
+            - text: In Progress
+            - generic [ref=e284]: "1"
+          - article [ref=e286]:
+            - generic [ref=e289]: T-000133
+            - heading "Project-list toasters for done tasks and questions" [level=3] [ref=e290]
+            - paragraph [ref=e291]: Include toaster for completed or done tasks and also toaster for agent questions on project list page, which should be not project scope but a global scope for the existing project that needs that toaster.
+            - generic "opencode-go/subq-savant-1.4-free" [ref=e292]
+            - list [ref=e293]:
+              - listitem [ref=e294]: "· On the project list page (`/`), a global fixed-position toast region shows a toast when any registered project's task transitions to Done (detected during board polling), including the project name and task id/title."
+              - listitem [ref=e295]: · On the project list page, a global fixed-position toast region shows a toast when any registered project's task gains a new unanswered agent question (detected during board polling), including the project name and task id/title.
+              - listitem [ref=e296]:
+                - button "+ 5 more" [ref=e297]
+            - group [ref=e298]:
+              - 'generic "Challenge: approve (auto-sweep): that poll\" must th…" [ref=e299] [cursor=pointer]'
+            - generic [ref=e300]: "Done: (date + outcome, filled on Done)"
+            - generic [ref=e301]: "Last: challenger · 5/12 · Picked up 27m ago"
+            - generic [ref=e302]:
+              - button "Preview T-000133" [ref=e303]
+              - button "Delete T-000133" [ref=e307]
+              - button "● Processing..." [ref=e310]
+              - button "Cancel T-000133" [ref=e311]
+        - generic [ref=e314]:
+          - generic [ref=e315]:
+            - text: Review
+            - generic [ref=e316]: "0"
+          - paragraph [ref=e318]: empty
+        - generic [ref=e319]:
+          - generic [ref=e320]:
+            - text: Done
+            - button "View specs.md" [ref=e321]
+            - button "Show archived tickets" [ref=e324]:
+              - generic [ref=e327]: "39"
+            - generic [ref=e328]: "1"
+          - article [ref=e330]:
+            - generic [ref=e331]: T-000132
+            - heading "Add project edit on list page" [level=3] [ref=e332]
+            - paragraph [ref=e333]: For project list page, add edit for the project.
+            - generic "opencode-go/subq-savant-1.4-free" [ref=e334]
+            - list [ref=e335]:
+              - listitem [ref=e336]: · Project list (Projects.vue) shows an Edit action for each project (non-destructive UI control with accessible label/tooltip)
+              - listitem [ref=e337]: · Clicking Edit opens an edit modal prefilled with current name and description (directory/id read-only/displayed but not editable)
+              - listitem [ref=e338]:
+                - button "+ 3 more" [ref=e339]
+            - group [ref=e340]:
+              - 'generic "Challenge: approve (auto-sweep): tests). Every cite…" [ref=e341] [cursor=pointer]'
+            - group [ref=e342]:
+              - 'generic "Implementation: Implemented per plan rev 2 (no `- Steer:…" [ref=e343] [cursor=pointer]'
+            - group [ref=e344]:
+              - 'generic "Review: approve · approve (auto-sweep): && npx vitest run`…" [ref=e345] [cursor=pointer]'
+              - paragraph [ref=e346]: "approve (auto-sweep): && npx vitest run` -> `Test Files 2 passed (2)`, `Tests 4 passed (4)` (exit 0). No `- Steer:` lines exist on the card. Note: I could not move the card to Done or append to `kanban/DONE.md` myself (no write tool in this session); the verdict script handles that transition. Verdict: approve"
+            - generic [ref=e347]: "Done: 2026-12-06 auto-approved by kanban-reviewer"
+            - generic [ref=e348]: "Last: reviewer · 6/12 · Picked up 33m ago"
+            - generic [ref=e349]:
+              - button "Preview T-000132" [ref=e350]
+              - button "Re-run T-000132 from Planned" [ref=e354]
+              - button "Sync specs and archive T-000132" [ref=e357]
+              - button "Archive T-000132" [ref=e361]
+  - contentinfo [ref=e78]:
+    - link "Terms of use" [ref=e79] [cursor=pointer]:
+      - /url: /terms.html

@@ -1,0 +1,12 @@
+[  305356ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/projects.json:0
+[  305364ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/models:0
+[  305364ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/sweep-status:0
+[  305366ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:8080/api/projects/multi-agent-kanban-style-test/board:0
+[  310277ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8080/api/models:0
+[  310281ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8080/projects.json:0
+[  310281ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8080/api/sweep-status:0
+[  310288ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8080/api/projects/multi-agent-kanban-style-test/board:0
+[  325384ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8080/api/models:0
+[  325389ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8080/projects.json:0
+[  325389ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8080/api/sweep-status:0
+[  325399ms] [ERROR] Failed to load resource: net::ERR_EMPTY_RESPONSE @ http://localhost:8080/api/projects/multi-agent-kanban-style-test/board:0

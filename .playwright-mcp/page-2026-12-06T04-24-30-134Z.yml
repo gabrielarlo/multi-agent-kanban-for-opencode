@@ -1,0 +1,33 @@
+- generic [active] [ref=f50e1]:
+  - generic [ref=f50e3]:
+    - banner [ref=f50e4]:
+      - generic [ref=f50e5]:
+        - generic [ref=f50e6]:
+          - generic [ref=f50e7]: K
+          - generic [ref=f50e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f50e9]
+            - link "← Projects · multi-agent-kanban-style-test" [ref=f50e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f50e11]:
+          - generic [ref=f50e12]: 12:24:30 PM
+          - generic [ref=f50e13]: live
+          - 'button "Model: …" [ref=f50e15]'
+          - 'button "Theme: system (click to change)" [ref=f50e16]'
+          - button "Board legend" [ref=f50e19]
+          - button "Settings" [ref=f50e23]
+          - button "Search tickets" [ref=f50e27]
+          - button "Add task" [ref=f50e31]
+          - button "Refresh board" [ref=f50e34]
+    - generic [ref=f50e37]:
+      - generic [ref=f50e38]:
+        - heading "Agents — current work" [level=2] [ref=f50e39]
+        - generic [ref=f50e40]: updates every 5s
+      - paragraph [ref=f50e41]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f50e42]: 5s
+        - text: · every 5s.
+    - main [ref=f50e43]:
+      - generic "Loading board" [ref=f50e44]
+  - contentinfo [ref=f50e65]:
+    - link "Terms of use" [ref=f50e66] [cursor=pointer]:
+      - /url: /terms.html

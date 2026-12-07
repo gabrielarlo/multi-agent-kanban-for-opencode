@@ -1,0 +1,56 @@
+- generic [active] [ref=f23e1]:
+  - generic [ref=f23e3]:
+    - banner [ref=f23e4]:
+      - generic [ref=f23e5]:
+        - generic [ref=f23e6]:
+          - generic [ref=f23e7]: K
+          - heading "Projects" [level=1] [ref=f23e8]
+        - button "Add project" [ref=f23e10]
+    - main [ref=f23e11]:
+      - region "Overview" [ref=f23e12]:
+        - generic [ref=f23e13]:
+          - paragraph [ref=f23e14]: Projects
+          - paragraph [ref=f23e15]: "2"
+        - generic [ref=f23e16]:
+          - paragraph [ref=f23e17]: Active tasks
+          - paragraph [ref=f23e18]: "3"
+        - generic [ref=f23e19]:
+          - paragraph [ref=f23e20]: Done
+          - paragraph [ref=f23e21]: "30"
+        - generic [ref=f23e22]:
+          - paragraph [ref=f23e23]: Agents busy
+          - paragraph [ref=f23e24]: "2"
+      - list [ref=f23e25]:
+        - listitem [ref=f23e26]:
+          - 'link "multi-agent-kanban-style-test T-000120 Add helper/legend modal like what is sync feature · T-000121 Add modal to show the content of sync file /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active 3 Done 29 2 working: kanban-editor:T-000120, kanban-reviewer:T-000123 updated just now" [ref=f23e27] [cursor=pointer]':
+            - /url: /multi-agent-kanban-style-test
+            - text: multi-agent-kanban-style-test
+            - generic [ref=f23e28]: T-000120 Add helper/legend modal like what is sync feature · T-000121 Add modal to show the content of sync file
+            - generic [ref=f23e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+            - generic [ref=f23e30]:
+              - generic [ref=f23e31]: Active 3
+              - generic [ref=f23e32]: Done 29
+              - generic [ref=f23e33]: "2 working: kanban-editor:T-000120, kanban-reviewer:T-000123"
+              - generic [ref=f23e34]: updated just now
+          - generic [ref=f23e40]:
+            - link "Open" [ref=f23e41] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+            - button "Remove multi-agent-kanban-style-test" [ref=f23e42]
+        - listitem [ref=f23e45]:
+          - link "Synapse-RAG all tasks done /Volumes/PANDORA/PROJECTS/Synapse-RAG Active 0 Done 1 idle updated 17h ago" [ref=f23e46] [cursor=pointer]:
+            - /url: /Synapse-RAG
+            - text: Synapse-RAG
+            - generic [ref=f23e47]: all tasks done
+            - generic [ref=f23e48]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+            - generic [ref=f23e49]:
+              - generic [ref=f23e50]: Active 0
+              - generic [ref=f23e51]: Done 1
+              - generic [ref=f23e52]: idle
+              - generic [ref=f23e53]: updated 17h ago
+          - generic [ref=f23e56]:
+            - link "Open" [ref=f23e57] [cursor=pointer]:
+              - /url: /Synapse-RAG
+            - button "Remove Synapse-RAG" [ref=f23e58]
+  - contentinfo [ref=f23e61]:
+    - link "Terms of use" [ref=f23e62] [cursor=pointer]:
+      - /url: /terms.html

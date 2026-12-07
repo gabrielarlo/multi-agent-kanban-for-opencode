@@ -1,0 +1,305 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e3]:
+    - banner [ref=f5e4]:
+      - generic [ref=f5e5]:
+        - generic [ref=f5e6]:
+          - generic [ref=f5e7]: K
+          - generic [ref=f5e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f5e9]
+            - link "← Projects · multi-agent-kanban-style-test" [ref=f5e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f5e11]:
+          - generic [ref=f5e12]: 5:00:04 PM
+          - generic [ref=f5e13]: live
+          - 'button "Model: opencode-go/iceman-contribut…" [ref=f5e15]'
+          - 'button "Theme: system (click to change)" [ref=f5e16]'
+          - button "Search tickets" [ref=f5e19]
+          - button "Add task" [ref=f5e23]
+          - button "Refresh board" [ref=f5e26]
+    - generic [ref=f5e29]:
+      - generic [ref=f5e30]:
+        - heading "Agents — current work" [level=2] [ref=f5e31]
+        - generic [ref=f5e32]: opencode-go/iceman-contributor-free
+        - generic [ref=f5e33]: updates every 5s
+      - paragraph [ref=f5e34]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f5e35]: 1s
+        - text: · every 5s.
+      - generic [ref=f5e36]:
+        - generic [ref=f5e37]:
+          - generic [ref=f5e38]:
+            - generic [ref=f5e39]: P
+            - generic [ref=f5e40]: Planner
+            - generic [ref=f5e41]: T-000122
+          - generic [ref=f5e46]: Picked up T-000122
+        - generic [ref=f5e47]:
+          - generic [ref=f5e48]:
+            - generic [ref=f5e49]: P
+            - generic [ref=f5e50]: Plan Challenger
+            - generic [ref=f5e51]: ● idle
+          - generic [ref=f5e56]: T-000120 run finished
+        - generic [ref=f5e57]:
+          - generic [ref=f5e58]:
+            - generic [ref=f5e59]: E
+            - generic [ref=f5e60]: Editor (Coder)
+            - generic [ref=f5e61]: T-000121
+          - generic [ref=f5e66]: Picked up T-000121
+        - generic [ref=f5e67]:
+          - generic [ref=f5e68]:
+            - generic [ref=f5e69]: R
+            - generic [ref=f5e70]: Reviewer
+            - generic [ref=f5e71]: ● idle
+          - generic [ref=f5e72]: T-000121 run finished
+    - main [ref=f5e73]:
+      - generic [ref=f5e74]:
+        - generic [ref=f5e75]:
+          - generic [ref=f5e76]:
+            - text: Backlog
+            - generic [ref=f5e77]: "0"
+          - paragraph [ref=f5e79]: empty
+        - generic [ref=f5e80]:
+          - generic [ref=f5e81]:
+            - text: Planned
+            - generic "Waiting for user answers" [ref=f5e393]: "?"
+            - generic [ref=f5e82]: "2"
+          - generic [ref=f5e83]:
+            - article [ref=f5e394]:
+              - generic [ref=f5e395]: T-000120
+              - heading "Add helper/legend modal like what is sync feature" [level=3] [ref=f5e396]
+              - paragraph [ref=f5e397]: Add helper/legend modal like what is sync feature
+              - generic "opencode-go/iceman-contributor-free" [ref=f5e398]
+              - generic [ref=f5e399]: Planner -> Challenger -> Editor -> Reviewer
+              - list [ref=f5e400]:
+                - listitem [ref=f5e401]: · A "?" help/legend icon button is visible in the board header (44px min touch target, aria-label, tooltip) and opens a helper/legend modal on click.
+                - listitem [ref=f5e402]: "· Modal uses the same overlay/dialog pattern as the existing Sync Specs modal (fixed inset overlay, centered dialog, `role=\"dialog\"`, `aria-modal=\"true\"`, aria-label, close button, Escape/overlay close if consistent with existing modals)."
+                - listitem [ref=f5e403]:
+                  - button "+ 3 more" [ref=f5e404]
+              - group [ref=f5e405]:
+                - 'generic "Challenge: block (auto-sweep): the card; do you wan…" [ref=f5e406] [cursor=pointer]'
+              - group [ref=f5e407]:
+                - 'generic "Questions: 1 open · Auto rounds are at 3 (block/es…" [ref=f5e408] [cursor=pointer]'
+                - list [ref=f5e409]:
+                  - listitem [ref=f5e410]:
+                    - text: "Q1: What should the helper/legend modal explain, and where should the help button appear? (Board legend (columns / states, agent badges, card actions like Queue / Steer / Sync / Archive) opened by a '?' help button in the header (Recommended) / Only explain the Sync feature (what Sync does) opened near the Sync button / Other (type below))"
+                    - generic [ref=f5e411]: → a '?' help button in the header (Recommended)
+                  - listitem [ref=f5e412]: "Q2: Auto rounds are at 3 (block/escalation threshold) and no prior must-fix verdict is recorded on the card; do you want to steer/reset rounds and proceed with this plan after fixing the stale cache-bump (v114->v115) and making Escape handling explicit? (Steer + reset rounds, then proceed (Recommended) / Proceed as-is with manual override / Cancel this task)"
+                - button "Answer in preview" [ref=f5e413]
+              - generic [ref=f5e414]: "Last: challenger · 3/12 · Picked up 26m ago"
+              - generic [ref=f5e415]:
+                - button "Preview T-000120" [ref=f5e416]
+                - button "Delete T-000120" [ref=f5e420]
+                - button "Queued..." [ref=f5e423]
+                - button "Cancel T-000120" [ref=f5e424]
+            - article [ref=f5e84]:
+              - generic [ref=f5e87]: T-000122
+              - heading "Untitled" [level=3] [ref=f5e88]
+              - paragraph [ref=f5e89]: add toaster for for new question from agent
+              - generic "opencode-go/iceman-contributor-free" [ref=f5e90]
+              - list [ref=f5e91]:
+                - listitem [ref=f5e92]: · add also clickable to toaster message the when clicked, it will open the specific ticket
+              - generic [ref=f5e93]: "Done: (date + outcome, filled on Done)"
+              - generic [ref=f5e94]: Picked up 2m ago
+              - generic [ref=f5e95]:
+                - button "Preview T-000122" [ref=f5e96]
+                - button "Delete T-000122" [ref=f5e100]
+                - button "● Processing..." [ref=f5e103]
+                - button "Cancel T-000122" [ref=f5e104]
+        - generic [ref=f5e107]:
+          - generic [ref=f5e108]:
+            - text: Challenged
+            - generic [ref=f5e109]: "1"
+          - article [ref=f5e111]:
+            - generic [ref=f5e112]: T-000119
+            - heading "Make the toaster auto dismissed after 20s" [level=3] [ref=f5e113]
+            - paragraph [ref=f5e114]: make the toaster auto dismissed after 20s
+            - generic "opencode-go/iceman-contributor-free" [ref=f5e115]
+            - list [ref=f5e116]:
+              - listitem [ref=f5e117]: · When a Done-transition toast is shown, it auto-dismisses after 20 seconds (not 5 seconds).
+              - listitem [ref=f5e118]: · Manual dismiss (X button) still works before the 20s timeout.
+              - listitem [ref=f5e119]:
+                - button "+ 3 more" [ref=f5e120]
+            - group [ref=f5e121]:
+              - 'generic "Challenge: approve (auto-sweep): - **Verdict:** app…" [ref=f5e122] [cursor=pointer]'
+            - generic [ref=f5e123]: "Last: challenger · 4/12 · Picked up 28m ago"
+            - generic [ref=f5e124]:
+              - button "Preview T-000119" [ref=f5e125]
+              - button "Delete T-000119" [ref=f5e129]
+              - button "Queued..." [ref=f5e132]
+              - button "Cancel T-000119" [ref=f5e133]
+        - generic [ref=f5e164]:
+          - generic [ref=f5e165]:
+            - text: In Progress
+            - generic [ref=f5e166]: "1"
+          - article [ref=f5e168]:
+            - generic [ref=f5e171]: T-000121
+            - heading "Add modal to show the content of sync file" [level=3] [ref=f5e172]
+            - paragraph [ref=f5e173]: add modal to show the content of sync file.
+            - generic "opencode-go/iceman-contributor-free" [ref=f5e174]
+            - list [ref=f5e175]:
+              - listitem [ref=f5e176]: "· A \"Synced to specs.md\" badge/button on a Done card (and/or a visible \"View specs\" action on the board) opens a modal that shows the content of the project's sync file (`specs.md`)."
+              - listitem [ref=f5e177]: "· The modal is large (desktop: wide, e.g. max-w-4xl; mobile: full-width with padding) and uses the existing modal shell pattern."
+              - listitem [ref=f5e178]:
+                - button "+ 4 more" [ref=f5e179]
+            - group [ref=f5e180]:
+              - 'generic "Challenge: approve (auto-sweep): ** none recorded o…" [ref=f5e181] [cursor=pointer]'
+            - generic [ref=f5e182]: "Last: challenger · 4/12 · Picked up 22m ago"
+            - generic [ref=f5e183]:
+              - button "Preview T-000121" [ref=f5e184]
+              - button "Delete T-000121" [ref=f5e188]
+              - button "● Processing..." [ref=f5e191]
+              - button "Cancel T-000121" [ref=f5e192]
+        - generic [ref=f5e195]:
+          - generic [ref=f5e196]:
+            - text: Review
+            - generic [ref=f5e197]: "0"
+          - paragraph [ref=f5e199]: empty
+        - generic [ref=f5e200]:
+          - generic [ref=f5e201]:
+            - text: Done
+            - button "Show archived tickets" [ref=f5e202]:
+              - generic [ref=f5e205]: "27"
+            - generic [ref=f5e206]: "0"
+          - paragraph [ref=f5e208]: empty
+    - dialog "Archived tickets" [ref=f5e428]:
+      - generic [ref=f5e429]:
+        - heading "Archived tickets" [level=2] [ref=f5e430]
+        - button "Close archived tickets" [ref=f5e431]
+      - paragraph [ref=f5e434]: Done tickets hidden from the board. Read-only.
+      - generic [ref=f5e435]:
+        - article [ref=f5e436]:
+          - generic [ref=f5e437]: T-001
+          - heading "Add archive button on accounts" [level=3] [ref=f5e438]
+          - paragraph [ref=f5e439]: Let admins archive an account from the accounts list
+          - generic [ref=f5e440]:
+            - generic [ref=f5e441]: Archived
+            - button "View synced specs file" [ref=f5e442]: Synced to specs.md
+        - article [ref=f5e445]:
+          - generic [ref=f5e446]: T-002
+          - heading "Seed the kanban monitor" [level=3] [ref=f5e447]
+          - paragraph [ref=f5e448]: Exercise the planner agent end to end
+          - generic [ref=f5e449]: Archived
+        - article [ref=f5e451]:
+          - generic [ref=f5e452]: T-003
+          - heading "Live agent status indicator" [level=3] [ref=f5e453]
+          - paragraph [ref=f5e454]: Show which agent is currently working on which task
+          - generic [ref=f5e455]: Archived
+        - article [ref=f5e457]:
+          - generic [ref=f5e458]: T-005
+          - heading "Ticket Numbering" [level=3] [ref=f5e459]
+          - paragraph [ref=f5e460]: Ticket number should be incremental and no duplication
+          - generic [ref=f5e461]: Archived
+        - article [ref=f5e463]:
+          - generic [ref=f5e464]: T-006
+          - heading "Queueing Feature" [level=3] [ref=f5e465]
+          - paragraph [ref=f5e466]: Queue all requests so "Run <agent>" enqueues work and agents drain their queue one task at a time per project
+          - generic [ref=f5e467]: Archived
+        - article [ref=f5e469]:
+          - generic [ref=f5e470]: T-007
+          - heading "Ticket Preview" [level=3] [ref=f5e471]
+          - paragraph [ref=f5e472]: Add icon button to preview the ticket on modal
+          - generic [ref=f5e473]: Archived
+        - article [ref=f5e475]:
+          - generic [ref=f5e476]: T-008
+          - heading "Add Cancel for running tickets" [level=3] [ref=f5e477]
+          - paragraph [ref=f5e478]: When an agent pick-up a ticket, it should be cancellable
+          - generic [ref=f5e479]: Archived
+        - article [ref=f5e481]:
+          - generic [ref=f5e482]: T-009
+          - heading "Delete Ticket" [level=3] [ref=f5e483]
+          - paragraph [ref=f5e484]: Can Delete ticket only for not "Done"
+          - generic [ref=f5e485]: Archived
+        - article [ref=f5e487]:
+          - generic [ref=f5e488]: T-010
+          - heading "Archive for Done tickets" [level=3] [ref=f5e489]
+          - paragraph [ref=f5e490]: add archive for done tickets only
+          - generic [ref=f5e491]: Archived
+        - article [ref=f5e493]:
+          - generic [ref=f5e494]: T-011
+          - heading "Dark Mode" [level=3] [ref=f5e495]
+          - paragraph [ref=f5e496]: Add Dark mode toglle
+          - generic [ref=f5e497]: Archived
+        - article [ref=f5e499]:
+          - generic [ref=f5e500]: T-012
+          - heading "Specs Feature" [level=3] [ref=f5e501]
+          - paragraph [ref=f5e502]: Add Button for Done tickets to sync
+          - generic [ref=f5e503]: Archived
+        - article [ref=f5e505]:
+          - generic [ref=f5e506]: T-000100
+          - heading "Rename the Run to Queue" [level=3] [ref=f5e507]
+          - generic [ref=f5e508]: Archived
+        - article [ref=f5e510]:
+          - generic [ref=f5e511]: T-000101
+          - heading "Steer input in ticket" [level=3] [ref=f5e512]
+          - generic [ref=f5e513]: Archived
+        - article [ref=f5e515]:
+          - generic [ref=f5e516]: T-000102
+          - heading "Edit Ticket" [level=3] [ref=f5e517]
+          - paragraph [ref=f5e518]: Allow editing a ticket's core fields while it is in Backlog.
+          - generic [ref=f5e519]: Archived
+        - article [ref=f5e521]:
+          - generic [ref=f5e522]: T-000103
+          - heading "Triage Type" [level=3] [ref=f5e523]
+          - paragraph [ref=f5e524]: triage each untriaged task card into FEAT / BUG / SPIKE via planner-only Laya/Jev classification
+          - generic [ref=f5e525]: Archived
+        - article [ref=f5e527]:
+          - generic [ref=f5e528]: T-000106
+          - heading "SQLite FTS5" [level=3] [ref=f5e529]
+          - paragraph [ref=f5e530]: Add SQLite FTS5 search to the kanban monitor so task search uses FTS5 MATCH efficiently, with the smallest verifiable change.
+          - generic [ref=f5e531]: Archived
+        - article [ref=f5e533]:
+          - generic [ref=f5e534]: T-000107
+          - heading "Detailed agent Error" [level=3] [ref=f5e535]
+          - paragraph [ref=f5e536]: show detailed error when the task is halted on specific agent
+          - generic [ref=f5e537]: Archived
+        - article [ref=f5e539]:
+          - generic [ref=f5e540]: T-000108
+          - heading "Built for Opencode" [level=3] [ref=f5e541]
+          - generic [ref=f5e542]: Archived
+        - article [ref=f5e544]:
+          - generic [ref=f5e545]: T-000109
+          - heading "Project Scoped Search" [level=3] [ref=f5e546]
+          - paragraph [ref=f5e547]: Project scoped search using anything from the ticket
+          - generic [ref=f5e548]: Archived
+        - article [ref=f5e550]:
+          - generic [ref=f5e551]: T-000110
+          - heading "Toaster" [level=3] [ref=f5e552]
+          - paragraph [ref=f5e553]: Add global toaster for any tickets that sets to "Done"
+          - generic [ref=f5e554]: Archived
+        - article [ref=f5e556]:
+          - generic [ref=f5e557]: T-000111
+          - heading "Modal only Steer Prompt" [level=3] [ref=f5e558]
+          - paragraph [ref=f5e559]: Show the steer prompt on modal view only
+          - generic [ref=f5e560]: Archived
+        - article [ref=f5e562]:
+          - generic [ref=f5e563]: T-000113
+          - heading "Sound for Notification" [level=3] [ref=f5e564]
+          - paragraph [ref=f5e565]: Add sound for notifications
+          - generic [ref=f5e566]: Archived
+        - article [ref=f5e568]:
+          - generic [ref=f5e569]: T-000114
+          - heading "Site Identify" [level=3] [ref=f5e570]
+          - paragraph [ref=f5e571]: add site identification
+          - generic [ref=f5e572]: Archived
+        - article [ref=f5e574]:
+          - generic [ref=f5e575]: T-000115
+          - heading "Fix the Terms of Use page" [level=3] [ref=f5e576]
+          - paragraph [ref=f5e577]: "Fix the Terms of Use page: ensure the Terms link is reachable from the app and replace placeholder content with usable Terms of Use content (or a clearly structured draft) per requester decision."
+          - generic [ref=f5e578]: Archived
+        - article [ref=f5e580]:
+          - generic [ref=f5e581]: T-000116
+          - heading "Search input clear text button" [level=3] [ref=f5e582]
+          - paragraph [ref=f5e583]: add clear text icon button on ticket search input
+          - generic [ref=f5e584]: Archived
+        - article [ref=f5e586]:
+          - generic [ref=f5e587]: T-000117
+          - heading "Auto fill title" [level=3] [ref=f5e588]
+          - paragraph [ref=f5e589]: when creating new backlog, allow to add using "Goal" input only, then when Title is empty, auto generate it upon planner agent
+          - generic [ref=f5e590]: Archived
+        - article [ref=f5e592]:
+          - generic [ref=f5e593]: T-000118
+          - heading "Adding new project is not working" [level=3] [ref=f5e594]
+          - paragraph [ref=f5e595]: new project should be added
+          - generic [ref=f5e596]: Archived
+  - contentinfo [ref=f5e209]:
+    - link "Terms of use" [ref=f5e210] [cursor=pointer]:
+      - /url: /terms.html

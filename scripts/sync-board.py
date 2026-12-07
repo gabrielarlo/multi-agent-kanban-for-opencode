@@ -20,26 +20,29 @@ def parse(path):
         text = f.read()
     # id from filename
     base = os.path.basename(path)
-    m = re.match(r"(T-\d+)", base)
+    m = re.match(r"([A-Za-z][A-Za-z0-9]*-\d+)", base)
     tid = m.group(1) if m else base.replace(".md","")
     # title from first heading
     hm = re.search(r"^#\s+(.+)$", text, re.M)
     title = hm.group(1).strip() if hm else tid
-    # strip "T-001 — " prefix
-    title = re.sub(r"^T-\d+\s*[—-]\s*", "", title)
+    # strip "T-001 — " / "BUG-001 - " prefix
+    title = re.sub(r"^[A-Za-z][A-Za-z0-9]*-\d+\s*[—-]\s*", "", title)
     def field(name):
         # NOTE: [ \t]* after the colon on purpose: \s* would cross the
         # newline and slurp the next "- Key:" line into empty values.
-        mm = re.search(r"^-\s*" + re.escape(name) + r":[ \t]*(.*)$", text, re.M)
+        # The (?:...) group accepts the planner's "- Plan (revised ...):" headers.
+        mm = re.search(r"^-\s*" + re.escape(name) + r"(?:\s*\(.*\))?:[ \t]*(.*)$", text, re.M)
         return mm.group(1).strip() if mm else ""
     def filled(name):
         v = field(name)
         if v.startswith("(filled by"):
             v = ""
         # append indented continuation lines (multiline Plan / notes)
+        # (header match tolerates "- Plan (revised ...):" like field() does)
+        pat = r"^-\s*" + re.escape(name) + r"(?:\s*\(.*\))?:"
         lines = text.splitlines()
         for i, line in enumerate(lines):
-            if re.match(r"^-\s*" + re.escape(name) + r":", line):
+            if re.match(pat, line):
                 extra = []
                 for nxt in lines[i+1:]:
                     if re.match(r"^-\s*\w.*:", nxt) and not nxt.startswith(" ") and not nxt.startswith("\t"):
@@ -60,6 +63,8 @@ def parse(path):
     hold = field("Hold") or None
     model = field("Model") or None
     archived = field("Archived").strip().lower() in ("yes", "true", "1")
+    raw_bb = field("Blocked by")
+    blocked_by = [p.strip() for p in raw_bb.split(",") if p.strip()] if raw_bb else []
     raw_err = field("Agent error")
     agent_error = None
     if raw_err:
@@ -97,8 +102,8 @@ def parse(path):
         if re.match(r"^-\s*Acceptance criteria:", line):
             in_ac = True; continue
         if in_ac:
-            mm = re.match(r"\s*-\s*\[[ xX]\]\s*(.+)$", line)
-            if mm: ac.append(mm.group(1).strip())
+            mm = re.match(r"\s*-\s*\[([ xX])\]\s*(.+)$", line)
+            if mm: ac.append({"text": mm.group(2).strip(), "done": mm.group(1).lower() == "x"})
             elif line.strip() and not line.startswith(" "): in_ac = False
     # planner questions ([Qn] ...) and user answers ([Qn] ...)
     questions, answers, in_q, in_a = [], {}, False, False
@@ -111,9 +116,12 @@ def parse(path):
             mm = re.match(r"\s*-\s*\[Q(\d+)\]\s*(.+?)\s*(?:\|\s*Type:\s*(radio|checkbox|text))?(?:\s*\|\s*Options:\s*(.+))?$", line)
             if mm:
                 qid, qtext, qtype, opts = mm.group(1), mm.group(2).strip(), (mm.group(3) or "radio"), mm.group(4)
-                questions.append({"id": "Q" + qid, "text": qtext,
-                                  "type": qtype,
-                                  "options": [o.strip() for o in opts.split("/")] if opts else []})
+                # A real question ends with "?" (or offers options); anything
+                # else under "- Questions:" is a note and must not render as one.
+                if qtext.endswith("?") or opts or mm.group(3):
+                    questions.append({"id": "Q" + qid, "text": qtext,
+                                      "type": qtype,
+                                      "options": [o.strip() for o in opts.split("/")] if opts else []})
             elif line.strip() and not line.startswith(" "): in_q = False
         elif in_a:
             mm = re.match(r"\s*-\s*\[Q(\d+)\]\s*(.+)$", line)
@@ -126,6 +134,7 @@ def parse(path):
     pending = any(not q["answered"] for q in questions)
     return {"id": tid, "title": title, "state": state, "type": ttype, "goal": goal,
             "ownerChain": owner, "agent": None, "ac": ac,
+            "blockedBy": blocked_by,
             "trigger": trigger,
             "hold": hold,
             "model": model,
@@ -156,13 +165,17 @@ def parse(path):
             "updatedAt": None}
 
 def _tid_num(p):
-    m = re.match(r"T-(\d+)", os.path.basename(p))
+    m = re.match(r"[A-Za-z][A-Za-z0-9]*-(\d+)", os.path.basename(p))
     return int(m.group(1)) if m else 0
+
+
+def _is_card(p):
+    return bool(re.match(r"[A-Za-z][A-Za-z0-9]*-\d+", os.path.basename(p)))
 
 
 def main():
     tasks = []
-    for p in sorted(glob.glob(os.path.join(KANBAN, "T-*.md")), key=_tid_num):
+    for p in sorted((p for p in glob.glob(os.path.join(KANBAN, "*.md")) if _is_card(p)), key=_tid_num):
         tasks.append(parse(p))
 
     # synced = ticket has a section in the project's specs.md (written by POST /sync).
@@ -176,7 +189,8 @@ def main():
         specs_text = ""
     if specs_text:
         for t in tasks:
-            if re.search(r"(?m)^## " + re.escape(t["id"]) + r" - ", specs_text):
+            if (re.search(r"(?m)^## " + re.escape(t["id"]) + r" - ", specs_text)
+                    or re.search(r"\(" + re.escape(t["id"]) + r"\)", specs_text)):
                 t["synced"] = True
 
     # preserve agent status from existing board.json if present

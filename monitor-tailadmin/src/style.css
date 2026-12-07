@@ -2,12 +2,56 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* App shell: #app owns the height left above the static footer, so a view can
+   fill the viewport without the page growing past it. Board keeps its own
+   page scroll via #app's overflow. */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+#app { flex: 1 1 auto; min-height: 0; overflow: auto; }
+
 @theme {
   --animate-sweep: sweep 1.4s ease-in-out infinite;
+  --animate-fade-in: fade-in .35s ease-out both;
+  --animate-slide-up: slide-up .4s cubic-bezier(.2,.8,.2,1) both;
+  --animate-pop-in: pop-in .28s cubic-bezier(.34,1.56,.64,1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
 
   @keyframes sweep {
     0% { transform: translateX(-100%); }
     100% { transform: translateX(400%); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+/* Mobile-first gate: every interactive control gets a >=44px touch target on
+   phones. Desktop keeps the compact house sizing. .tap-compact opts out
+   (e.g. the inline chip remove buttons that must stay 20px). */
+@media (max-width: 639px) {
+  button:not(.tap-compact),
+  a[href],
+  summary,
+  select,
+  textarea,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+    min-height: 44px;
+  }
+  button:not(.tap-compact) {
+    min-width: 44px;
   }
 }
 

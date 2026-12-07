@@ -1,0 +1,55 @@
+- generic [active] [ref=f18e1]:
+  - generic [ref=f18e3]:
+    - banner [ref=f18e4]:
+      - generic [ref=f18e5]:
+        - generic [ref=f18e6]:
+          - generic [ref=f18e7]: K
+          - heading "Projects" [level=1] [ref=f18e8]
+        - button "Add project" [ref=f18e10]
+    - main [ref=f18e11]:
+      - region "Overview" [ref=f18e12]:
+        - generic [ref=f18e13]:
+          - paragraph [ref=f18e14]: Projects
+          - paragraph [ref=f18e15]: "2"
+        - generic [ref=f18e16]:
+          - paragraph [ref=f18e17]: Active tasks
+          - paragraph [ref=f18e18]: "0"
+        - generic [ref=f18e19]:
+          - paragraph [ref=f18e20]: Done
+          - paragraph [ref=f18e21]: "1"
+        - generic [ref=f18e22]:
+          - paragraph [ref=f18e23]: Agents busy
+          - paragraph [ref=f18e24]: "0"
+      - list [ref=f18e25]:
+        - listitem [ref=f18e26]:
+          - link "multi-agent-kanban-style-test loading board… /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active — Done — idle" [ref=f18e27] [cursor=pointer]:
+            - /url: /multi-agent-kanban-style-test
+            - text: multi-agent-kanban-style-test
+            - generic [ref=f18e28]: loading board…
+            - generic [ref=f18e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+            - generic [ref=f18e30]:
+              - generic [ref=f18e31]: Active —
+              - generic [ref=f18e32]: Done —
+              - generic [ref=f18e33]: idle
+          - generic [ref=f18e34]:
+            - link "Open" [ref=f18e35] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+            - button "Remove multi-agent-kanban-style-test" [ref=f18e36]
+        - listitem [ref=f18e39]:
+          - link "Synapse-RAG all tasks done /Volumes/PANDORA/PROJECTS/Synapse-RAG Active 0 Done 1 idle updated 16h ago" [ref=f18e40] [cursor=pointer]:
+            - /url: /Synapse-RAG
+            - text: Synapse-RAG
+            - generic [ref=f18e41]: all tasks done
+            - generic [ref=f18e42]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+            - generic [ref=f18e43]:
+              - generic [ref=f18e44]: Active 0
+              - generic [ref=f18e45]: Done 1
+              - generic [ref=f18e46]: idle
+              - generic [ref=f18e47]: updated 16h ago
+          - generic [ref=f18e50]:
+            - link "Open" [ref=f18e51] [cursor=pointer]:
+              - /url: /Synapse-RAG
+            - button "Remove Synapse-RAG" [ref=f18e52]
+  - contentinfo [ref=f18e55]:
+    - link "Terms of use" [ref=f18e56] [cursor=pointer]:
+      - /url: /terms.html

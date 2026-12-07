@@ -1,0 +1,34 @@
+- generic [active] [ref=f19e1]:
+  - generic [ref=f19e3]:
+    - banner [ref=f19e4]:
+      - generic [ref=f19e5]:
+        - generic [ref=f19e6]:
+          - generic [ref=f19e7]: K
+          - generic [ref=f19e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f19e9]
+            - link "← Projects · multi-agent-kanban-style-test" [ref=f19e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f19e11]:
+          - generic [ref=f19e12]: 8:52:21 PM
+          - generic [ref=f19e13]: live
+          - 'button "Model: opencode-go/iceman-contribut…" [ref=f19e15]'
+          - 'button "Theme: system (click to change)" [ref=f19e16]'
+          - button "Board legend" [ref=f19e19]
+          - button "Settings" [ref=f19e23]
+          - button "Search tickets" [ref=f19e27]
+          - button "Add task" [ref=f19e31]
+          - button "Refresh board" [ref=f19e34]
+    - generic [ref=f19e37]:
+      - generic [ref=f19e38]:
+        - heading "Agents — current work" [level=2] [ref=f19e39]
+        - generic [ref=f19e40]: opencode-go/iceman-contributor-free
+        - generic [ref=f19e41]: updates every 5s
+      - paragraph [ref=f19e42]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f19e43]: 3s
+        - text: · every 5s.
+    - main [ref=f19e44]:
+      - generic "Loading board" [ref=f19e45]
+  - contentinfo [ref=f19e66]:
+    - link "Terms of use" [ref=f19e67] [cursor=pointer]:
+      - /url: /terms.html

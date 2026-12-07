@@ -1,0 +1,120 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e3]:
+    - banner [ref=f4e4]:
+      - generic [ref=f4e5]:
+        - generic [ref=f4e6]:
+          - generic [ref=f4e7]: K
+          - generic [ref=f4e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f4e9]
+            - link "← Projects · multi-agent-kanban-style-test" [ref=f4e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f4e11]:
+          - generic [ref=f4e12]: 1:39:57 PM
+          - generic [ref=f4e13]: live
+          - 'button "Model: ollama/qwen2.5-coder:7b" [ref=f4e15]'
+          - 'button "Theme: system (click to change)" [ref=f4e16]'
+          - button "Search tickets" [ref=f4e19]
+          - button "Add task" [ref=f4e23]
+          - button "Refresh board" [ref=f4e26]
+    - generic [ref=f4e29]:
+      - generic [ref=f4e30]:
+        - heading "Agents — current work" [level=2] [ref=f4e31]
+        - generic [ref=f4e32]: ollama/qwen2.5-coder:7b
+        - generic [ref=f4e33]: updates every 5s
+      - paragraph [ref=f4e34]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f4e35]: 1s
+        - text: · every 5s.
+      - generic [ref=f4e36]:
+        - generic [ref=f4e37]:
+          - generic [ref=f4e38]:
+            - generic [ref=f4e39]: P
+            - generic [ref=f4e40]: Planner
+            - generic [ref=f4e41]: ● idle
+          - generic [ref=f4e42]: T-000118 run finished
+        - generic [ref=f4e43]:
+          - generic [ref=f4e44]:
+            - generic [ref=f4e45]: P
+            - generic [ref=f4e46]: Plan Challenger
+            - generic [ref=f4e47]: ● idle
+          - generic [ref=f4e48]: T-000118 run finished
+        - generic [ref=f4e49]:
+          - generic [ref=f4e50]:
+            - generic [ref=f4e51]: E
+            - generic [ref=f4e52]: Editor (Coder)
+            - generic [ref=f4e53]: ● idle
+          - generic [ref=f4e54]: T-000116 run finished
+        - generic [ref=f4e55]:
+          - generic [ref=f4e56]:
+            - generic [ref=f4e57]: R
+            - generic [ref=f4e58]: Reviewer
+            - generic [ref=f4e59]: ● idle
+          - generic [ref=f4e60]: reaped stale pickup
+    - main [ref=f4e61]:
+      - generic [ref=f4e62]:
+        - generic [ref=f4e63]:
+          - generic [ref=f4e64]:
+            - text: Backlog
+            - generic [ref=f4e65]: "0"
+          - paragraph [ref=f4e67]: empty
+        - generic [ref=f4e68]:
+          - generic [ref=f4e69]:
+            - text: Planned
+            - generic [ref=f4e70]: "0"
+          - paragraph [ref=f4e72]: empty
+        - generic [ref=f4e73]:
+          - generic [ref=f4e74]:
+            - text: Challenged
+            - generic [ref=f4e75]: "1"
+          - article [ref=f4e77]:
+            - generic [ref=f4e78]: T-000118
+            - heading "Adding new project is not working" [level=3] [ref=f4e79]
+            - paragraph [ref=f4e80]: new project should be added
+            - generic "ollama/qwen2.5-coder:7b" [ref=f4e81]
+            - list [ref=f4e82]:
+              - listitem [ref=f4e83]: · can select directory as project even empty dir
+            - generic [ref=f4e84]: "Last: planner · 4/12 · Picked up 12h ago"
+            - generic [ref=f4e85]:
+              - button "Preview T-000118" [ref=f4e86]
+              - button "Delete T-000118" [ref=f4e90]
+              - button "Queue to editor" [ref=f4e93]
+        - generic [ref=f4e94]:
+          - generic [ref=f4e95]:
+            - text: In Progress
+            - generic [ref=f4e96]: "0"
+          - paragraph [ref=f4e98]: empty
+        - generic [ref=f4e99]:
+          - generic [ref=f4e100]:
+            - text: Review
+            - generic [ref=f4e101]: "1"
+          - article [ref=f4e103]:
+            - generic [ref=f4e104]: T-000116
+            - heading "Search input clear text button" [level=3] [ref=f4e105]
+            - paragraph [ref=f4e106]: add clear text icon button on ticket search input
+            - generic "ollama/qwen2.5-coder:7b" [ref=f4e107]
+            - generic [ref=f4e108]: Planner -> Challenger -> Editor -> Reviewer
+            - list [ref=f4e109]:
+              - listitem [ref=f4e110]: · A clear (x) icon button appears for each in-scope search input when it has text, and is hidden when empty.
+              - listitem [ref=f4e111]: "· Clicking clear resets the input value and resets the associated results/filter to the default unfiltered state (board ticket search: clears query, results, searching state, persisted search key, refocuses input; model filter: clears filter text, shows full model list, refocuses input)."
+              - listitem [ref=f4e112]:
+                - button "+ 3 more" [ref=f4e113]
+            - group [ref=f4e114]:
+              - 'generic "Challenge: approve (auto-sweep): s/results. - **Ris…" [ref=f4e115] [cursor=pointer]'
+            - group [ref=f4e116]:
+              - 'generic "Questions: 0 opens ·" [ref=f4e117] [cursor=pointer]'
+            - generic [ref=f4e118]: Picked up 12h ago
+            - generic [ref=f4e119]:
+              - button "Preview T-000116" [ref=f4e120]
+              - button "Delete T-000116" [ref=f4e124]
+              - button "Queued..." [ref=f4e127]
+              - button "Cancel T-000116" [ref=f4e128]
+        - generic [ref=f4e131]:
+          - generic [ref=f4e132]:
+            - text: Done
+            - button "Show archived tickets" [ref=f4e133]:
+              - generic [ref=f4e136]: "25"
+            - generic [ref=f4e137]: "0"
+          - paragraph [ref=f4e139]: empty
+  - contentinfo [ref=f4e140]:
+    - link "Terms of use" [ref=f4e141] [cursor=pointer]:
+      - /url: /terms.html

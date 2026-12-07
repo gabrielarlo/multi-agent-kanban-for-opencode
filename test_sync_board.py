@@ -20,6 +20,23 @@ CARD = """# T-999 - Archive test
 """
 
 
+class TestSyncBoardAc(unittest.TestCase):
+    def parse_ac(self, items):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "T-998-ac.md")
+            with open(path, "w") as f:
+                f.write("# T-998 - ac\n\n- State: Backlog\n- Acceptance criteria:\n"
+                        + "".join("  - %s\n" % i for i in items))
+            return sync_board.parse(path)["ac"]
+
+    def test_ac_marks_parse_to_text_and_done(self):
+        self.assertEqual(self.parse_ac(["[ ] todo", "[x] done", "[X] also done"]), [
+            {"text": "todo", "done": False},
+            {"text": "done", "done": True},
+            {"text": "also done", "done": True},
+        ])
+
+
 class TestSyncBoardArchived(unittest.TestCase):
     def parse(self, state, archived):
         with tempfile.TemporaryDirectory() as d:

@@ -77,11 +77,11 @@ Invoke via the `subagent` tool with `agent: <id>`.
 - **Queue only: agents run only queued tasks tagged for them.** LaunchAgent `com.user.kanban-sweep` runs `scripts/kanban-sweep` every 30s (wrappers live in `~/Library/Kanban/bin/` because launchd jobs must exec from the boot volume; they must call `/opt/homebrew/bin/python3` - Xcode's `/usr/bin/python3` cannot open files on /Volumes/PANDORA). Each tick iterates every registered project with a `kanban/` dir (local board first): at most one task per agent per project, one agent per task, so planner/challenger/editor/reviewer run different tasks in parallel (per-project + per-agent + per-task locks; a busy agent or busy task is skipped and retried next tick). Queue = `- Trigger: <agent>` + `- Queued at: <ISO8601>`; dispatch is FIFO by Queued at (timed-out question cards deprioritized so the agent takes other queued tasks first). Normal completion retags to the next agent and stays queued (Backlog+planner -> Planned/challenger; challenger approve -> Challenged/editor; challenger revise-block -> Planned/planner; editor -> Review/reviewer; reviewer send-back -> Planned/planner). Queue tag clears only on 12/12 auto rounds (needs human), manual Cancel agent request (sets Hold), or ticket Done. Manual Run stamps Queued at and releases Hold.
 - Cancel (x icon) clears the request and holds auto-request for that agent; a manual Run releases the hold. At the 12-round cap the card shows `needs human` and the sweep stands down.
 - Handoffs carry visible feedback: challenger verdicts and review findings render on the card, plus `Last` actor and auto-round count.
-- Reviewer `send-back` returns the card to **Planned** for replanning. Counters (`Planner/Challenger/Auto rounds`, `Last`, `Hold`) are kept by the runner/server, never by the agents. Dead `working` badges (run died holding no lock) are auto-reaped to idle on the next sweep tick and on every board read; live runs are never touched.
+- Reviewer `send-back` returns the card to **Planned** for replanning. Counters (`Planner/Challenger/Auto rounds`, `Last`, `Hold`) are kept by the runner/server, never by the agents. Dead `working` badges (run died holding no lock) are auto-reaped to idle on the next sweep tick (host side, which owns the lock files); board reads only reap provably stale locks, never a lock they cannot see (server runs in a container with its own `/tmp`). Live runs are never touched.
 
 ## Planner questions (user clarification loop)
 
-- The planner may reshape any plan, and must NOT guess on material unknowns: it appends `- Questions:` entries (`- [Qn] text | Options: a / b`) to the card instead of stalling. The challenger's `Questions to ask user:` section is parsed into the same pipeline by the runner (strict format in its prompt).
+- The planner may reshape any plan, and must NOT guess on material unknowns: it appends `- Questions:` entries (`- [Qn] text | Options: a / b`) to the card instead of stalling. Every `- [Qn]` entry must end with `?` and need a human answer; never use `- Questions:` for traceability notes, scope confirmations, or AC-to-step mappings (those belong in the plan body). The challenger's `Questions to ask user:` section is parsed into the same pipeline by the runner (strict format in its prompt).
 - The board renders unanswered questions as a small form (radio options + free text, per a2ui's describe-don't-render principle; no A2UI protocol integration exists in this setup). Submitting posts to `POST /api/tasks/<id>/answers`, records `- Answers:`, and auto-triggers the planner to incorporate them.
 - Cards with unanswered questions pause auto-advance for 30s (manual Run still works); past that the planner proceeds on best judgment, records assumptions as decided facts, and the loop continues. A waiting card never blocks other cards.
 
@@ -97,6 +97,7 @@ Header template:
     - Type:
     - Owner chain: Planner -> Challenger -> Editor -> Reviewer
     - Goal: one sentence
+    - Blocked by:
     - Acceptance criteria:
       - [ ] ...
     - Agent error: (optional, latest run only) {"agent":"...","kind":"exit N|timeout","message":"...","at":"...","rateLimited":false,"retryAt":null} — cleared on next successful run
@@ -121,6 +122,7 @@ Record one line in the card (plan or implementation notes): `Specs read: specs.m
 - **Component consistency:** reusable UI controls (icon buttons, toggles, action buttons) must match the existing house padding/sizing, e.g. `px-1.5 py-0 min-h-[24px] min-w-[32px]` for icon buttons and `min-h-[44px]` for full-width actions, so new controls line up with the preview/delete/edit buttons. Do not invent new padding scales.
 
 - One goal, one task. Do not split a goal into parallel tasks unless the user asks.
+- **Test tickets use the `TEST` prefix.** Any scratch/verification ticket gets `TEST-` ids (set `ticketPrefix` to `TEST` for that run) so it lives in its own number sequence and never inflates or reorders real tickets. Remove the card (and resync) when the check is done; never hand-craft a high id like `T-999999`.
 - No worktree creation on your own initiative; edit in place in this directory.
 - Commits only on explicit request in that turn.
 - Verification before success: every implementation carries its check command + observed result.
@@ -141,6 +143,7 @@ After ANY change to `index.html`, `board.html`, `sw.js`, `*.json`, `Dockerfile`,
 1. Run `docker compose up --build -d` in this directory (content files are also bind-mounted live, but rebuild to stay safe).
 2. Verify with `curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/` (expect 200) plus a content check (e.g. `curl -s http://localhost:8080/sessions.json`) AND confirm the served bytes contain the change (e.g. `curl -s http://localhost:8080/sw.js | grep <new-cache>`, `grep` the new markup). A 200 alone is not proof.
 3. Never report UI work as done while the container serves stale content: hard-refresh the browser tab before claiming done.
+4. Server health gate: before reporting any work done, confirm `docker compose ps` shows the service healthy and `curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/` returns 200. If the container is down or unhealthy, run `docker compose up -d` and re-check.
 4. New static file added? Add it to the `COPY` line in `Dockerfile` first, then rebuild.
 
 ## Done List

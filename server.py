@@ -11,6 +11,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -28,6 +29,21 @@ DEFAULT_MODELS = ["muse-spark", "laya", "decider"]
 # Matches com.user.kanban-sweep plist StartInterval.
 SWEEP_INTERVAL_SECONDS = 30
 SWEEP_HEARTBEAT = os.path.join(KANBAN_DIR, ".sweep-heartbeat")
+
+# Generic ticket id: letter-first prefix + digits. Legacy T- and configured
+# prefixes both match, so old cards keep working with no migration.
+TICKET_ID = r"[A-Za-z][A-Za-z0-9]*-\d+"
+DEFAULT_TICKET_PREFIX = "T"
+_TICKET_PREFIX_RE = re.compile(r"[A-Z][A-Z0-9]{0,15}")
+
+
+def normalize_ticket_prefix(value):
+    """Uppercase, validated prefix. Raises ValueError when invalid."""
+    p = str(value).strip().upper()
+    if not _TICKET_PREFIX_RE.fullmatch(p):
+        raise ValueError(
+            "ticketPrefix must be 1-16 chars, start with a letter, letters/digits only")
+    return p
 
 
 def sweep_status():
@@ -48,15 +64,18 @@ def sweep_status():
 
 
 _MODEL_CACHE = {"at": 0.0, "items": []}
-MODEL_CACHE_TTL = 3600.0
 LEGACY_MODEL_MATCH = {"muse-spark": "opencode-go/muse-spark-1.3-contributor"}
 
 
+def _same_day(a, b):
+    la, lb = time.localtime(a), time.localtime(b)
+    return (la.tm_year, la.tm_yday) == (lb.tm_year, lb.tm_yday)
+
+
 def fetch_opencode_models():
-    """Live list replicating the OpenCode model selector. Cached 1h."""
-    import time
+    """Live list replicating the OpenCode model selector. Cached until midnight."""
     now = time.time()
-    if _MODEL_CACHE["items"] and now - _MODEL_CACHE["at"] < MODEL_CACHE_TTL:
+    if _MODEL_CACHE["items"] and _same_day(_MODEL_CACHE["at"], now):
         return list(_MODEL_CACHE["items"])
     try:
         r = subprocess.run(["opencode", "models"], capture_output=True, text=True, timeout=25)
@@ -86,10 +105,13 @@ SWEEP_LOCK_STALE_SECONDS = 2700
 
 
 def reap_dead_badges(pid, board_path, board):
-    """Auto-repair on read: a 'working' badge whose sweep lock is missing or
-    older than the stale threshold is a dead run (kill/reboot/sleep). The
-    sweep holds its lock for the whole run, so a lock-free working badge has
-    no other explanation. Returns True when the board was repaired."""
+    """Auto-repair on read: a 'working' badge whose sweep lock exists but is
+    older than the stale threshold is a dead run (kill/reboot/sleep).
+    A missing lock proves nothing: the sweep runs on the host while this
+    server runs in a container with its own /tmp, so a lock-free working
+    badge is the normal live case here. The host sweep (which can see its
+    own locks) owns that reap; this side only clears provably stale locks.
+    Returns True when the board was repaired."""
     repaired = False
     for a in board.get("agents", []):
         if a.get("status") != "working":
@@ -99,7 +121,7 @@ def reap_dead_badges(pid, board_path, board):
                 "/tmp/kanban-sweep-%s-%s.lock" % (pid, a.get("id"))).st_mtime
             live = age < SWEEP_LOCK_STALE_SECONDS
         except OSError:
-            live = False
+            continue  # lock invisible from here (container/host split): not ours to reap
         if not live:
             a["status"] = "idle"
             a["task"] = None
@@ -114,8 +136,6 @@ def reap_dead_badges(pid, board_path, board):
     return repaired
 
 
-def load_models():
-    """Defaults replicate the OpenCode selector; file persists selection."""
 def load_models():
     """Defaults replicate the OpenCode selector; file persists selection."""
     live = fetch_opencode_models()
@@ -187,24 +207,264 @@ def ensure_board(board_dir):
                 f.write("# Done (append-only)\n")
         except OSError as ex:
             raise RuntimeError("cannot seed DONE.md: %s" % ex)
+    # Keep generated board state out of version control.
+    try:
+        root = os.path.dirname(os.path.abspath(board_dir))
+        gi = os.path.join(root, ".gitignore")
+        entry = os.path.basename(os.path.abspath(board_dir)) + "/"
+        lines = []
+        if os.path.exists(gi):
+            with open(gi) as f:
+                lines = f.read().splitlines()
+        if entry not in [ln.strip() for ln in lines]:
+            with open(gi, "a") as f:
+                if lines and not lines[-1].strip() == "":
+                    f.write("\n")
+                f.write(entry + "\n")
+    except OSError:
+        pass
     return board_dir
+
+
+def normalize_favorite_models(value):
+    """Trim, drop non-strings and duplicates, keep order."""
+    if not isinstance(value, list):
+        return []
+    out = []
+    for item in value:
+        if not isinstance(item, str):
+            continue
+        model = item.strip()
+        if model and model not in out:
+            out.append(model)
+    return out
+
+
+def load_board_settings(board_dir):
+    try:
+        with open(os.path.join(board_dir, "settings.json")) as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {"syncedRetentionDays": 90, "deletedArchived": [],
+                "deletedArchivedCount": 0, "ticketPrefix": DEFAULT_TICKET_PREFIX,
+                "selectedModel": "", "favoriteModels": []}
+    try:
+        days = int(data.get("syncedRetentionDays", 90))
+    except (TypeError, ValueError):
+        days = 90
+    deleted = data.get("deletedArchived", [])
+    # back-compat: old int count with no records
+    if isinstance(deleted, int):
+        deleted = []
+    if not isinstance(deleted, list):
+        deleted = []
+    try:
+        prefix = normalize_ticket_prefix(data.get("ticketPrefix", DEFAULT_TICKET_PREFIX))
+    except ValueError:
+        prefix = DEFAULT_TICKET_PREFIX
+    selected_model = str(data.get("selectedModel", "") or "").strip()
+    favorite_models = normalize_favorite_models(data.get("favoriteModels", []))
+    return {"syncedRetentionDays": max(0, days),
+            "deletedArchived": deleted,
+            "deletedArchivedCount": len(deleted),
+            "ticketPrefix": prefix,
+            "selectedModel": selected_model,
+            "favoriteModels": favorite_models}
+
+
+# settings.json is read-modify-written by concurrent request threads; one lock
+# keeps a model selection from clobbering a retention/ticket-prefix update.
+_SETTINGS_LOCK = threading.Lock()
+
+
+def save_board_settings(board_dir, days=None, ticketPrefix=None, selectedModel=None,
+                        favoriteModels=None):
+    """Persist settings, overriding only the fields given. Existing values
+    (retention, deletedArchived, prefix, selected model, favorites) are preserved otherwise."""
+    path = os.path.join(board_dir, "settings.json")
+    with _SETTINGS_LOCK:
+        try:
+            with open(path) as f:
+                prev = json.load(f)
+            if not isinstance(prev, dict):
+                prev = {}
+        except (OSError, ValueError, TypeError):
+            prev = {}
+        if days is None:
+            try:
+                days = int(prev.get("syncedRetentionDays", 90))
+            except (TypeError, ValueError):
+                days = 90
+        days = max(0, int(days))
+        deleted = prev.get("deletedArchived", [])
+        if isinstance(deleted, int) or not isinstance(deleted, list):
+            deleted = []
+        if ticketPrefix is None:
+            try:
+                ticketPrefix = normalize_ticket_prefix(
+                    prev.get("ticketPrefix", DEFAULT_TICKET_PREFIX))
+            except ValueError:
+                ticketPrefix = DEFAULT_TICKET_PREFIX
+        else:
+            ticketPrefix = normalize_ticket_prefix(ticketPrefix)
+        if selectedModel is None:
+            selectedModel = str(prev.get("selectedModel", "") or "").strip()
+        else:
+            selectedModel = str(selectedModel or "").strip()
+        if favoriteModels is None:
+            favoriteModels = normalize_favorite_models(prev.get("favoriteModels", []))
+        else:
+            favoriteModels = normalize_favorite_models(favoriteModels)
+        with open(path, "w") as f:
+            json.dump({"syncedRetentionDays": days,
+                       "ticketPrefix": ticketPrefix,
+                       "selectedModel": selectedModel,
+                       "favoriteModels": favoriteModels,
+                       "deletedArchived": deleted,
+                       "updated": datetime.now(timezone.utc).isoformat()}, f, indent=2)
+    return {"syncedRetentionDays": days, "ticketPrefix": ticketPrefix,
+            "selectedModel": selectedModel, "favoriteModels": favoriteModels,
+            "deletedArchived": deleted, "deletedArchivedCount": len(deleted)}
+
+
+def record_deleted_archived(board_dir, records):
+    """Persist deleted archived records so the modal keeps them with a
+    'file deleted' indication. File deletes only remove the file."""
+    if not records:
+        return 0
+    path = os.path.join(board_dir, "settings.json")
+    with _SETTINGS_LOCK:
+        try:
+            with open(path) as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            data = {}
+        deleted = data.get("deletedArchived", [])
+        if isinstance(deleted, int) or not isinstance(deleted, list):
+            deleted = []
+        seen = {r.get("id") for r in deleted if isinstance(r, dict)}
+        for r in records:
+            if r.get("id") not in seen:
+                deleted.append(r)
+                seen.add(r.get("id"))
+        data["deletedArchived"] = deleted[-200:]
+        data["updated"] = datetime.now(timezone.utc).isoformat()
+        if "syncedRetentionDays" not in data:
+            data["syncedRetentionDays"] = 90
+        try:
+            with open(path, "w") as f:
+                json.dump(data, f, indent=2)
+        except OSError:
+            pass
+        return len(data["deletedArchived"])
+
+
+def bump_deleted_archived(board_dir, n=1):
+    return record_deleted_archived(
+        board_dir, [{"id": "?", "title": "", "n": n,
+                     "deletedAt": datetime.now(timezone.utc).isoformat()}
+                    for _ in range(max(0, n))])
+
+
+def card_meta(tid, text):
+    """id/title/goal/synced snapshot for a deleted archived record."""
+    tm = re.search(r"^#\s*" + TICKET_ID + r"\s*-\s*(.+)$", text, re.M)
+    gm = re.search(r"(?m)^-\s*Goal:[ \t]*(.*)$", text)
+    return {"id": tid,
+            "title": tm.group(1).strip() if tm else tid,
+            "goal": gm.group(1).strip() if gm else "",
+            "synced": False,
+            "deletedAt": datetime.now(timezone.utc).isoformat()}
+
+
+def prune_synced(board_dir):
+    """Delete archived+synced MD files past retention. Returns [ids]."""
+    days = load_board_settings(board_dir)["syncedRetentionDays"]
+    if days <= 0:
+        return []
+    cutoff = time.time() - days * 86400
+    specs_text = ""
+    try:
+        specs_path = os.path.join(os.path.dirname(os.path.abspath(board_dir)), "specs.md")
+        if os.path.exists(specs_path):
+            with open(specs_path) as f:
+                specs_text = f.read()
+    except OSError:
+        pass
+    removed = []
+    for p in glob.glob(os.path.join(board_dir, "*.md")):
+        m = re.match(r"(" + TICKET_ID + r")", os.path.basename(p))
+        if not m:
+            continue
+        tid = m.group(1)
+        try:
+            with open(p) as f:
+                text = f.read()
+        except OSError:
+            continue
+        sm = re.search(r"(?m)^-\s*State:[ \t]*(.*)$", text)
+        am = re.search(r"(?m)^-\s*Archived:[ \t]*(.*)$", text)
+        if (sm.group(1).strip() if sm else "") != "Done":
+            continue
+        if (am.group(1).strip().lower() if am else "") not in ("yes", "true", "1"):
+            continue
+        if tid not in specs_text and ("(%s)" % tid) not in specs_text:
+            continue
+        dm = re.search(r"(?m)^-\s*Done at:[ \t]*(.*)$", text)
+        um = re.search(r"(?m)^-\s*Updated at:[ \t]*(.*)$", text)
+        ts = None
+        for raw in ((dm.group(1).strip() if dm else ""),
+                    (um.group(1).strip() if um else "")):
+            if not raw:
+                continue
+            try:
+                dt = datetime.fromisoformat(raw)
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                ts = dt.timestamp()
+                break
+            except ValueError:
+                continue
+        if ts is None:
+            try:
+                ts = os.stat(p).st_mtime
+            except OSError:
+                continue
+        if ts < cutoff:
+            meta = card_meta(tid, text)
+            meta["synced"] = True
+            try:
+                os.remove(p)
+                removed.append(meta)
+            except OSError:
+                pass
+    if removed:
+        record_deleted_archived(board_dir, removed)
+        try:
+            resync_board(board_dir)
+        except RuntimeError:
+            pass
+    return [r["id"] for r in removed]
 
 
 def next_task_id(board_dir=None):
     d = os.path.abspath(board_dir) if board_dir else KANBAN_DIR
+    prefix = load_board_settings(d)["ticketPrefix"]
+    # Each prefix has its own sequence: a prefix change starts that prefix at 0
+    # (e.g. last T-000100, prefix CAN -> CAN-000000).
     best = -1
-    for p in glob.glob(os.path.join(d, "T-*.md")):
-        m = re.match(r"T-(\d+)", os.path.basename(p))
+    for p in glob.glob(os.path.join(d, prefix + "-*.md")):
+        m = re.match(re.escape(prefix) + r"-(\d+)", os.path.basename(p))
         if m:
             best = max(best, int(m.group(1)))
     done_path = os.path.join(d, "DONE.md")
     try:
         with open(done_path) as f:
-            for m in re.finditer(r"T-(\d+)", f.read()):
+            for m in re.finditer(re.escape(prefix) + r"-(\d+)", f.read()):
                 best = max(best, int(m.group(1)))
     except OSError:
         pass
-    return "T-%06d" % (best + 1)
+    return "%s-%06d" % (prefix, best + 1)
 PROJECTS_ROOT = os.environ.get("PROJECTS_ROOT", "/projects")
 HOST_PREFIX = "/Volumes/PANDORA/PROJECTS"
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
@@ -254,12 +514,20 @@ class Handler(SimpleHTTPRequestHandler):
             return send_json(self, 200, load_models())
         if parsed.path == "/api/sweep-status":
             return send_json(self, 200, sweep_status())
+        if parsed.path == "/api/settings":
+            d = self.board_dir()
+            if d is None:
+                return
+            return send_json(self, 200, load_board_settings(d))
         if parsed.path == "/api/tasks/search":
             q = parse_qs(parsed.query).get("q", [""])[0]
             return self.search_tasks(q)
         m = re.fullmatch(r"/api/projects/([A-Za-z0-9][A-Za-z0-9._-]{0,63})/board", parsed.path)
         if m:
             return self.project_board(m.group(1))
+        m = re.fullmatch(r"/api/projects/([A-Za-z0-9][A-Za-z0-9._-]{0,63})/specs", parsed.path)
+        if m:
+            return self.project_specs(m.group(1))
         if parsed.path == "/board.html":
             return send_json(self, 410, {"error": "board.html retired; use /"})
         target = os.path.join(ROOT, parsed.path.lstrip("/"))
@@ -322,12 +590,35 @@ class Handler(SimpleHTTPRequestHandler):
             return send_json(self, 404, {"error": "board unavailable for project: " + pid})
         board_path = os.path.join(board_dir, "board.json")
         try:
+            prune_synced(board_dir)
             with open(board_path) as f:
                 board = json.load(f)
         except (OSError, ValueError):
             return send_json(self, 404, {"error": "board unavailable for project: " + pid})
         reap_dead_badges(pid, board_path, board)
         return send_json(self, 200, {"id": pid, "local": True, "board": board})
+
+    def project_specs(self, pid):
+        # Read-only specs.md content for a registered project (sync artifact).
+        proj = next((p for p in load_projects().get("projects", [])
+                     if p.get("id") == pid), None)
+        if not proj:
+            return send_json(self, 404, {"error": "unknown project: " + pid})
+        directory = self.resolve_project_dir(proj.get("directory") or "")
+        try:
+            if os.path.samefile(directory, ROOT):
+                directory = ROOT
+        except OSError:
+            pass
+        specs_path = os.path.join(directory, "specs.md")
+        try:
+            with open(specs_path, encoding="utf-8") as f:
+                content = f.read()
+            return send_json(self, 200, {"project": pid, "path": "specs.md", "exists": True, "content": content})
+        except FileNotFoundError:
+            return send_json(self, 200, {"project": pid, "path": "specs.md", "exists": False, "content": ""})
+        except OSError as ex:
+            return send_json(self, 500, {"error": str(ex)})
 
     def search_tasks(self, q):
         q = (q or "").strip()
@@ -352,11 +643,11 @@ class Handler(SimpleHTTPRequestHandler):
         # Remove from the registry only. The directory on disk is untouched.
         parts = urlparse(self.path).path.strip("/").split("/")
         if len(parts) == 4 and parts[0] == "api" and parts[1] == "tasks" and parts[3] == "trigger":
-            if not re.fullmatch(r"T-\d+", parts[2]):
+            if not re.fullmatch(TICKET_ID, parts[2]):
                 return send_json(self, 400, {"error": "invalid task id"})
             return self.clear_trigger(parts[2])
         if len(parts) == 3 and parts[0] == "api" and parts[1] == "tasks":
-            if not re.fullmatch(r"T-\d+", parts[2]):
+            if not re.fullmatch(TICKET_ID, parts[2]):
                 return send_json(self, 400, {"error": "invalid task id"})
             return self.delete_task(parts[2])
         if len(parts) != 3 or parts[0] != "api" or parts[1] != "projects":
@@ -374,6 +665,34 @@ class Handler(SimpleHTTPRequestHandler):
         with open(PROJECTS_FILE, "w") as f:
             json.dump(store, f, indent=2)
         return send_json(self, 200, {"removed": pid})
+
+    def do_PATCH(self):
+        # Update registry fields of one project. id/directory/board never change.
+        parts = urlparse(self.path).path.strip("/").split("/")
+        if len(parts) != 3 or parts[0] != "api" or parts[1] != "projects":
+            return send_json(self, 404, {"error": "not found"})
+        pid = parts[2]
+        if not ID_RE.match(pid):
+            return send_json(self, 400, {"error": "invalid project id"})
+        data = self.read_json_body()
+        if data is None:
+            return send_json(self, 400, {"error": "invalid JSON"})
+        if not isinstance(data, dict):
+            return send_json(self, 400, {"error": "invalid JSON body"})
+        name = str(data.get("name") or "").strip()
+        if not name:
+            return send_json(self, 400, {"error": "name is required"})
+        description = str(data.get("description") or "").strip()
+        store = load_projects()
+        entry = next((p for p in store.get("projects", []) if p.get("id") == pid), None)
+        if entry is None:
+            return send_json(self, 404, {"error": "project not registered: " + pid})
+        entry["name"] = name
+        entry["description"] = description
+        store["updated"] = datetime.now(timezone.utc).isoformat()
+        with open(PROJECTS_FILE, "w") as f:
+            json.dump(store, f, indent=2)
+        return send_json(self, 200, entry)
 
     def task_path(self, tid, board_dir=None):
         d = os.path.abspath(board_dir) if board_dir else KANBAN_DIR
@@ -517,31 +836,58 @@ class Handler(SimpleHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/api/tasks":
             return self.create_task()
-        m = re.fullmatch(r"/api/tasks/(T-\d+)/trigger", path)
+        m = re.fullmatch(r"/api/tasks/(" + TICKET_ID + r")/trigger", path)
         if m:
             return self.set_trigger(m.group(1))
-        m = re.fullmatch(r"/api/tasks/(T-\d+)/stop", path)
+        m = re.fullmatch(r"/api/tasks/(" + TICKET_ID + r")/stop", path)
         if m:
             return self.stop_task(m.group(1))
-        m = re.fullmatch(r"/api/tasks/(T-\d+)/restart", path)
+        m = re.fullmatch(r"/api/tasks/(" + TICKET_ID + r")/restart", path)
         if m:
             return self.restart_task(m.group(1))
-        m = re.fullmatch(r"/api/tasks/(T-\d+)/sync", path)
+        m = re.fullmatch(r"/api/tasks/(" + TICKET_ID + r")/sync", path)
         if m:
             return self.sync_task(m.group(1))
-        m = re.fullmatch(r"/api/tasks/(T-\d+)/archive", path)
+        m = re.fullmatch(r"/api/tasks/(" + TICKET_ID + r")/archive", path)
         if m:
             return self.archive_task(m.group(1))
-        m = re.fullmatch(r"/api/tasks/(T-\d+)/answers", path)
+        m = re.fullmatch(r"/api/tasks/(" + TICKET_ID + r")/answers", path)
         if m:
             return self.submit_answers(m.group(1))
-        m = re.fullmatch(r"/api/tasks/(T-\d+)/steer", path)
+        m = re.fullmatch(r"/api/tasks/(" + TICKET_ID + r")/steer", path)
         if m:
             return self.steer_task(m.group(1))
-        m = re.fullmatch(r"/api/tasks/(T-\d+)/edit", path)
+        m = re.fullmatch(r"/api/tasks/(" + TICKET_ID + r")/edit", path)
         if m:
             return self.edit_task(m.group(1))
+        if path == "/api/settings":
+            d = self.board_dir()
+            if d is None:
+                return
+            data = self.read_json_body()
+            if data is None:
+                return send_json(self, 400, {"error": "invalid JSON"})
+            kwargs = {}
+            if "syncedRetentionDays" in data:
+                kwargs["days"] = data.get("syncedRetentionDays")
+            if "ticketPrefix" in data:
+                kwargs["ticketPrefix"] = data.get("ticketPrefix")
+            if "favoriteModels" in data:
+                if not isinstance(data.get("favoriteModels"), list):
+                    return send_json(self, 400, {"error": "favoriteModels must be a list"})
+                kwargs["favoriteModels"] = data.get("favoriteModels")
+            try:
+                saved = save_board_settings(d, **kwargs)
+            except (TypeError, ValueError) as ex:
+                msg = "syncedRetentionDays must be a number"
+                if "ticketPrefix" in kwargs:
+                    msg = str(ex) if isinstance(ex, ValueError) else msg
+                return send_json(self, 400, {"error": msg})
+            return send_json(self, 200, saved)
         if path == "/api/models":
+            d = self.board_dir()
+            if d is None:
+                return
             data = self.read_json_body()
             if data is None:
                 return send_json(self, 400, {"error": "invalid JSON"})
@@ -549,24 +895,10 @@ class Handler(SimpleHTTPRequestHandler):
             models = load_models()
             if selected not in models["defaults"]:
                 return send_json(self, 400, {"error": "unknown model: " + selected})
-            body = json.dumps({"defaults": models["defaults"], "selected": selected,
-                               "updated": datetime.now(timezone.utc).isoformat()}, indent=2)
-            tmp = MODELS_FILE + ".tmp"
             try:
-                try:
-                    with open(tmp, "w") as f:
-                        f.write(body)
-                    os.replace(tmp, MODELS_FILE)
-                except OSError:
-                    # Bind-mounted file (EBUSY/EXDEV on rename): write in place.
-                    try:
-                        os.unlink(tmp)
-                    except OSError:
-                        pass
-                    with open(MODELS_FILE, "w") as f:
-                        f.write(body)
+                save_board_settings(d, selectedModel=selected)
             except OSError as ex:
-                return send_json(self, 500, {"error": "cannot save models: %s" % ex})
+                return send_json(self, 500, {"error": "cannot save model: %s" % ex})
             return send_json(self, 200, {"defaults": models["defaults"], "selected": selected})
         if path != "/api/projects":
             return send_json(self, 404, {"error": "not found"})
@@ -588,8 +920,17 @@ class Handler(SimpleHTTPRequestHandler):
         if directory.startswith(HOST_PREFIX):
             # 1 directory = 1 project: create the folder when the user picks
             # a name that does not exist yet (browser pickers hide real paths).
-            target = os.path.join(
-                PROJECTS_ROOT, directory[len(HOST_PREFIX):].lstrip("/"))
+            # normpath + containment: basename-only checks cannot catch .. in
+            # the middle of the path, which would escape PROJECTS_ROOT.
+            # Reject .. segments outright: normpath would collapse a/../b
+            # back inside the root and hide the traversal attempt.
+            suffix = directory[len(HOST_PREFIX):].lstrip("/")
+            if ".." in suffix.split(os.sep):
+                return send_json(self, 400, {"error": "directory escapes the projects root: .. segments are not allowed"})
+            target = os.path.normpath(os.path.join(PROJECTS_ROOT, suffix))
+            root = os.path.normpath(PROJECTS_ROOT)
+            if target != root and not target.startswith(root + os.sep):
+                return send_json(self, 400, {"error": "directory escapes the projects root"})
             try:
                 os.makedirs(target, exist_ok=True)
             except OSError as ex:
@@ -602,8 +943,7 @@ class Handler(SimpleHTTPRequestHandler):
         # Every project gets a managed kanban/ (initialized even for empty dirs).
         try:
             if directory.startswith(HOST_PREFIX):
-                ensure_board(os.path.join(
-                    PROJECTS_ROOT, directory[len(HOST_PREFIX):].lstrip("/"), "kanban"))
+                ensure_board(os.path.join(target, "kanban"))
             else:
                 ensure_board(os.path.join(directory, "kanban"))
         except RuntimeError as ex:
@@ -626,6 +966,53 @@ class Handler(SimpleHTTPRequestHandler):
         except ValueError:
             return None
 
+    @staticmethod
+    def _task_file_by_id(kanban_dir, tid):
+        matches = glob.glob(os.path.join(kanban_dir, "%s-*.md" % tid))
+        if matches:
+            return matches[0]
+        try:
+            prefix, num = tid.split("-", 1)
+            n = int(num)
+        except ValueError:
+            return None
+        prefix = prefix.upper()
+        # Match on (prefix, number), never number alone: BUG-1 and T-1 differ.
+        for p in glob.glob(os.path.join(kanban_dir, "*-*.md")):
+            m = re.match(r"([A-Za-z][A-Za-z0-9]*)-(\d+)-", os.path.basename(p))
+            if m and m.group(1).upper() == prefix and int(m.group(2)) == n:
+                return p
+        return None
+
+    @staticmethod
+    def normalize_blocked_by(value, kanban_dir, self_tid=None):
+        if value is None:
+            return ""
+        if isinstance(value, list):
+            parts = value
+        elif isinstance(value, str):
+            parts = value.split(",")
+        else:
+            raise ValueError("blockedBy must be a string or list")
+        out = []
+        seen = set()
+        for raw in parts:
+            s = str(raw).strip()
+            if not s:
+                continue
+            m = re.fullmatch(r"([A-Za-z][A-Za-z0-9]*)-(\d+)", s)
+            if not m:
+                raise ValueError("invalid blocker id: %s" % s)
+            tid = "%s-%06d" % (m.group(1).upper(), int(m.group(2)))
+            if self_tid and tid == self_tid:
+                raise ValueError("self-reference: %s" % tid)
+            if not Handler._task_file_by_id(kanban_dir, tid):
+                raise ValueError("unknown blocker id: %s" % tid)
+            if tid not in seen:
+                seen.add(tid)
+                out.append(tid)
+        return ", ".join(out)
+
     def create_task(self):
         # Add-backlog modal target: writes the task card, rebuilds the board.
         d = self.board_dir()
@@ -639,16 +1026,21 @@ class Handler(SimpleHTTPRequestHandler):
         ac = [a.strip() for a in (data.get("ac") or []) if a.strip()]
         if not title and not goal:
             return send_json(self, 400, {"error": "title or goal is required"})
-        # max existing id across kanban/ and DONE.md (empty store => -1)
+        try:
+            blocked_by = self.normalize_blocked_by(data.get("blockedBy"), d)
+        except ValueError as ex:
+            return send_json(self, 400, {"error": str(ex)})
+        # max existing id for the configured prefix across kanban/ and DONE.md
+        prefix = load_board_settings(d)["ticketPrefix"]
         best = -1
-        for p in glob.glob(os.path.join(d, "T-*.md")):
-            m = re.match(r"T-(\d+)", os.path.basename(p))
+        for p in glob.glob(os.path.join(d, prefix + "-*.md")):
+            m = re.match(re.escape(prefix) + r"-(\d+)", os.path.basename(p))
             if m:
                 best = max(best, int(m.group(1)))
         done_path = os.path.join(d, "DONE.md")
         try:
             with open(done_path) as f:
-                for m in re.finditer(r"T-(\d+)", f.read()):
+                for m in re.finditer(re.escape(prefix) + r"-(\d+)", f.read()):
                     best = max(best, int(m.group(1)))
         except OSError:
             pass
@@ -658,7 +1050,7 @@ class Handler(SimpleHTTPRequestHandler):
             title = "Untitled"
         # atomic O_CREAT|O_EXCL open loop, bounded retries
         for attempt in range(100):
-            tid = "T-%06d" % (best + 1 + attempt)
+            tid = "%s-%06d" % (prefix, best + 1 + attempt)
             path = os.path.join(d, "%s-%s.md" % (tid, slug))
             try:
                 fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
@@ -672,6 +1064,7 @@ class Handler(SimpleHTTPRequestHandler):
                      "- Picked up by:", "- First challenged by:",
                      "- Updated at: %s" % datetime.now(timezone.utc).isoformat(),
                      "- Goal: %s" % goal,
+                     "- Blocked by: %s" % blocked_by,
                      "- Acceptance criteria:"]
             lines += ["  - [ ] %s" % a for a in ac] or ["  - [ ] TBD"]
             lines += ["- Plan: (filled by Planner)",
@@ -686,7 +1079,7 @@ class Handler(SimpleHTTPRequestHandler):
             except RuntimeError as ex:
                 return send_json(self, 500, {"error": str(ex)})
             return send_json(self, 201, {"id": tid, "title": title})
-        return send_json(self, 409, {"error": "task already exists: T-%06d" % (best + 1)})
+        return send_json(self, 409, {"error": "task already exists: %s-%06d" % (prefix, best + 1)})
 
     def edit_task(self, tid):
         # Backlog-only edit: updates core fields, preserves runner metadata.
@@ -706,10 +1099,17 @@ class Handler(SimpleHTTPRequestHandler):
             return send_json(self, 404, {"error": "task not found: " + tid})
         if self.task_state(path) != "Backlog":
             return send_json(self, 409, {"error": "edit allowed only in Backlog"})
+        if "blockedBy" in data:
+            try:
+                blocked_by = self.normalize_blocked_by(data.get("blockedBy"), d, self_tid=tid)
+            except ValueError as ex:
+                return send_json(self, 400, {"error": str(ex)})
+        else:
+            blocked_by = None
         with open(path) as f:
             text = f.read()
         # Title: first heading line.
-        text, n = re.subn(r"(?m)^#\s+T-\d+\s+-\s+.*$", "# %s - %s" % (tid, title), text, count=1)
+        text, n = re.subn(r"(?m)^#\s*" + TICKET_ID + r"\s+-\s+.*$", "# %s - %s" % (tid, title), text, count=1)
         if n == 0:
             text = "# %s - %s\n%s" % (tid, title, text)
         # Goal field.
@@ -718,8 +1118,29 @@ class Handler(SimpleHTTPRequestHandler):
             text = re.sub(r"(?m)^-\s*Goal:.*$", goal_line, text)
         else:
             text = text.rstrip("\n") + "\n" + goal_line + "\n"
+        # Blocked by field (explicit key only).
+        if blocked_by is not None:
+            bb_line = "- Blocked by: %s" % blocked_by
+            if re.search(r"(?m)^-\s*Blocked by:", text):
+                text = re.sub(r"(?m)^-\s*Blocked by:.*$", bb_line, text)
+            else:
+                # insert after Goal for stable ordering
+                text = re.sub(r"(?m)^(-\s*Goal:.*$)", r"\1\n" + bb_line, text, count=1)
         # Acceptance criteria block: replace until next top-level "- " field.
-        ac_lines = ["  - [ ] %s" % a for a in ac] or ["  - [ ] TBD"]
+        # Preserve existing [x] marks for unchanged items (matched in order).
+        existing = {}
+        m_ac = re.search(r"(?m)^-\s*Acceptance criteria:\s*\n((?:[ \t]+- \[[ xX]\][^\n]*\n?)*)", text)
+        if m_ac:
+            for line in m_ac.group(1).splitlines():
+                mm = re.match(r"\s*-\s*\[([ xX])\]\s*(.+)$", line)
+                if mm:
+                    existing.setdefault(mm.group(2).strip(), []).append(mm.group(1).lower() == "x")
+        ac_lines = []
+        for a in ac:
+            marks = existing.get(a)
+            done = marks.pop(0) if marks else False
+            ac_lines.append("  - [%s] %s" % ("x" if done else " ", a))
+        ac_lines = ac_lines or ["  - [ ] TBD"]
         ac_block = "- Acceptance criteria:\n" + "\n".join(ac_lines)
         if re.search(r"(?m)^-\s*Acceptance criteria:\s*$", text):
             text = re.sub(
@@ -748,6 +1169,8 @@ class Handler(SimpleHTTPRequestHandler):
         # Manual agent trigger: flags the card for the agent owning the
         # next gate (also clears any auto-request hold). The sweep consumes
         # the flag headlessly; the web UI never invokes subagents directly.
+        # Blocked cards are rejected here too: the sweep would only leave
+        # them queued, so fail fast with the pending blockers named.
         d = self.board_dir()
         if d is None:
             return
@@ -762,6 +1185,9 @@ class Handler(SimpleHTTPRequestHandler):
             return send_json(self, 400, {"error": "unknown agent: " + agent})
         if agent != NEXT_AGENT.get(self.task_state(path)):
             return send_json(self, 409, {"error": "%s does not own the next gate for %s" % (agent, tid)})
+        pending = self._pending_blockers(d, path)
+        if pending:
+            return send_json(self, 409, {"error": "%s is blocked by %s" % (tid, ", ".join(pending))})
         self.set_field_line(path, "Hold", "")
         self.set_trigger_line(path, agent)
         try:
@@ -769,6 +1195,17 @@ class Handler(SimpleHTTPRequestHandler):
         except RuntimeError as ex:
             return send_json(self, 500, {"error": str(ex)})
         return send_json(self, 200, {"id": tid, "trigger": agent})
+
+    @staticmethod
+    def _is_synced(board_dir, tid):
+        try:
+            specs_path = os.path.join(
+                os.path.dirname(os.path.abspath(board_dir)), "specs.md")
+            with open(specs_path) as f:
+                specs_text = f.read()
+        except OSError:
+            return False
+        return tid in specs_text or ("(%s)" % tid) in specs_text
 
     @staticmethod
     def task_state(path):
@@ -780,12 +1217,42 @@ class Handler(SimpleHTTPRequestHandler):
         return "Backlog"
 
     @staticmethod
+    def _pending_blockers(board_dir, path):
+        # Blocker ids whose cards are not Done. Missing/unreadable cards
+        # count as pending (same fail-closed rule as the sweep scripts).
+        try:
+            with open(path) as f:
+                text = f.read()
+        except OSError:
+            return []
+        m = re.search(r"(?m)^-\s*Blocked by:[ \t]*(.*)$", text)
+        raw = m.group(1).strip() if m else ""
+        ids = [p.strip() for p in raw.split(",") if p.strip()] if raw else []
+        pending = []
+        for bid in ids:
+            matches = glob.glob(os.path.join(board_dir, bid + "-*.md"))
+            state = ""
+            if matches:
+                try:
+                    with open(matches[0]) as f:
+                        for line in f:
+                            sm = re.match(r"^-\s*State:[ \t]*(.*)$", line)
+                            if sm:
+                                state = sm.group(1).strip()
+                                break
+                except OSError:
+                    pass
+            if state != "Done":
+                pending.append(bid)
+        return pending
+
+    @staticmethod
     def set_field_line(path, name, value):
         with open(path) as f:
             text = f.read()
         line = "- %s:%s" % (name, (" " + value) if value else "")
         if re.search(r"(?m)^-\s*" + re.escape(name) + r":", text):
-            text = re.sub(r"(?m)^-\s*" + re.escape(name) + r":.*$", line, text)
+            text = re.sub(r"(?m)^-\s*" + re.escape(name) + r":.*$", lambda m: line, text)
         else:
             text = line + "\n" + text
         if name != "Updated at":
@@ -907,7 +1374,20 @@ class Handler(SimpleHTTPRequestHandler):
             return send_json(self, 404, {"error": "task not found: " + tid})
         state = self.task_state(path)
         if state == "Done":
-            return send_json(self, 409, {"error": "cannot restart a Done task"})
+            # Re-run a Done ticket from Planned: unarchive, reset, queue challenger.
+            self._clear_task_lock(tid)
+            self._idle_task_in_board(tid, d)
+            self.set_field_line(path, "State", "Planned")
+            self.set_field_line(path, "Archived", "")
+            self.set_field_line(path, "Model", "")
+            self.set_field_line(path, "Hold", "")
+            self.set_trigger_line(path, "kanban-challenger")
+            try:
+                resync_board(d)
+            except RuntimeError as ex:
+                return send_json(self, 500, {"error": str(ex)})
+            return send_json(self, 200, {"id": tid, "state": "Planned",
+                                         "trigger": "kanban-challenger", "model": "updated"})
         qstate, agent = self._queue_target(state)
         if not agent:
             return send_json(self, 409, {"error": "task has no queueable agent in state: " + state})
@@ -925,21 +1405,31 @@ class Handler(SimpleHTTPRequestHandler):
         return send_json(self, 200, {"id": tid, "state": qstate, "trigger": agent, "model": "updated"})
 
     def delete_task(self, tid):
-        # Delete a task card only while it is not Done. The card is the ticket.
+        # Delete a task card. Non-Done always allowed; Done allowed only
+        # when archived (archive-only or synced cleanup deletes the MD file).
         d = self.board_dir()
         if d is None:
             return
         path = self.task_path(tid, d)
         if not path:
             return send_json(self, 404, {"error": "task not found: " + tid})
+        with open(path) as f:
+            card = f.read()
+        am = re.search(r"(?m)^-\s*Archived:[ \t]*(.*)$", card)
+        archived = (am.group(1).strip().lower() in ("yes", "true", "1")) if am else False
         try:
-            check_deletable(self.task_state(path))
+            check_deletable(self.task_state(path), archived=archived)
         except ValueError as ex:
             return send_json(self, 409, {"error": str(ex)})
         try:
             os.remove(path)
         except OSError as ex:
             return send_json(self, 500, {"error": "cannot delete task: %s" % ex})
+        if archived:
+            meta = card_meta(tid, card)
+            sm2 = re.search(r"(?m)^-\s*State:[ \t]*(.*)$", card)
+            meta["synced"] = self._is_synced(d, tid)
+            record_deleted_archived(d, [meta])
         try:
             resync_board(d)
         except RuntimeError as ex:
@@ -992,7 +1482,7 @@ class Handler(SimpleHTTPRequestHandler):
         specs_path = os.path.join(directory, "specs.md")
         with open(path) as f:
             card = f.read()
-        title_m = re.search(r"^#\s*T-\d+\s*-\s*(.+)$", card, re.M)
+        title_m = re.search(r"^#\s*" + TICKET_ID + r"\s*-\s*(.+)$", card, re.M)
         if title_m:
             title = title_m.group(1).strip()
         else:
@@ -1051,14 +1541,14 @@ class Handler(SimpleHTTPRequestHandler):
         existing = pattern_tid.sub("", existing)
         # also dedup by feature base: find headings whose base == new base
         def find_base_of_heading(h):
-            m = re.match(r"## Spec:\s*(.+?)\s*\(T-\d+\)", h)
+            m = re.match(r"## Spec:\s*(.+?)\s*\(" + TICKET_ID + r"\)", h)
             raw = m.group(1).strip() if m else h
             return spec_base(raw)
         # remove sections whose heading base matches new base
         parts = re.split(r"(?m)(?=^## )", existing)
         kept = []
         for p in parts:
-            hm = re.match(r"(?m)^## Spec:\s*(.+?)\s*\(T-\d+\)", p)
+            hm = re.match(r"(?m)^## Spec:\s*(.+?)\s*\(" + TICKET_ID + r"\)", p)
             if hm and spec_base(hm.group(1).strip()) == base:
                 continue
             kept.append(p)

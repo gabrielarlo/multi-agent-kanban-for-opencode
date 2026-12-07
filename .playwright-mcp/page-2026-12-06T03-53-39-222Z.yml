@@ -1,0 +1,85 @@
+- generic [ref=f38e1]:
+  - generic [ref=f38e3]:
+    - banner [ref=f38e4]:
+      - generic [ref=f38e5]:
+        - generic [ref=f38e6]:
+          - generic [ref=f38e7]: K
+          - generic [ref=f38e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f38e9]
+            - link "← Projects · Kanban Multi-Agent" [ref=f38e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f38e11]:
+          - generic [ref=f38e12]: 11:53:38 AM
+          - generic [ref=f38e13]: live
+          - 'button "Model: opencode-go/subq-savant-1.4-…" [ref=f38e15]'
+          - 'button "Theme: system (click to change)" [ref=f38e16]'
+          - button "Board legend" [ref=f38e19]
+          - button "Settings" [ref=f38e23]
+          - button "Search tickets" [ref=f38e27]
+          - button "Refresh board" [ref=f38e34]
+    - generic [ref=f38e37]:
+      - generic [ref=f38e38]:
+        - heading "Agents — current work" [level=2] [ref=f38e39]
+        - generic [ref=f38e40]: opencode-go/subq-savant-1.4-free
+        - generic [ref=f38e41]: updates every 5s
+      - paragraph [ref=f38e42]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f38e43]: 2s
+        - text: · every 5s.
+    - main [ref=f38e44]:
+      - generic [ref=f38e68]: "Read-only: this board is served by another monitor. Queue, steer, add, delete and sync are disabled here."
+      - generic [ref=f38e69]:
+        - generic [ref=f38e70]:
+          - generic [ref=f38e71]:
+            - text: Backlog
+            - generic [ref=f38e72]: "0"
+          - paragraph [ref=f38e74]: empty
+        - generic [ref=f38e75]:
+          - generic [ref=f38e76]:
+            - text: Planned
+            - generic [ref=f38e77]: "0"
+          - paragraph [ref=f38e79]: empty
+        - generic [ref=f38e80]:
+          - generic [ref=f38e81]:
+            - text: Challenged
+            - generic [ref=f38e82]: "0"
+          - paragraph [ref=f38e84]: empty
+        - generic [ref=f38e85]:
+          - generic [ref=f38e86]:
+            - text: In Progress
+            - generic [ref=f38e87]: "0"
+          - paragraph [ref=f38e89]: empty
+        - generic [ref=f38e90]:
+          - generic [ref=f38e91]:
+            - text: Review
+            - generic [ref=f38e92]: "0"
+          - paragraph [ref=f38e94]: empty
+        - generic [ref=f38e95]:
+          - generic [ref=f38e96]:
+            - text: Done
+            - button "View specs.md" [ref=f38e97]
+            - button "Show archived tickets" [ref=f38e100]
+            - generic [ref=f38e103]: "1"
+          - article [ref=f38e105]:
+            - generic [ref=f38e106]: T-9008
+            - heading "Mobile toast task" [level=3] [ref=f38e107]
+            - button "Preview T-9008" [ref=f38e109]
+    - dialog "Choose model" [ref=f38e114]:
+      - generic [ref=f38e115]:
+        - heading "Choose model" [level=2] [ref=f38e116]
+        - button "Close model picker" [ref=f38e117]
+      - generic [ref=f38e120]:
+        - textbox "Search models" [ref=f38e121]:
+          - /placeholder: Search models...
+          - text: subq-savant
+        - button "Clear model search" [ref=f38e2213]
+      - listbox "Models" [ref=f38e122]:
+        - listitem [ref=f38e883]:
+          - option "opencode/subq-savant-1.4-free" [ref=f38e884]
+          - button "Unfavorite opencode/subq-savant-1.4-free" [pressed] [ref=f38e2217]
+        - listitem [ref=f38e833]:
+          - option "opencode-go/subq-savant-1.4-free" [selected] [ref=f38e834]
+          - button "Favorite opencode-go/subq-savant-1.4-free" [active] [ref=f38e2218]
+  - contentinfo [ref=f38e66]:
+    - link "Terms of use" [ref=f38e67] [cursor=pointer]:
+      - /url: /terms.html

@@ -1,0 +1,143 @@
+- generic [ref=f8e1]:
+  - generic [ref=f8e3]:
+    - banner [ref=f8e4]:
+      - generic [ref=f8e5]:
+        - generic [ref=f8e6]:
+          - generic [ref=f8e7]: K
+          - generic [ref=f8e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f8e9]
+            - link "← Projects · Kanban Multi-Agent" [ref=f8e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f8e11]:
+          - generic [ref=f8e12]: 7:42:45 AM
+          - generic [ref=f8e13]: live
+          - 'button "Model: opencode-go/subq-savant-1.4-…" [ref=f8e15]'
+          - 'button "Theme: system (click to change)" [ref=f8e16]'
+          - button "Board legend" [ref=f8e19]
+          - button "Settings" [active] [ref=f8e23]
+          - button "Search tickets" [ref=f8e27]
+          - button "Add task" [ref=f8e31]
+          - button "Refresh board" [ref=f8e34]
+    - generic [ref=f8e37]:
+      - generic [ref=f8e38]:
+        - heading "Agents — current work" [level=2] [ref=f8e39]
+        - generic [ref=f8e40]: opencode-go/subq-savant-1.4-free
+        - generic [ref=f8e41]: updates every 5s
+        - button "Hide agents" [expanded] [ref=f8e42]
+      - paragraph [ref=f8e45]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f8e46]: 5s
+        - text: · every 5s.
+      - generic [ref=f8e71]:
+        - generic [ref=f8e72]:
+          - generic [ref=f8e73]:
+            - generic [ref=f8e74]: P
+            - generic [ref=f8e75]: Planner
+            - generic [ref=f8e76]: ● idle
+          - generic [ref=f8e77]: KAN-000008 run finished
+        - generic [ref=f8e78]:
+          - generic [ref=f8e79]:
+            - generic [ref=f8e80]: P
+            - generic [ref=f8e81]: Plan Challenger
+            - generic [ref=f8e82]: ● idle
+          - generic [ref=f8e83]: KAN-000008 run finished
+        - generic [ref=f8e84]:
+          - generic [ref=f8e85]:
+            - generic [ref=f8e86]: E
+            - generic [ref=f8e87]: Editor (Coder)
+            - generic [ref=f8e88]: KAN-000008
+          - generic [ref=f8e93]: Picked up KAN-000008
+        - generic [ref=f8e94]:
+          - generic [ref=f8e95]:
+            - generic [ref=f8e96]: R
+            - generic [ref=f8e97]: Reviewer
+            - generic [ref=f8e98]: ● idle
+          - generic [ref=f8e99]: KAN-000006 run finished
+    - main [ref=f8e47]:
+      - generic [ref=f8e100]:
+        - generic [ref=f8e101]:
+          - generic [ref=f8e102]:
+            - text: Backlog
+            - generic [ref=f8e103]: "0"
+          - paragraph [ref=f8e105]: empty
+        - generic [ref=f8e106]:
+          - generic [ref=f8e107]:
+            - text: Planned
+            - generic [ref=f8e108]: "0"
+          - paragraph [ref=f8e110]: empty
+        - generic [ref=f8e111]:
+          - generic [ref=f8e112]:
+            - text: Challenged
+            - generic [ref=f8e113]: "0"
+          - paragraph [ref=f8e115]: empty
+        - generic [ref=f8e116]:
+          - generic [ref=f8e117]:
+            - text: In Progress
+            - generic [ref=f8e118]: "1"
+          - article [ref=f8e120]:
+            - generic [ref=f8e123]: KAN-000008
+            - heading "Make the UI mobile friendly, focus on UX" [level=3] [ref=f8e124]
+            - paragraph [ref=f8e125]: make this mobile friendly focus on ui/ux
+            - generic "opencode-go/subq-savant-1.4-free" [ref=f8e126]
+            - generic [ref=f8e127]:
+              - generic [ref=f8e128]: 0/11 AC
+              - list [ref=f8e129]:
+                - listitem [ref=f8e130]:
+                  - checkbox [disabled] [ref=f8e131]
+                  - generic [ref=f8e132]: "Board page has no horizontal scroll at 390x844 and 1200x900 (`document.documentElement.scrollWidth === clientWidth`)"
+                - listitem [ref=f8e133]:
+                  - checkbox [disabled] [ref=f8e134]
+                  - generic [ref=f8e135]: Projects page has no horizontal scroll at both viewports
+                - listitem [ref=f8e136]:
+                  - button "+ 9 more" [ref=f8e137]
+            - group [ref=f8e138]:
+              - 'generic "Challenge: approve (auto-sweep): must-fix items can…" [ref=f8e139] [cursor=pointer]'
+            - generic [ref=f8e140]: "Done: (date + outcome, filled on Done)"
+            - generic [ref=f8e141]: "Last: challenger · 7/12 · Picked up 16m ago"
+            - generic [ref=f8e142]:
+              - button "Preview KAN-000008" [ref=f8e143]
+              - button "Delete KAN-000008" [ref=f8e147]
+              - button "● Processing..." [ref=f8e150]
+              - button "Cancel KAN-000008" [ref=f8e151]
+        - generic [ref=f8e154]:
+          - generic [ref=f8e155]:
+            - text: Review
+            - generic [ref=f8e156]: "0"
+          - paragraph [ref=f8e158]: empty
+        - generic [ref=f8e159]:
+          - generic [ref=f8e160]:
+            - text: Done
+            - button "View specs.md" [ref=f8e161]
+            - button "Show archived tickets" [ref=f8e164]:
+              - generic [ref=f8e167]: "52"
+            - generic [ref=f8e168]: "0"
+          - paragraph [ref=f8e170]: empty
+    - dialog [ref=f8e172]:
+      - generic [ref=f8e173]:
+        - heading "Settings" [level=2] [ref=f8e174]
+        - button "Close settings" [ref=f8e175]
+      - generic [ref=f8e178]:
+        - generic [ref=f8e179]: Toaster dismiss duration
+        - combobox "Toaster dismiss duration" [ref=f8e180]:
+          - option "5s"
+          - option "10s"
+          - option "20s" [selected]
+          - option "30s"
+          - option "60s"
+        - paragraph [ref=f8e181]: Applies to new notifications.
+        - button "Test toaster" [ref=f8e182]
+      - generic [ref=f8e183]:
+        - generic [ref=f8e184]: Auto-delete synced tickets after (days)
+        - spinbutton "Auto-delete synced tickets after (days)" [ref=f8e185]: "90"
+        - paragraph [ref=f8e186]: Synced archived tickets older than this are deleted by the prune sweep (every 30s). 0 disables. Default 90.
+        - button "Save retention" [ref=f8e187]
+      - generic [ref=f8e188]:
+        - generic [ref=f8e189]: Ticket prefix
+        - textbox "Ticket prefix" [ref=f8e190]:
+          - /placeholder: T
+          - text: KAN
+        - paragraph [ref=f8e191]: Used for new ticket IDs (e.g. BUG-000001). Existing tickets keep their IDs. 1-16 chars, starts with a letter. Default T.
+        - button "Save prefix" [ref=f8e192]
+  - contentinfo [ref=f8e69]:
+    - link "Terms of use" [ref=f8e70] [cursor=pointer]:
+      - /url: /terms.html

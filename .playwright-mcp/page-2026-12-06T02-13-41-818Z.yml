@@ -1,0 +1,249 @@
+- generic [ref=f11e1]:
+  - generic [ref=f11e3]:
+    - banner [ref=f11e4]:
+      - generic [ref=f11e5]:
+        - generic [ref=f11e6]:
+          - generic [ref=f11e7]: K
+          - generic [ref=f11e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f11e9]
+            - link "← Projects · multi-agent-kanban-style-test" [ref=f11e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f11e11]:
+          - generic [ref=f11e12]: 10:13:41 AM
+          - generic [ref=f11e13]: live
+          - 'button "Model: opencode-go/iceman-contribut…" [ref=f11e15]'
+          - 'button "Theme: system (click to change)" [ref=f11e16]'
+          - button "Board legend" [ref=f11e19]
+          - button "Settings" [ref=f11e23]
+          - button "Search tickets" [ref=f11e27]
+          - button "Add task" [ref=f11e31]
+          - button "Refresh board" [ref=f11e34]
+    - generic [ref=f11e37]:
+      - generic [ref=f11e38]:
+        - heading "Agents — current work" [level=2] [ref=f11e39]
+        - generic [ref=f11e40]: opencode-go/iceman-contributor-free
+        - generic [ref=f11e41]: updates every 5s
+      - paragraph [ref=f11e42]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f11e43]: 2s
+        - text: · every 5s.
+      - generic [ref=f11e68]:
+        - generic [ref=f11e69]:
+          - generic [ref=f11e70]:
+            - generic [ref=f11e71]: P
+            - generic [ref=f11e72]: Planner
+            - generic [ref=f11e73]: ● idle
+          - generic [ref=f11e74]: T-000121 run finished
+        - generic [ref=f11e75]:
+          - generic [ref=f11e76]:
+            - generic [ref=f11e77]: P
+            - generic [ref=f11e78]: Plan Challenger
+            - generic [ref=f11e79]: ● idle
+          - generic [ref=f11e80]: T-000121 run finished
+        - generic [ref=f11e81]:
+          - generic [ref=f11e82]:
+            - generic [ref=f11e83]: E
+            - generic [ref=f11e84]: Editor (Coder)
+            - generic [ref=f11e85]: ● idle
+          - generic [ref=f11e86]: T-000131 timed out
+        - generic [ref=f11e87]:
+          - generic [ref=f11e88]:
+            - generic [ref=f11e89]: R
+            - generic [ref=f11e90]: Reviewer
+            - generic [ref=f11e91]: T-000131
+          - generic [ref=f11e96]: Picked up T-000131
+    - main [ref=f11e44]:
+      - generic [ref=f11e97]:
+        - generic [ref=f11e98]:
+          - generic [ref=f11e99]:
+            - text: Backlog
+            - generic [ref=f11e100]: "0"
+          - paragraph [ref=f11e102]: empty
+        - generic [ref=f11e103]:
+          - generic [ref=f11e104]:
+            - text: Planned
+            - generic [ref=f11e105]: "1"
+          - article [ref=f11e107]:
+            - generic [ref=f11e108]: T-000121
+            - heading "Add modal to show the content of sync file" [level=3] [ref=f11e109]
+            - paragraph [ref=f11e110]: add modal to show the content of sync file.
+            - generic "opencode-go/iceman-contributor-free" [ref=f11e111]
+            - list [ref=f11e112]:
+              - listitem [ref=f11e113]: "· A visible icon button (house icon-button style, with tooltip + aria-label) in the board header opens a modal that shows the content of the project's sync file (`specs.md`); existing synced status on Done cards remains visible/unchanged."
+              - listitem [ref=f11e114]: · The icon button is discoverable in the board header action group (alongside existing header controls) so its location is unambiguous; no per-card/archived trigger changes (per latest Steer + challenger).
+              - listitem [ref=f11e115]:
+                - button "+ 5 more" [ref=f11e116]
+            - group [ref=f11e117]:
+              - 'generic "Challenge: revise (auto-sweep): plan is vacuous (pl…" [ref=f11e118] [cursor=pointer]'
+            - group [ref=f11e119]:
+              - 'generic "Implementation: - Added read-only `GET /api/projects/<sl…" [ref=f11e120] [cursor=pointer]'
+            - group [ref=f11e121]:
+              - 'generic "Review: approve · approve (auto-sweep): kanban-style-test/…" [ref=f11e122] [cursor=pointer]'
+              - paragraph [ref=f11e123]: "approve (auto-sweep): kanban-style-test/specs` => 200, keys `[project,path,exists,content]`, `exists=true`, `contentLen=7143`. **Missing tests:** n/a (UI-testable change; endpoint is trivial read-only file read, no unit-logic branch/money/security path requiring a new unit test) **Delegated to:** none Verdict: approve"
+            - generic [ref=f11e124]: "Done: 2026-12-05 auto-approved by kanban-reviewer"
+            - group [ref=f11e125]:
+              - 'generic "Questions: 0 opens ·" [ref=f11e126] [cursor=pointer]'
+            - generic [ref=f11e127]: "Last: challenger · 4/12 · Picked up 17h ago"
+            - generic [ref=f11e128]:
+              - button "Preview T-000121" [ref=f11e129]
+              - button "Delete T-000121" [ref=f11e133]
+              - button "Queued..." [ref=f11e136]
+              - button "Cancel T-000121" [ref=f11e137]
+        - generic [ref=f11e140]:
+          - generic [ref=f11e141]:
+            - text: Challenged
+            - generic [ref=f11e142]: "0"
+          - paragraph [ref=f11e144]: empty
+        - generic [ref=f11e145]:
+          - generic [ref=f11e146]:
+            - text: In Progress
+            - generic [ref=f11e147]: "0"
+          - paragraph [ref=f11e149]: empty
+        - generic [ref=f11e150]:
+          - generic [ref=f11e151]:
+            - text: Review
+            - generic [ref=f11e152]: "1"
+          - article [ref=f11e154]:
+            - generic [ref=f11e157]: T-000131
+            - heading "Done preview modal missing Sync/Archive" [level=3] [ref=f11e158]
+            - paragraph [ref=f11e159]: the preview modal of "Done" tickets are having a missing buttons like "Sync" and "Archive"
+            - generic "opencode-go/iceman-contributor-free" [ref=f11e160]
+            - list [ref=f11e161]:
+              - listitem [ref=f11e162]: · For a Done ticket, the preview modal footer shows "Sync specs & archive" and "Archive" actions (same intent as board card) alongside existing Re-run; these actions are not shown for non-Done tickets.
+              - listitem [ref=f11e163]: "· Clicking \"Sync specs & archive\" in the preview modal opens the existing Sync specs & archive confirmation dialog for that ticket (wired to `openSync`)."
+              - listitem [ref=f11e164]:
+                - button "+ 3 more" [ref=f11e165]
+            - group [ref=f11e166]:
+              - 'generic "Challenge: approve (auto-sweep): Verdict: approve" [ref=f11e167] [cursor=pointer]'
+            - group [ref=f11e168]:
+              - 'generic "Implementation: Added Done-only \"Sync specs & archive\" a…" [ref=f11e169] [cursor=pointer]'
+            - generic [ref=f11e170]: "Done: (date + outcome, filled on Done)"
+            - generic [ref=f11e171]: "Last: challenger · 4/12 · Picked up 27m ago"
+            - generic [ref=f11e172]:
+              - button "Preview T-000131" [active] [ref=f11e173]
+              - button "Delete T-000131" [ref=f11e177]
+              - button "● Processing..." [ref=f11e180]
+              - button "Cancel T-000131" [ref=f11e181]
+        - generic [ref=f11e184]:
+          - generic [ref=f11e185]:
+            - text: Done
+            - button "View specs.md" [ref=f11e186]
+            - button "Show archived tickets" [ref=f11e189]:
+              - generic [ref=f11e192]: "35"
+            - generic [ref=f11e193]: "3"
+          - generic [ref=f11e194]:
+            - article [ref=f11e195]:
+              - generic [ref=f11e196]: T-000126
+              - heading "Add blocked-by dependency for backlog tasks" [level=3] [ref=f11e197]
+              - paragraph [ref=f11e198]: Add dependency option for creating a backlog task. For example, this task cannot be processed if the specific ticket is not yet done. Or something like blocked by this ticket, or a related to this ticket.
+              - generic "opencode-go/iceman-contributor-free" [ref=f11e199]
+              - list [ref=f11e200]:
+                - listitem [ref=f11e201]: "· A backlog task can declare one or more blocker tickets via a `Blocked by` field (comma-separated ticket IDs, e.g. `T-000001`)."
+                - listitem [ref=f11e202]: "· Creating a task (API `POST /api/tasks` and the Add task UI) accepts an optional blocked-by value; empty/missing means no dependency."
+                - listitem [ref=f11e203]:
+                  - button "+ 8 more" [ref=f11e204]
+              - group [ref=f11e205]:
+                - 'generic "Challenge: approve (auto-sweep): ontract gap found.…" [ref=f11e206] [cursor=pointer]'
+              - group [ref=f11e207]:
+                - 'generic "Implementation: - Already implemented, verified, no chan…" [ref=f11e208] [cursor=pointer]'
+              - group [ref=f11e209]:
+                - 'generic "Review: approve · approve (auto-sweep): session (browser v…" [ref=f11e210] [cursor=pointer]'
+                - paragraph [ref=f11e211]: "approve (auto-sweep): session (browser visual pass was recorded in prior implementation notes at 390x844/1200x900); source+served asset+API/logic checks pass. **Missing tests:** n/a (non-testable change beyond existing unit/harness coverage; scope-matched API/logic checks run). **Delegated to:** none Verdict: approve"
+              - generic [ref=f11e212]: "Done: 2026-12-06 auto-approved by kanban-reviewer"
+              - generic [ref=f11e213]: "Last: reviewer · 2/12 · Picked up 15h ago"
+              - generic [ref=f11e214]:
+                - button "Preview T-000126" [ref=f11e215]
+                - button "Re-run T-000126 from Planned" [ref=f11e219]
+                - button "Sync specs and archive T-000126" [ref=f11e222]
+                - button "Archive T-000126" [ref=f11e226]
+            - article [ref=f11e229]:
+              - generic [ref=f11e230]: T-000129
+              - heading "Fix notification toaster sound" [level=3] [ref=f11e231]
+              - paragraph [ref=f11e232]: "Fix: Notification toaster has no sound"
+              - generic "opencode-go/iceman-contributor-free" [ref=f11e233]
+              - list [ref=f11e234]:
+                - listitem [ref=f11e235]: · A toast notification (Done transition or new-question, triggered by poll) plays an audible sound when shown after the user has interacted with the page.
+                - listitem [ref=f11e236]: · The "Test toaster" button in Settings produces an audible sound on click (user gesture).
+                - listitem [ref=f11e237]:
+                  - button "+ 2 more" [ref=f11e238]
+              - group [ref=f11e239]:
+                - 'generic "Challenge: approve (auto-sweep): Verdict: approve" [ref=f11e240] [cursor=pointer]'
+              - group [ref=f11e241]:
+                - 'generic "Implementation: Steer considered (\"already done, no codi…" [ref=f11e242] [cursor=pointer]'
+              - group [ref=f11e243]:
+                - 'generic "Review: approve · approve (auto-sweep): touchstart, no not…" [ref=f11e244] [cursor=pointer]'
+                - paragraph [ref=f11e245]: "approve (auto-sweep): touchstart, no notify.wav). Playwright: 1200x900 scrollWidth=clientWidth=1200; Settings -> Test toaster click => toast \"Sample notification\" rendered, console 0 errors/0 warnings; 390x844 scrollWidth=clientWidth=390; Test toaster click => toast rendered, console 0 errors/0 warnings. Verdict: approve"
+              - generic [ref=f11e246]: "Done: 2026-12-06 auto-approved by kanban-reviewer"
+              - generic [ref=f11e247]: "Last: reviewer · 3/12 · Picked up 12h ago"
+              - generic [ref=f11e248]:
+                - button "Preview T-000129" [ref=f11e249]
+                - button "Re-run T-000129 from Planned" [ref=f11e253]
+                - button "Sync specs and archive T-000129" [ref=f11e256]
+                - button "Archive T-000129" [ref=f11e260]
+            - article [ref=f11e263]:
+              - generic [ref=f11e264]: T-000130
+              - heading "Fix tab order in add-task modal blocked-by field" [level=3] [ref=f11e265]
+              - paragraph [ref=f11e266]: In the add task model, the tab is not working. So, from title input tab to goal input, it's working. Goal input to block input, it's working. But from block by input to acceptance criteria, it's not working because it goes to another element. It should be continuous. when pressing the tab.
+              - generic "opencode-go/iceman-contributor-free" [ref=f11e267]
+              - list [ref=f11e268]:
+                - listitem [ref=f11e269]: · In the Add task modal, pressing Tab from Title moves focus to Goal (regression guard).
+                - listitem [ref=f11e270]: · Pressing Tab from Goal moves focus to Blocked by input (regression guard).
+                - listitem [ref=f11e271]:
+                  - button "+ 3 more" [ref=f11e272]
+              - group [ref=f11e273]:
+                - 'generic "Challenge: approve (auto-sweep): one recorded on th…" [ref=f11e274] [cursor=pointer]'
+              - group [ref=f11e275]:
+                - 'generic "Implementation: Added `tabindex=\"-1\"` to each blocked-by…" [ref=f11e276] [cursor=pointer]'
+              - group [ref=f11e277]:
+                - 'generic "Review: approve · approve (auto-sweep): lientWidth===1200`…" [ref=f11e278] [cursor=pointer]'
+                - paragraph [ref=f11e279]: "approve (auto-sweep): lientWidth===1200`. - Yellow (pre-existing, out of scope): combobox input keeps hardcoded `aria-expanded=\"true\"`; not introduced by this change. **Missing tests:** n/a (UI behavior change; verified via Playwright browser automation at mobile+desktop widths) **Delegated to:** none Verdict: approve"
+              - generic [ref=f11e280]: "Done: 2026-12-06 auto-approved by kanban-reviewer"
+              - generic [ref=f11e281]: "Last: reviewer · 4/12 · Picked up 1h ago"
+              - generic [ref=f11e282]:
+                - button "Preview T-000130" [ref=f11e283]
+                - button "Re-run T-000130 from Planned" [ref=f11e287]
+                - button "Sync specs and archive T-000130" [ref=f11e290]
+                - button "Archive T-000130" [ref=f11e294]
+    - dialog "Preview T-000131" [ref=f11e370]:
+      - generic [ref=f11e371]:
+        - heading "T-000131 - Done preview modal missing Sync/Archive" [level=2] [ref=f11e372]
+        - button "Close preview" [ref=f11e373]
+      - generic [ref=f11e376]:
+        - generic [ref=f11e377]: Review · BUG
+        - paragraph [ref=f11e378]: "Goal: the preview modal of \"Done\" tickets are having a missing buttons like \"Sync\" and \"Archive\""
+        - group [ref=f11e379]:
+          - generic "Acceptance criteria (5) · For a Done ticket, the preview modal foo…" [ref=f11e380] [cursor=pointer]
+        - group [ref=f11e381]:
+          - 'generic "Plan: - Goal: the preview modal of \"Done\" tickets are having a missing buttons like \"S…" [ref=f11e382] [cursor=pointer]'
+          - paragraph [ref=f11e383]: "- Goal: the preview modal of \"Done\" tickets are having a missing buttons like \"Sync\" and \"Archive\" - Steps: implement the change, verify with the smallest deterministic check. - Title auto-filled from Goal. - Title auto-filled from Goal: Done preview modal missing Sync/Archive - Triage: Type=BUG (laya.decide confidence 0.0857 < 0.60, fallback jev_decide confidence 1.0, choice BUG). - Specs read: specs.md present, openspec present (config.yaml only; no change deltas), skill none. - Delta (verified): board card shows Done actions Re-run/Sync/Archive in `monitor-tailadmin/src/views/Board.vue` (~L133-L141) calling `openRerun`/`openSync`/`openArchive`. Preview modal `monitor-tailadmin/src/components/TaskModal.vue` footer (~L98-L105) shows Re-run for Done but no Sync/Archive and no `sync`/`archive` emits. `Board.vue` mounts `TaskModal` with `@rerun=\"openRerun\"` only (~L158). Not fully implemented; plan only the delta. - Steps: 1. `monitor-tailadmin/src/components/TaskModal.vue`: in footer, add two Done-only buttons (guard `v-if=\"task.state === 'Done'\"`, hidden in readonly by existing footer guard): (a) \"Sync specs & archive\" emerald outline button emitting `emit('sync', task)` with `aria-label`/title; (b) \"Archive\" amber outline button emitting `emit('archive', task)` with `aria-label`/title. Place alongside Re-run (keep Re-run). Reuse existing footer button class pattern (`border ... rounded-lg px-3 text-[13px] leading-none font-medium min-h-[36px] ... focus-visible:outline-2`) for consistency with current modal controls. 2. `monitor-tailadmin/src/components/TaskModal.vue`: add `sync` and `archive` to `defineEmits`. 3. `monitor-tailadmin/src/views/Board.vue`: wire `<TaskModal ... @sync=\"openSync\" @archive=\"openArchive\">` so preview actions use existing handlers/dialogs (Sync specs & archive modal + Archive confirmation modal). 4. Verify (smallest deterministic): run `npm run test:unit` (or existing vitest command) in `monitor-tailadmin/` for touched scope; then manual/browser check at 390x844 and 1200x900: open a Done ticket preview and confirm Sync/Archive buttons render, are clickable, and open the correct existing confirmation dialogs; confirm non-Done preview shows no Sync/Archive. Record command + observed result in implementation notes. - Files to touch: `monitor-tailadmin/src/components/TaskModal.vue`, `monitor-tailadmin/src/views/Board.vue` (wiring only). Possible test touch only if existing tests assert modal footer buttons. - Risks: modal emits will open dialogs while preview remains mounted (same z-index layer) - same as existing Re-run behavior; acceptable but verify no blocked interaction. Keep handlers existing to avoid duplicating confirmation logic. - Out of scope: changing sync/archive API or dialog copy/behavior, non-Done actions, board card layout, refactoring TaskModal structure."
+        - group [ref=f11e384]:
+          - 'generic "Challenger verdict: approve (auto-sweep): Verdict: approve" [ref=f11e385] [cursor=pointer]'
+          - paragraph [ref=f11e386]: "approve (auto-sweep): Verdict: approve"
+        - group [ref=f11e387]:
+          - 'generic "Implementation notes: Added Done-only \"Sync specs & archive\" and \"Archive\" buttons to `monit…" [ref=f11e388] [cursor=pointer]'
+          - paragraph [ref=f11e389]: "Added Done-only \"Sync specs & archive\" and \"Archive\" buttons to `monitor-tailadmin/src/components/TaskModal.vue` footer (emerald/amber outline, min-h-[36px], aria-label+title, emit `sync`/`archive`) and added `sync`,`archive` to defineEmits; wired `@sync=\"openSync\" @archive=\"openArchive\"` in `monitor-tailadmin/src/views/Board.vue`. Check: `cd monitor-tailadmin && npx vitest run` -> 2 files passed, 4 tests passed. Browser (Playwright, browser MCP unavailable) at 1200x900: opened Done T-001 preview, saw Re-run/Sync specs & archive/Archive buttons, Sync opened \"Sync specs and archive\" confirmation dialog, Archive opened \"Archive ticket\" confirmation dialog (both cancelled, no destructive action); non-Done T-000121 preview showed no Sync/Archive. Mobile 390x844: scrollWidth===clientWidth===390, Done modal footer buttons visible/in-viewport (Re-run/Sync specs & archive/Archive)."
+        - generic [ref=f11e390]: "Done: (date + outcome, filled on Done)"
+        - generic [ref=f11e391]:
+          - generic [ref=f11e392]:
+            - term [ref=f11e393]: "Model:"
+            - definition [ref=f11e394]: opencode-go/iceman-contributor-free
+          - generic [ref=f11e395]:
+            - term [ref=f11e396]: "Last:"
+            - definition [ref=f11e397]: challenger · 4/12
+          - generic [ref=f11e398]:
+            - term [ref=f11e399]: "Picked up:"
+            - definition [ref=f11e400]: 2026-12-06T01:47:08.515422+00:00 by kanban-planner
+          - generic [ref=f11e401]:
+            - term [ref=f11e402]: "Updated:"
+            - definition [ref=f11e403]: 2026-12-06T01:44:52.047887+00:00
+          - generic [ref=f11e404]:
+            - term [ref=f11e405]: "Trigger:"
+            - definition [ref=f11e406]: kanban-reviewer
+        - group [ref=f11e407]:
+          - generic "Steer input" [ref=f11e408] [cursor=pointer]
+      - generic [ref=f11e409]:
+        - button "Delete T-000131" [ref=f11e410]
+        - button "Cancel" [ref=f11e413]
+  - contentinfo [ref=f11e66]:
+    - link "Terms of use" [ref=f11e67] [cursor=pointer]:
+      - /url: /terms.html

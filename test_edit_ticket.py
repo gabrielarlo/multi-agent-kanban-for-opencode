@@ -71,6 +71,15 @@ class TestEditTicket(unittest.TestCase):
         self.assertIn("- Challenger verdict: approve", c)
         self.assertIn("- Plan: keep", c)
 
+    def test_edit_preserves_existing_marks(self):
+        with open(self.card) as f: c = f.read()
+        with open(self.card, "w") as f: f.write(c.replace("  - [ ] old ac", "  - [x] old ac"))
+        st, _ = self.post("/api/tasks/T-000001/edit", {"title": "New title", "goal": "G", "ac": ["old ac", "new ac"]})
+        self.assertEqual(st, 200)
+        with open(self.card) as f: c = f.read()
+        self.assertIn("  - [x] old ac", c)
+        self.assertIn("  - [ ] new ac", c)
+
     def test_empty_ac_normalizes_tbd(self):
         st, body = self.post("/api/tasks/T-000001/edit", {"title": "T", "goal": "G", "ac": []})
         self.assertEqual(st, 200)

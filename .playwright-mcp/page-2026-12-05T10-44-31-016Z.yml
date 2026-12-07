@@ -1,0 +1,71 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - generic [ref=e7]: K
+          - heading "Projects" [level=1] [ref=e8]
+        - button "Add project" [ref=e10]
+    - main [ref=e11]:
+      - region "Overview" [ref=e12]:
+        - generic [ref=e13]:
+          - paragraph [ref=e14]: Projects
+          - paragraph [ref=e15]: "3"
+        - generic [ref=e16]:
+          - paragraph [ref=e17]: Active tasks
+          - paragraph [ref=e18]: "4"
+        - generic [ref=e19]:
+          - paragraph [ref=e20]: Done
+          - paragraph [ref=e21]: "32"
+        - generic [ref=e22]:
+          - paragraph [ref=e23]: Agents busy
+          - paragraph [ref=e24]: "1"
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - 'link "multi-agent-kanban-style-test T-000121 Add modal to show the content of sync file · T-000124 Settings modal with toaster dismiss duration /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active 3 Done 31 1 working: kanban-editor:T-000125 updated just now" [ref=e27] [cursor=pointer]':
+            - /url: /multi-agent-kanban-style-test
+            - text: multi-agent-kanban-style-test
+            - generic [ref=e28]: T-000121 Add modal to show the content of sync file · T-000124 Settings modal with toaster dismiss duration
+            - generic [ref=e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+            - generic [ref=e30]:
+              - generic [ref=e31]: Active 3
+              - generic [ref=e32]: Done 31
+              - generic [ref=e33]: "1 working: kanban-editor:T-000125"
+              - generic [ref=e34]: updated just now
+          - generic [ref=e39]:
+            - link "Open" [ref=e40] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+            - button "Remove multi-agent-kanban-style-test" [ref=e41]
+        - listitem [ref=e44]:
+          - link "Synapse-RAG all tasks done /Volumes/PANDORA/PROJECTS/Synapse-RAG Active 0 Done 1 idle updated 17h ago" [ref=e45] [cursor=pointer]:
+            - /url: /Synapse-RAG
+            - text: Synapse-RAG
+            - generic [ref=e46]: all tasks done
+            - generic [ref=e47]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+            - generic [ref=e48]:
+              - generic [ref=e49]: Active 0
+              - generic [ref=e50]: Done 1
+              - generic [ref=e51]: idle
+              - generic [ref=e52]: updated 17h ago
+          - generic [ref=e55]:
+            - link "Open" [ref=e56] [cursor=pointer]:
+              - /url: /Synapse-RAG
+            - button "Remove Synapse-RAG" [ref=e57]
+        - listitem [ref=e60]:
+          - link "CodePlus T-000000 Update AGENTS.md with tech stack /Volumes/PANDORA/PROJECTS/CodePlus Active 1 Done 0 idle updated 3m ago" [ref=e61] [cursor=pointer]:
+            - /url: /CodePlus
+            - text: CodePlus
+            - generic [ref=e62]: T-000000 Update AGENTS.md with tech stack
+            - generic [ref=e63]: /Volumes/PANDORA/PROJECTS/CodePlus
+            - generic [ref=e64]:
+              - generic [ref=e65]: Active 1
+              - generic [ref=e66]: Done 0
+              - generic [ref=e67]: idle
+              - generic [ref=e68]: updated 3m ago
+          - generic [ref=e71]:
+            - link "Open" [ref=e72] [cursor=pointer]:
+              - /url: /CodePlus
+            - button "Remove CodePlus" [ref=e73]
+  - contentinfo [ref=e76]:
+    - link "Terms of use" [ref=e77] [cursor=pointer]:
+      - /url: /terms.html

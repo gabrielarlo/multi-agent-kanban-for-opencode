@@ -1,0 +1,35 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - banner [ref=f2e4]:
+      - generic [ref=f2e5]:
+        - generic [ref=f2e6]:
+          - generic [ref=f2e7]: K
+          - generic [ref=f2e8]:
+            - heading "Multi-Agent Kanban Monitor" [level=1] [ref=f2e9]
+            - link "← Projects · Kanban Multi-Agent" [ref=f2e10] [cursor=pointer]:
+              - /url: /
+        - generic [ref=f2e11]:
+          - generic [ref=f2e12]: 7:40:58 AM
+          - generic [ref=f2e13]: live
+          - 'button "Model: opencode-go/subq-savant-1.4-…" [ref=f2e15]'
+          - 'button "Theme: system (click to change)" [ref=f2e16]'
+          - button "Board legend" [ref=f2e19]
+          - button "Settings" [ref=f2e23]
+          - button "Search tickets" [ref=f2e27]
+          - button "Add task" [ref=f2e31]
+          - button "Refresh board" [ref=f2e34]
+    - generic [ref=f2e37]:
+      - generic [ref=f2e38]:
+        - heading "Agents — current work" [level=2] [ref=f2e39]
+        - generic [ref=f2e40]: opencode-go/subq-savant-1.4-free
+        - generic [ref=f2e41]: updates every 5s
+        - button "Hide agents" [expanded] [ref=f2e42]
+      - paragraph [ref=f2e45]:
+        - text: Next pickup sweep in
+        - timer "Next pickup sweep countdown" [ref=f2e46]: 2s
+        - text: · every 5s.
+    - main [ref=f2e47]:
+      - generic "Loading board" [ref=f2e48]
+  - contentinfo [ref=f2e69]:
+    - link "Terms of use" [ref=f2e70] [cursor=pointer]:
+      - /url: /terms.html

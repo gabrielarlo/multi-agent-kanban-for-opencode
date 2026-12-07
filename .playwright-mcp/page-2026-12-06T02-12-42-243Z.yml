@@ -1,0 +1,70 @@
+- generic [active] [ref=f10e1]:
+  - generic [ref=f10e3]:
+    - banner [ref=f10e4]:
+      - generic [ref=f10e5]:
+        - generic [ref=f10e6]:
+          - generic [ref=f10e7]: K
+          - heading "Projects" [level=1] [ref=f10e8]
+        - button "Add project" [ref=f10e10]
+    - main [ref=f10e11]:
+      - region "Overview" [ref=f10e12]:
+        - generic [ref=f10e13]:
+          - paragraph [ref=f10e14]: Projects
+          - paragraph [ref=f10e15]: "3"
+        - generic [ref=f10e16]:
+          - paragraph [ref=f10e17]: Active tasks
+          - paragraph [ref=f10e18]: "3"
+        - generic [ref=f10e19]:
+          - paragraph [ref=f10e20]: Done
+          - paragraph [ref=f10e21]: "10"
+        - generic [ref=f10e22]:
+          - paragraph [ref=f10e23]: Agents busy
+          - paragraph [ref=f10e24]: "0"
+      - list [ref=f10e25]:
+        - listitem [ref=f10e26]:
+          - link "multi-agent-kanban-style-test loading board… /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test Active — Done — idle" [ref=f10e27] [cursor=pointer]:
+            - /url: /multi-agent-kanban-style-test
+            - text: multi-agent-kanban-style-test
+            - generic [ref=f10e28]: loading board…
+            - generic [ref=f10e29]: /Volumes/PANDORA/PROJECTS/multi-agent-kanban-style-test
+            - generic [ref=f10e30]:
+              - generic [ref=f10e31]: Active —
+              - generic [ref=f10e32]: Done —
+              - generic [ref=f10e33]: idle
+          - generic [ref=f10e34]:
+            - link "Open" [ref=f10e35] [cursor=pointer]:
+              - /url: /multi-agent-kanban-style-test
+            - button "Remove multi-agent-kanban-style-test" [ref=f10e36]
+        - listitem [ref=f10e39]:
+          - link "Synapse-RAG T-000001 Admin system prompt settings page /Volumes/PANDORA/PROJECTS/Synapse-RAG Active 1 Done 1 idle updated 1m ago" [ref=f10e40] [cursor=pointer]:
+            - /url: /Synapse-RAG
+            - text: Synapse-RAG
+            - generic [ref=f10e41]: T-000001 Admin system prompt settings page
+            - generic [ref=f10e42]: /Volumes/PANDORA/PROJECTS/Synapse-RAG
+            - generic [ref=f10e43]:
+              - generic [ref=f10e44]: Active 1
+              - generic [ref=f10e45]: Done 1
+              - generic [ref=f10e46]: idle
+              - generic [ref=f10e47]: updated 1m ago
+          - generic [ref=f10e51]:
+            - link "Open" [ref=f10e52] [cursor=pointer]:
+              - /url: /Synapse-RAG
+            - button "Remove Synapse-RAG" [ref=f10e53]
+        - listitem [ref=f10e56]:
+          - link "CodePlus T-000009 3D animated Play button · T-000010 Add right-side drill test panel (terminal or UI) /Volumes/PANDORA/PROJECTS/CodePlus Active 2 Done 9 idle updated just now" [ref=f10e57] [cursor=pointer]:
+            - /url: /CodePlus
+            - text: CodePlus
+            - generic [ref=f10e58]: T-000009 3D animated Play button · T-000010 Add right-side drill test panel (terminal or UI)
+            - generic [ref=f10e59]: /Volumes/PANDORA/PROJECTS/CodePlus
+            - generic [ref=f10e60]:
+              - generic [ref=f10e61]: Active 2
+              - generic [ref=f10e62]: Done 9
+              - generic [ref=f10e63]: idle
+              - generic [ref=f10e64]: updated just now
+          - generic [ref=f10e69]:
+            - link "Open" [ref=f10e70] [cursor=pointer]:
+              - /url: /CodePlus
+            - button "Remove CodePlus" [ref=f10e71]
+  - contentinfo [ref=f10e74]:
+    - link "Terms of use" [ref=f10e75] [cursor=pointer]:
+      - /url: /terms.html
